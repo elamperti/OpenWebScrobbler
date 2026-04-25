@@ -1,12 +1,13 @@
 import { useQueryClient } from '@tanstack/react-query';
-import { Trans, useTranslation } from 'react-i18next';
+import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 
-import { Button, Row } from 'reactstrap';
+import { Button } from 'react-daisyui';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faChevronLeft, faUserFriends } from '@fortawesome/free-solid-svg-icons';
 
 import SearchForm from 'components/SearchForm';
+import TitleWithIcon from 'components/TitleWithIcon';
 import { usernameIsValid } from 'utils/common';
 
 export function UserResultsHeading({ isLoading, userToSearch }: { isLoading: boolean; userToSearch: string }) {
@@ -20,17 +21,14 @@ export function UserResultsHeading({ isLoading, userToSearch }: { isLoading: boo
   };
 
   return (
-    <Row className="mb-3">
-      <div className="col-md-8 d-flex align-items-center">
+    <div className="flex flex-col md:flex-row mb-3 gap-4">
+      <div className="md:w-2/3 flex items-center">
         <Button onClick={() => navigate('/scrobble/user', { state: { userToSearch } })} size="sm" className="me-3">
           <FontAwesomeIcon icon={faChevronLeft} />
         </Button>
-        <h2 className="w-100 m-0 d-inline">
-          <FontAwesomeIcon icon={faUserFriends} className="me-2" />
-          <Trans i18nKey="scrobbleFromOtherUser">Scrobble from another user</Trans>
-        </h2>
+        <TitleWithIcon icon={faUserFriends} i18nKey="scrobbleFromOtherUser" className="w-full m-0 inline" />
       </div>
-      <div className="col-md-4 d-flex align-items-center justify-content-end">
+      <div className="md:w-1/3 flex items-center justify-end">
         <SearchForm
           onSearch={switchUserQuery}
           searchCopy={t('search')}
@@ -45,6 +43,6 @@ export function UserResultsHeading({ isLoading, userToSearch }: { isLoading: boo
           feedbackMessageKey="invalidUsername"
         />
       </div>
-    </Row>
+    </div>
   );
 }

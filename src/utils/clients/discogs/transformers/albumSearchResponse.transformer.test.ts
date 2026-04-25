@@ -1,3 +1,5 @@
+import { PROVIDER_DISCOGS } from 'Constants';
+
 import { albumSearchTransformer } from './albumSearchResponse.transformer';
 
 describe('Discogs transformer: album search', () => {
@@ -33,6 +35,7 @@ describe('Discogs transformer: album search', () => {
         name: 'title',
         releasedate: 2022,
         url: 'https://www.discogs.com/master/1',
+        source: PROVIDER_DISCOGS,
       },
     ]);
   });

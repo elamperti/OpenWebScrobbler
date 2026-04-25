@@ -68,7 +68,7 @@ export function PatreonCallback() {
       </h3>
 
       <div className="row px-4">
-        <div className="d-block jumbotron rounded  px-3 px-sm-4 py-3 py-sm-5 py-md-4 col-12 offset-0 col-md-8 offset-md-2 col-lg-6 offset-lg-3">
+        <div className="block jumbotron rounded  px-3 px-sm-4 py-3 py-sm-5 py-md-4 col-12 offset-0 col-md-8 offset-md-2 col-lg-6 offset-lg-3">
           {/* Token verification */}
           <ProgressItem
             isLoading={currentStatus === 'verifying'}

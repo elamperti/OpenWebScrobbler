@@ -5,16 +5,17 @@ import { Trans } from 'react-i18next';
 import { useSelector } from 'react-redux';
 import { useNavigate, useParams } from 'react-router-dom';
 
-import { Row } from 'reactstrap';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faHistory } from '@fortawesome/free-solid-svg-icons';
 
 import { ClearHistoryButton } from 'components/ClearHistoryButton';
 import EmptyScrobbleListFiller from 'components/EmptyScrobbleListFiller';
 import Paginator from 'components/Paginator';
-import ScrobbleList from 'components/ScrobbleList';
+import { ScrobbleCardList } from 'components/Scrobble/CardList';
 import Spinner from 'components/Spinner';
+import { useToast } from 'components/Toast';
 import useLocalStorage from 'hooks/useLocalStorage';
+import { userGetProfile } from 'utils/clients/lastfm/methods/userGetProfile';
 import { userGetRecentTracks } from 'utils/clients/lastfm/methods/userGetRecentTracks';
 
 import FriendScrobbles from './partials/FriendScrobbles';
@@ -24,6 +25,7 @@ import { MAX_RECENT_USERS } from 'Constants';
 
 import type { AxiosError } from 'axios';
 import type { RootState } from 'store';
+import type { RecentUser } from 'utils/types/user';
 
 type UserGetRecentTracksResult = Awaited<ReturnType<typeof userGetRecentTracks>>;
 
@@ -33,8 +35,9 @@ export function ScrobbleUserResults() {
   const localScrobbles = useSelector((state: RootState) => state.scrobbles.list);
   const [currentPage, setCurrentPage] = useState(1);
   const [isQueryEnabled, setQueryEnabled] = useState(true);
-  const [recentUsers, setRecentUsers] = useLocalStorage('recentUsers', []);
+  const [recentUsers, setRecentUsers] = useLocalStorage<RecentUser[]>('recentUsers', []);
   const navigate = useNavigate();
+  const { addToast } = useToast();
 
   const { data, isLoading, isFetching, isError, error, isSuccess, isPlaceholderData } = useQuery<
     UserGetRecentTracksResult,
@@ -47,18 +50,26 @@ export function ScrobbleUserResults() {
     enabled: isQueryEnabled,
   });
 
+  // Shares its cache with FriendScrobbles, so this doesn't trigger an extra request.
+  const profileQuery = useQuery({
+    queryKey: ['profile', lowercaseUsername, 'info'],
+    queryFn: () => userGetProfile(lowercaseUsername),
+    enabled: isQueryEnabled,
+  });
+
   useEffect(() => {
-    if (isSuccess) {
+    if (isSuccess && profileQuery.isSuccess) {
       const username = data?.username || '';
-      const currentIndex = recentUsers.indexOf(username);
-      if (currentIndex > -1) {
-        recentUsers.splice(currentIndex, 1);
-      }
-      recentUsers.unshift(username);
-      setRecentUsers(recentUsers.slice(0, MAX_RECENT_USERS));
+      if (!username) return;
+
+      const avatar = profileQuery.data?.avatar;
+      const avatarUrl = avatar?.sm ?? avatar?.md ?? null;
+      const others = recentUsers.filter((user) => (typeof user === 'string' ? user : user.name) !== username);
+
+      setRecentUsers([{ name: username, avatar: avatarUrl }, ...others].slice(0, MAX_RECENT_USERS));
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [isSuccess]);
+  }, [isSuccess, profileQuery.isSuccess]);
 
   const totalPages = data?.totalPages || 1;
 
@@ -92,7 +103,12 @@ export function ScrobbleUserResults() {
       const errNumber = (error?.response?.data as any)?.error;
       // 6: User not found - 17: User has a private profile
       if (errNumber === 6 || errNumber === 17) {
-        // ToDo: handle private profile case
+        addToast({
+          type: 'danger',
+          category: 'userSearch',
+          message: errNumber === 17 ? 'userPrivateProfile' : 'userNotFound',
+          errorNumber: errNumber,
+        });
         navigate('/scrobble/user', {
           state: {
             userToSearch: usernameFromParams,
@@ -110,9 +126,9 @@ export function ScrobbleUserResults() {
       <UserResultsHeading isLoading={isLoading} userToSearch={usernameFromParams} />
 
       {/* Main blocks */}
-      <Row>
+      <div className="grid grid-cols-1 md:grid-cols-12 gap-4">
         {/* Friend user data and scrobbles */}
-        <div className="col-md-7 mb-4">
+        <div className="md:col-span-7 mb-4">
           {isLoading && <Spinner />}
           {data && (
             <>
@@ -130,20 +146,20 @@ export function ScrobbleUserResults() {
         </div>
 
         {/* Own profile history (sidebar) */}
-        <div className="col-md-5">
-          <div className="d-flex flex-row justify-content-between">
+        <div className="md:col-span-5">
+          <div className="flex flex-row justify-between mb-2">
             <h4>
               <FontAwesomeIcon icon={faHistory} /> <Trans i18nKey="yourHistory">Your history</Trans>
             </h4>
             <ClearHistoryButton />
           </div>
           <div className="ScrobbleList-container">
-            <ScrobbleList scrobbles={localScrobbles}>
+            <ScrobbleCardList scrobbles={localScrobbles}>
               <EmptyScrobbleListFiller />
-            </ScrobbleList>
+            </ScrobbleCardList>
           </div>
         </div>
-      </Row>
+      </div>
     </div>
   );
 }

@@ -4,12 +4,12 @@ import { useUserData } from 'hooks/useUserData';
 
 import type { FC } from 'react';
 
-export default function PrivateRoute({ using: View }: { using: FC }) {
+export default function PrivateRoute({ using: View, fallback: Fallback }: { using: FC; fallback?: FC }) {
   const { isLoggedIn, isFetching } = useUserData();
 
-  if (isFetching || isLoggedIn) {
+  if ((isFetching && !Fallback) || isLoggedIn) {
     return <View />;
   } else {
-    return <Navigate to="/" />;
+    return Fallback ? <Fallback /> : <Navigate to="/" />;
   }
 }

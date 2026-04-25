@@ -1,15 +1,15 @@
 import { useQuery } from '@tanstack/react-query';
 import { Trans } from 'react-i18next';
 
-import { FormGroup, Input, Label } from 'reactstrap';
+import { Checkbox } from 'react-daisyui';
 
 import { TurnstileWrapper } from 'components/Captcha';
-import ScrobbleList from 'components/ScrobbleList';
-import UserCard from 'components/UserCard';
+import { ScrobbleList } from 'components/Scrobble';
 import { useSettings } from 'hooks/useSettings';
 import { userGetProfile } from 'utils/clients/lastfm/methods/userGetProfile';
 
 import RefreshProfileButton from './RefreshProfile';
+import UserCard from './UserCard';
 
 import type { Scrobble } from 'utils/types/scrobble';
 
@@ -43,28 +43,27 @@ export default function FriendScrobbles({
 
   return (
     <>
-      <div className="UserCard-container rect row mx-0 pb-3">
-        <div className="col-sm-8 d-flex align-items-middle">
+      <div className="UserCard-container rect flex flex-wrap mx-0 pb-3">
+        <div className="w-full sm:w-2/3 flex items-center">
           {friendProfileQuery.isSuccess && (
             <UserCard user={friendProfileQuery.data} name={username} isHeading withLinkToProfile />
           )}
         </div>
-        <div className="col-sm-4 d-flex px-3 mb-2 flex-fill justify-content-sm-end">
+        <div className="w-full sm:w-1/3 flex px-3 mb-2 flex-1 justify-end">
           <RefreshProfileButton username={lowercaseUsername} />
         </div>
         {dataIsReady && (
-          <div className="col-12 px-3">
-            <FormGroup check>
-              <Label className="d-block" check>
-                <Input
-                  type="checkbox"
-                  id="keepOriginalTimestamp"
-                  checked={settings?.keepOriginalTimestamp}
-                  onChange={toggleOriginalTimestamp}
-                />
+          <div className="w-full px-3">
+            <label className="cursor-pointer label justify-start gap-4">
+              <Checkbox
+                id="keepOriginalTimestamp"
+                checked={settings?.keepOriginalTimestamp}
+                onChange={toggleOriginalTimestamp}
+              />
+              <span className="label-text">
                 <Trans i18nKey="keepOriginalTimestamp" />
-              </Label>
-            </FormGroup>
+              </span>
+            </label>
           </div>
         )}
       </div>
@@ -73,11 +72,16 @@ export default function FriendScrobbles({
         data-cy="FriendScrobbles-ScrobbleList"
       >
         <TurnstileWrapper action="scrobble-user" className="mb-2" />
-        <ScrobbleList compact noMenu analyticsEventForScrobbles="Scrobble from user" scrobbles={scrobbles}>
-          <div className="mt-3 text-center">
-            <Trans i18nKey="noSongsScrobbled">This user hasn&apos;t scrobbled anything yet!</Trans>
-          </div>
-        </ScrobbleList>
+        <ScrobbleList
+          variant="button"
+          analyticsEvent="Scrobble from user"
+          scrobbles={scrobbles}
+          empty={
+            <div className="mt-3 text-center">
+              <Trans i18nKey="noSongsScrobbled">This user hasn&apos;t scrobbled anything yet!</Trans>
+            </div>
+          }
+        />
       </div>
     </>
   );

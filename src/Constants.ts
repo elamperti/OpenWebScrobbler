@@ -18,6 +18,10 @@ export const DEFAULT_SONG_DURATION = 3 * 60; // ToDo: use this value when skippi
 // Adding some leeway to encapsulate this, but it will never be perfect.
 export const DEFAULT_CONCERT_INTERVAL_DURATION = 2 * 60;
 export const MAX_SIMULTANEOUS_ALERTS = 2;
+// Alert lifetime, in seconds. A duration of -1 means the alert is persistent
+// (never auto-dismissed and kept across route changes).
+export const DEFAULT_ALERT_DURATION = 8;
+export const PERSISTENT_ALERT_DURATION = -1;
 
 // ToDo: improve this
 export type Provider = 'lastfm' | 'discogs' | 'spotify' | 'setlistfm';
@@ -27,12 +31,12 @@ export const PROVIDER_DISCOGS: Provider = 'discogs';
 export const PROVIDER_SPOTIFY: Provider = 'spotify';
 export const PROVIDER_SETLISTFM: Provider = 'setlistfm';
 
-export const PROVIDER_NAME = {
+export const PROVIDER_NAME = Object.freeze({
   [PROVIDER_LASTFM]: 'Last.fm',
   [PROVIDER_DISCOGS]: 'Discogs',
   [PROVIDER_SPOTIFY]: 'Spotify',
   [PROVIDER_SETLISTFM]: 'Setlist.fm',
-};
+});
 
 // Alerts store
 export const ALERT_CREATE = 'ALERT_CREATE';

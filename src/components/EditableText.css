@@ -24,11 +24,3 @@
 .edit-button {
   /* color: var(--bs-primary) !important; */
 }
-
-.reset-button {
-  color: var(--bs-secondary) !important;
-}
-
-.reset-button:hover {
-  color: var(--bs-danger) !important;
-}

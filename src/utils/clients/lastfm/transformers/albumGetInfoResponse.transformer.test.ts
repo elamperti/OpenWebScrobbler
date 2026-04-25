@@ -1,3 +1,5 @@
+import { PROVIDER_LASTFM } from 'Constants';
+
 import { albumGetInfoTransformer } from './albumGetInfoResponse.transformer';
 
 describe('Last.fm transformer: album info', () => {
@@ -35,6 +37,7 @@ describe('Last.fm transformer: album info', () => {
       name: 'title',
       url: 'https://example.com',
       trackCount: 0,
+      source: PROVIDER_LASTFM,
     });
   });
 

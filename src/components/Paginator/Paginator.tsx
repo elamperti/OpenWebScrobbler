@@ -1,4 +1,4 @@
-import { Pagination, PaginationItem, PaginationLink } from 'reactstrap';
+import { Pagination, Button } from 'react-daisyui';
 
 import type { SyntheticEvent } from 'react';
 
@@ -24,26 +24,32 @@ export default function Paginator({ currentPage, pageCount, onPageChange }: Pagi
     .map((_, i) => minBound + i);
 
   return (
-    <Pagination className="mt-3 d-flex justify-content-center" data-cy="Paginator">
-      {currentPage > Math.ceil(MAX_PAGE_ITEMS / 2) && (
-        <PaginationItem>
-          <PaginationLink first onClick={goToPage} data-page={1} />
-        </PaginationItem>
-      )}
+    <div className="mt-3 flex justify-center w-full" data-cy="Paginator">
+      <Pagination>
+        {currentPage > Math.ceil(MAX_PAGE_ITEMS / 2) && (
+          <Button className="join-item" onClick={goToPage} data-page={1}>
+            «
+          </Button>
+        )}
 
-      {pageItems.map((page) => (
-        <PaginationItem key={page} active={page === currentPage}>
-          <PaginationLink onClick={goToPage} data-page={page}>
+        {pageItems.map((page) => (
+          <Button
+            className="join-item"
+            key={page}
+            active={page === currentPage}
+            onClick={goToPage}
+            data-page={page}
+          >
             {page}
-          </PaginationLink>
-        </PaginationItem>
-      ))}
+          </Button>
+        ))}
 
-      {maxBound < pageCount && (
-        <PaginationItem>
-          <PaginationLink last onClick={goToPage} data-page={pageCount} />
-        </PaginationItem>
-      )}
-    </Pagination>
+        {maxBound < pageCount && (
+          <Button className="join-item" onClick={goToPage} data-page={pageCount}>
+            »
+          </Button>
+        )}
+      </Pagination>
+    </div>
   );
 }

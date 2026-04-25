@@ -8,6 +8,8 @@ This repository contains the frontend code for Open Scrobbler, a tool that allow
 | ------------------- | -------------------------------- |
 | **Runtime**         | Node 24 (LTS)                    |
 | **Frontend**        | React 19 + Vite 7 + TypeScript 5 |
+| **Styling**         | Tailwind v4 + daisyUI v5         |
+| **Component dev**   | Storybook 10                     |
 | **Backend**         | Accessed through an API          |
 | **Package manager** | yarn                             |
 | **Testing**         | Vitest (unit), Cypress (E2E)     |
@@ -26,8 +28,10 @@ This repository contains the frontend code for Open Scrobbler, a tool that allow
 │  |     └─ partials/  # Partial or-reused components
 │  ├─ hooks/           # Custom React hooks (useX.ts)
 │  ├─ store/           # Redux store, reducers, actions. (deprecated)
+│  ├─ stories/         # Shared Storybook stories (e.g. DesignSystem/ reference)
 │  └─ utils/           # Utilities, helpers and types
 │     └─ clients/      # API clients for backend and different services
+├─ .storybook/         # Storybook config (main.ts, preview.tsx)
 ├─ public/             # Static assets (favicon, manifest, etc.)
 │  └─ locales/         # Localization files (JSON)
 ├─ cypress/            # Cypress config and tests
@@ -58,6 +62,7 @@ Agents **must not** write to `public/` and **must refrain** from touching `.gith
 - Format with **Prettier** (`yarn prettier:fix`).
   Check linting with `yarn lint:fix` before committing.
 - Easy to understand is better than clever. Even if it's marginally less efficient.
+- Style with **Tailwind** utility classes and **daisyUI** components; reach for co-located `*.css` only for what utilities can't express.
 
 ### 3.3 Naming
 
@@ -67,12 +72,12 @@ Agents **must not** write to `public/` and **must refrain** from touching `.gith
 
 ### 3.4 React
 
-- Functional components with hooks only—*no class components*.
+- Functional components with hooks only — *no class components*.
 - Components and domains have their own directories, where there's an `index.ts` file that re-exports all the relevant components.
 - If a view or component becomes too large, it should be split into smaller components or files.
   Store big parts not intended for reuse outside the view/component in a `partials/` subdirectory.
 - **State**: prefer React Context or TanStack Query; avoid Redux unless justified.
-- Side effects inside `useEffect` with clear dependency arrays.
+- Side effects inside `useEffect` with clear dependency arrays. Avoid useEffect if possible.
 
 ### 3.5 Dependencies
 
@@ -92,6 +97,19 @@ Agents **must not** write to `public/` and **must refrain** from touching `.gith
 - Do not hardcode strings in components; use translation keys.
 - Support pluralization and variable interpolation in translations.
 - Ensure date, time, and number formats are localized using appropriate libraries (e.g., `date-fns` with locale).
+
+### 3.8 Styling
+
+- **Tailwind v4** with CSS-first config: theme/tokens live in `src/index.css`, not a large JS config (`tailwind.config.js` stays minimal).
+- The app is **dark-themed** via the daisyUI `ows` theme defined in `src/index.css`, which sets the semantic slots (`primary`, `secondary`, `accent`, `base-100/200/300`, `neutral`, `info`, `success`, `warning`, `error` + their `-content` pairs).
+- Prefer **semantic** classes/components (`bg-base-100`, `text-primary`, daisyUI `btn`/`card`) over raw hex values so theming stays centralized.
+
+### 3.9 Storybook
+
+- Stories are **co-located** next to the component as `Component.stories.tsx`, using `@storybook/react-vite` CSF (`Meta` / `StoryObj`, `satisfies Meta<typeof X>`).
+- Shared/reference stories (e.g. the Design System overview) live under `src/stories/`.
+- Global decorators (`MemoryRouter`, i18n `Suspense`), theming, and story sort order are configured in `.storybook/preview.tsx`; build tooling in `.storybook/main.ts`.
+- Run the sandbox with `yarn storybook` (port 6006); build a static bundle with `yarn build-storybook`. `yarn start` runs the dev server and Storybook together.
 
 ---
 

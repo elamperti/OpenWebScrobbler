@@ -1,31 +1,20 @@
-import { forwardRef, useMemo, useState } from 'react';
+import { useMemo } from 'react';
+import { DayPicker } from '@daypicker/react';
 import addDays from 'date-fns/addDays';
 import format from 'date-fns/format';
 import subDays from 'date-fns/subDays';
 import ReactGA from 'react-ga-neo';
-import { Trans, useTranslation } from 'react-i18next';
+import { useTranslation } from 'react-i18next';
 
-import DayPickerInput from 'react-day-picker/DayPickerInput';
+import { Input } from 'react-daisyui';
 import TimeKeeper from 'react-timekeeper';
-import { Input, InputGroup, InputGroupText, Modal, ModalBody, ModalHeader } from 'reactstrap';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faCalendarAlt, faClock } from '@fortawesome/free-regular-svg-icons';
 
 import { useSettings } from 'hooks/useSettings';
 
-import 'react-day-picker/lib/style.css';
-import './DateTimePicker.scss';
-
-function DatePickerInput(props = {}) {
-  return (
-    <InputGroup size="sm">
-      <InputGroupText>
-        <FontAwesomeIcon icon={faCalendarAlt} />
-      </InputGroupText>
-      <Input bsSize="sm" {...props} />
-    </InputGroup>
-  );
-}
+import '@daypicker/react/style.css';
+import './DateTimePicker.css';
 
 interface DateTimePickerProps {
   className?: string;
@@ -36,15 +25,24 @@ interface DateTimePickerProps {
 export default function DateTimePicker({ className = '', onChange, value }: DateTimePickerProps) {
   const { settings } = useSettings();
   const { t } = useTranslation();
-  const [timePickerModalVisible, setTimePickerModalVisible] = useState(false);
-  const showTimePicker = () => {
-    setTimePickerModalVisible(true);
-    ReactGA.event({
-      category: 'Interactions',
-      action: 'Open time picker',
-    });
+  const openDatePicker = () => {
+    // The native Popover API only treats <button> as an invoker, so opening
+    // from the input field has to be done imperatively.
+    const popover = document.getElementById('rdp-popover');
+    if (popover && !popover.matches(':popover-open')) popover.showPopover();
   };
-  const hideTimePicker = () => setTimePickerModalVisible(false);
+  // The clock button is a declarative popover invoker (popoverTarget); this
+  // only logs the analytics event when the toggle is about to open it.
+  const trackTimePicker = () => {
+    const popover = document.getElementById('timekeeper-popover');
+    if (popover && !popover.matches(':popover-open')) {
+      ReactGA.event({
+        category: 'Interactions',
+        action: 'Open time picker',
+      });
+    }
+  };
+  const hideTimePicker = () => document.getElementById('timekeeper-popover')?.hidePopover();
   const minDate = useMemo(() => subDays(new Date(), 14), []);
   const maxDate = useMemo(() => addDays(new Date(), 1), []);
 
@@ -84,67 +82,79 @@ export default function DateTimePicker({ className = '', onChange, value }: Date
   };
 
   return (
-    <div className={`DateTimePicker mb-2 row ${className}`} data-cy="DateTimePicker">
-      <div className="col-sm-6 mt-3">
-        <DayPickerInput
-          dayPickerProps={{
-            fromMonth: minDate,
-            toMonth: maxDate,
-            disabledDays: {
-              before: minDate,
-              after: maxDate,
-            },
-          }}
-          format={t('dates.format.short', { defaultValue: '' })}
-          formatDate={format as unknown as (date: Date, format: string) => string}
-          component={forwardRef(DatePickerInput)}
-          onDayChange={handleDateChange}
-          value={value}
-          inputProps={{ readOnly: true, className: 'text-center', 'data-cy': 'DateTimePicker-date' }}
+    <div className={`DateTimePicker grid grid-cols-2 gap-4 w-full ${className}`} data-cy="DateTimePicker">
+      <div className="join">
+        <button type="button" popoverTarget="rdp-popover" className="join-item btn btn-sm no-animation px-3">
+          <FontAwesomeIcon icon={faCalendarAlt} />
+        </button>
+        <Input
+          style={{ anchorName: '--rdp-input' } as React.CSSProperties}
+          id="rdp-input"
+          size="sm"
+          className="join-item flex-1 text-center cursor-pointer"
+          data-cy="DateTimePicker-date"
+          value={format(value, t('dates.format.short'))}
+          readOnly
+          onClick={openDatePicker}
         />
       </div>
-      <div className="col-sm-6 mt-3">
-        <InputGroup size="sm" id="TimePickerInputGroup">
-          <InputGroupText id="TimePickerInputGroupClock" onClick={showTimePicker}>
-            <FontAwesomeIcon icon={faClock} />
-          </InputGroupText>
-          <Input
-            id="TimePicker"
-            className="text-center"
-            data-cy="DateTimePicker-time"
-            type="time"
-            step="1"
-            bsSize="sm"
-            pattern="^([01]?\d|2[0-3]):[0-5]\d$"
-            onInput={handleTimeInputChange}
-            value={format(value, 'HH:mm:ss')}
-            // invalid={value > maxDate}
-          />
-        </InputGroup>
-        <Modal
-          contentClassName="m-auto w-auto"
-          isOpen={timePickerModalVisible}
-          toggle={hideTimePicker}
-          centered={true}
-          scrollable={false}
-          fade={false}
+      <div
+        popover="auto"
+        id="rdp-popover"
+        className="dropdown"
+        style={{ positionAnchor: '--rdp-input' } as React.CSSProperties}
+      >
+        <DayPicker
+          animate
+          mode="single"
+          selected={value}
+          onSelect={handleDateChange}
+          startMonth={minDate}
+          endMonth={maxDate}
+          disabled={{ before: minDate, after: maxDate }}
+          // locale={}
+        />
+      </div>
+      <div className="join" id="TimePickerInputGroup">
+        <button
+          type="button"
+          popoverTarget="timekeeper-popover"
+          onClick={trackTimePicker}
+          className="join-item btn btn-sm no-animation px-3"
+          id="TimePickerInputGroupClock"
         >
-          <ModalHeader className="border-0 pt-2 pb-1" toggle={hideTimePicker}>
-            <Trans i18nKey="customTimestamp">Custom timestamp</Trans>
-          </ModalHeader>
-          <ModalBody>
-            <TimeKeeper
-              hour24Mode={!settings?.use12Hours}
-              time={format(value, 'H:mm')}
-              switchToMinuteOnHourSelect={true}
-              switchToMinuteOnHourDropdownSelect={true}
-              closeOnMinuteSelect={true}
-              onChange={handleTimeChange}
-              onDoneClick={hideTimePicker}
-              doneButton={() => null}
-            />
-          </ModalBody>
-        </Modal>
+          <FontAwesomeIcon icon={faClock} />
+        </button>
+        <Input
+          style={{ anchorName: '--timekeeper-input' } as React.CSSProperties}
+          id="TimePicker"
+          size="sm"
+          className="text-center join-item flex-1"
+          data-cy="DateTimePicker-time"
+          type="time"
+          step="1"
+          pattern="^([01]?\d|2[0-3]):[0-5]\d$"
+          onInput={handleTimeInputChange as any}
+          value={format(value, 'HH:mm:ss')}
+          // invalid={value > maxDate}
+        />
+      </div>
+      <div
+        popover="auto"
+        id="timekeeper-popover"
+        className="dropdown"
+        style={{ positionAnchor: '--timekeeper-input' } as React.CSSProperties}
+      >
+        <TimeKeeper
+          hour24Mode={!settings?.use12Hours}
+          time={format(value, 'H:mm')}
+          switchToMinuteOnHourSelect={true}
+          switchToMinuteOnHourDropdownSelect={true}
+          closeOnMinuteSelect={true}
+          onChange={handleTimeChange}
+          onDoneClick={hideTimePicker}
+          doneButton={() => null}
+        />
       </div>
     </div>
   );

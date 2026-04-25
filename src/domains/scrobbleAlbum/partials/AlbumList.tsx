@@ -1,5 +1,3 @@
-import { Row } from 'reactstrap';
-
 import AlbumCard from 'components/AlbumCard';
 
 import type { MouseEventHandler } from 'react';
@@ -11,11 +9,14 @@ export default function AlbumList({
   onClick,
 }: {
   albums: Album[];
-  className: string;
+  className?: string;
   onClick: MouseEventHandler<HTMLAnchorElement>;
 }) {
   return (
-    <Row className="listOfAlbums mb-4" data-cy="AlbumList">
+    <div
+      className="listOfAlbums w-full mb-4 grid gap-4 grid-cols-2 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-6"
+      data-cy="AlbumList"
+    >
       {albums.map((album, i) => (
         <div className={className} key={i}>
           <a href={album.url} data-album-index={i} onClick={onClick}>
@@ -31,6 +32,6 @@ export default function AlbumList({
           </a>
         </div>
       ))}
-    </Row>
+    </div>
   );
 }

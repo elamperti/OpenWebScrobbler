@@ -3,7 +3,7 @@ import ReactGA from 'react-ga-neo';
 import { Trans } from 'react-i18next';
 import { Link } from 'react-router-dom';
 
-import { Button, Col, Row } from 'reactstrap';
+import { Button, Card } from 'react-daisyui';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faHandHoldingHeart } from '@fortawesome/free-solid-svg-icons';
 
@@ -17,7 +17,6 @@ import './SocialNetworksBlock.scss';
 export function PatreonBlock() {
   const { settings } = useSettings();
   const { isLoggedIn } = useUserData();
-  const glowFF = useFeatureIsOn('glowing-support');
   const showSubscriptionFF = useFeatureIsOn('show-subscription');
   const connectPatreonFF = useFeatureIsOn('connect-patreon');
   const showConnectButton = connectPatreonFF && !settings?.patreonId && isLoggedIn;
@@ -40,67 +39,64 @@ export function PatreonBlock() {
   };
 
   return (
-    <div
-      data-cy="SocialNetworkBlock-support"
-      className={`ows-social-support jumbotron rounded${glowFF ? ' ows-glowing' : ''}${settings?.hasActiveSubscription ? ' ows-subscribed' : ''}`}
-    >
-      <Row>
-        <Col xs="3" className="ows-logo">
-          <FontAwesomeIcon icon={faHandHoldingHeart} size="4x" className="d-block mx-auto" />
-        </Col>
-        <Col xs="9">
-          <h4>
-            <Trans i18nKey={settings?.hasActiveSubscription ? 'support.thanksForSupporting' : 'support.title'}>
-              Support this project
-            </Trans>
-          </h4>
-          {!settings?.hasActiveSubscription && (
-            <p>
-              <Trans i18nKey="support.copy">
-                Please consider becoming a patron to keep this site up and support development!
+    <Card className="ows-social-support p-4 h-full bg-surface-2" data-cy="SocialNetworkBlock-support">
+      <Card.Body>
+        <div className="flex gap-4">
+          <div className="w-1/4 ows-logo flex  items-start lg:items-center mt-2">
+            <FontAwesomeIcon icon={faHandHoldingHeart} size="4x" className="block mx-auto" />
+          </div>
+          <div className="w-3/4">
+            <h4 className="h4">
+              <Trans i18nKey={settings?.hasActiveSubscription ? 'support.thanksForSupporting' : 'support.title'}>
+                Support this project
               </Trans>
-              {showSubscriptionFF && (
-                <>
-                  {' '}
-                  <Link to="/subscription" className="text-secondary">
-                    <Trans i18nKey="learnMore">Learn more</Trans>
-                  </Link>
-                </>
-              )}
-            </p>
-          )}
+            </h4>
+            {!settings?.hasActiveSubscription && (
+              <p>
+                <Trans i18nKey="support.copy">
+                  Please consider becoming a patron to keep this site up and support development!
+                </Trans>
+                {showSubscriptionFF && (
+                  <>
+                    {' '}
+                    <Link to="/subscription" className="text-secondary">
+                      <Trans i18nKey="learnMore">Learn more</Trans>
+                    </Link>
+                  </>
+                )}
+              </p>
+            )}
 
-          {showPatreonButton && (
-            <div className={`float-end col-12 ms-2 col-lg-6 ${glowFF ? ' ows-fancy-border' : ''}`}>
+            {showPatreonButton && (
+              <div className="float-right mt-2 w-full ms-2 lg:w-1/2">
+                <a
+                  href="https://www.patreon.com/OpenScrobbler"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={onPatreonClick}
+                  className="btn btn-outline btn-secondary btn-sm w-full"
+                  data-cy="SocialNetworkBlock-patreon-button"
+                >
+                  <Trans i18nKey="support.CTA">Become a patron</Trans>
+                </a>
+              </div>
+            )}
+
+            {showConnectButton && (
               <Button
-                outline
+                variant="outline"
                 color="secondary"
                 size="sm"
-                href="https://www.patreon.com/OpenScrobbler"
-                target="_blank"
-                onClick={onPatreonClick}
-                className="w-100"
-                data-cy="SocialNetworkBlock-patreon-button"
+                className="float-right mt-2 w-full lg:w-5/12 "
+                data-cy="SocialNetworkBlock-patreon-connect"
+                onClick={onLinkAccount}
               >
-                <Trans i18nKey="support.CTA">Become a patron</Trans>
+                <Trans i18nKey="support.connectAccount">Connect account</Trans>
               </Button>
-            </div>
-          )}
-
-          {showConnectButton && (
-            <Button
-              outline
-              color="secondary"
-              size="sm"
-              className="float-end col-12 col-lg-5 mt-sm-2 mt-lg-0"
-              data-cy="SocialNetworkBlock-patreon-connect"
-              onClick={onLinkAccount}
-            >
-              <Trans i18nKey="support.connectAccount">Connect account</Trans>
-            </Button>
-          )}
-        </Col>
-      </Row>
-    </div>
+            )}
+          </div>
+        </div>
+      </Card.Body>
+    </Card>
   );
 }

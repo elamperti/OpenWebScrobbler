@@ -1,7 +1,7 @@
 import ReactGA from 'react-ga-neo';
 import { useTranslation } from 'react-i18next';
 
-import { DropdownItem, DropdownMenu, DropdownToggle, UncontrolledDropdown } from 'reactstrap';
+import { Dropdown } from 'react-daisyui';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faGlobe } from '@fortawesome/free-solid-svg-icons';
 
@@ -25,40 +25,49 @@ export default function LanguageSelector({ className = '' }: { className?: strin
       action: 'Change',
       label: lang,
     });
+
+    // Apply the language immediately so the UI updates on click. For logged-in
+    // users we also persist it via updateSettings, but the visible change must
+    // not wait on the network round-trip to the settings endpoint.
+    setLanguage(lang);
+
     if (isLoggedIn) {
       updateSettings({
         lang,
       });
-    } else {
-      // ToDo: set `hl` query param and preserve it through oauth?
-      setLanguage(lang);
     }
   }
 
   return (
-    <UncontrolledDropdown data-cy="LanguageSelector" className={`ows-LanguageSelector ${className}`} nav>
-      <DropdownToggle title="Select language" nav caret>
+    <Dropdown data-cy="LanguageSelector" className={`ows-LanguageSelector dropdown-start sm:dropdown-end ${className}`}>
+      <Dropdown.Toggle
+        title="Select language"
+        button={false}
+        className="btn btn-neutral btn-ghost normal-case text-base-content/70 hover:text-base-content font-medium px-2 py-1 h-8.25 border-0 mx-2"
+      >
         <FontAwesomeIcon icon={faGlobe} />
-        <span className="d-none d-lg-inline">{t('language')}</span>
-      </DropdownToggle>
-      <DropdownMenu end>
+        <span className="inline sm:hidden lg:inline ms-2">{t('language')}</span>
+      </Dropdown.Toggle>
+      <Dropdown.Menu className="bg-base-200 z-1 w-80 lg:w-96 p-2 shadow grid grid-cols-2 lg:grid-cols-3 text-base-content/70">
         {languageList.map((lang) => (
-          <DropdownItem
+          <Dropdown.Item
             key={lang.code}
-            active={lang.code === currentLanguage}
+            className={
+              lang.code === currentLanguage ? 'text-accent hover:text-accent-content' : 'hover:text-base-content'
+            }
             data-lang={lang.code}
-            onClick={changeLanguage}
+            onClick={changeLanguage as any}
           >
             {lang.name}
-          </DropdownItem>
+          </Dropdown.Item>
         ))}
         <a
-          className="px-2 d-none d-sm-block text-center ows-translateCTA"
+          className="px-2 hidden sm:block text-center text-xs text-base-content/60 hover:text-base-content/75 mt-2 col-span-full"
           href={process.env.REACT_APP_LINK_TO_TRANSLATIONS}
         >
           {t('translateYourLanguage')}
         </a>
-      </DropdownMenu>
-    </UncontrolledDropdown>
+      </Dropdown.Menu>
+    </Dropdown>
   );
 }

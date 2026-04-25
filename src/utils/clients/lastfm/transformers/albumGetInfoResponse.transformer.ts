@@ -1,3 +1,5 @@
+import { PROVIDER_LASTFM } from 'Constants';
+
 import type { QueryKey } from '@tanstack/react-query';
 import type { Album } from 'utils/types/album';
 
@@ -10,6 +12,7 @@ export function albumGetInfoTransformer(response: any, mbid?: string, queryKey?:
     mbid: mbid || album.mbid,
     name: album.name,
     artist: album.artist,
+    source: PROVIDER_LASTFM,
     releasedate: album.releasedate,
     url: album.url,
     cover: {

@@ -1,3 +1,5 @@
+import { PROVIDER_DISCOGS } from 'Constants';
+
 import { topAlbumsTransformer } from './topAlbumsResponse.transformer';
 
 describe('Discogs transformer: top albums', () => {
@@ -34,6 +36,7 @@ describe('Discogs transformer: top albums', () => {
         name: 'title',
         discogsId: '1',
         releasedate: '2022',
+        source: PROVIDER_DISCOGS,
       },
     ]);
   });

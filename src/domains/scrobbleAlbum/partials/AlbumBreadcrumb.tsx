@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 
-import { Breadcrumb, BreadcrumbItem } from 'reactstrap';
+import { Breadcrumbs } from 'react-daisyui';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faCompactDisc, faUser } from '@fortawesome/free-solid-svg-icons';
 
@@ -10,16 +10,16 @@ import ProviderItem from './ProviderItem';
 import type { IconProp } from '@fortawesome/fontawesome-svg-core';
 import type { Album, DiscogsAlbum, LastFmAlbum } from 'utils/types/album';
 
-import './AlbumBreadcrumb.scss';
+import './AlbumBreadcrumb.css';
 
 function generateBreadcrumbItem(targetPath: string, caption: string, state = {}, icon: IconProp = undefined) {
   return (
-    <BreadcrumbItem className="ows-AlbumBreadcrumb-item" key={targetPath}>
+    <Breadcrumbs.Item className="ows-AlbumBreadcrumb-item" key={targetPath}>
       <Link to={targetPath} state={state}>
         {icon && <FontAwesomeIcon icon={icon} className="me-2 mt-1" />}
         {caption}
       </Link>
-    </BreadcrumbItem>
+    </Breadcrumbs.Item>
   );
 }
 
@@ -96,13 +96,13 @@ export default function AlbumBreadcrumb({
   }
 
   return (
-    <Breadcrumb className="my-3">
-      {itemList}
+    <div className="flex items-center my-3 bg-surface-1/60 px-4 rounded-md">
+      <Breadcrumbs className="">{itemList}</Breadcrumbs>
       {dataProvider && (
-        <div className="flex-grow-1 text-end">
-          <ProviderItem dataProvider={dataProvider} showDropdown={showProviderDropdown} />
+        <div className="flex-1 text-right">
+          <ProviderItem dataProvider={dataProvider} readOnly={!showProviderDropdown} />
         </div>
       )}
-    </Breadcrumb>
+    </div>
   );
 }

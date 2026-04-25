@@ -1,4 +1,6 @@
 .albumCard {
+  animation: albumCardFadeIn 0.25s ease-out;
+  background-color: color-mix(in hsl, var(--color-accent) 10%, transparent);
   background-position: center;
   background-size: cover;
   border-radius: 2px;
@@ -7,6 +9,15 @@
   position: relative;
   top: 0;
   transition: 0.2s ease-out all;
+}
+
+@keyframes albumCardFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
 
 .albumCard:before {
@@ -36,8 +47,9 @@
   top: 0;
   position: absolute;
   width: 100%;
-  min-height: 32px; /* Required for react-lazy-load-image-component library */
-  min-width: 32px;
+  height: 100%;
+  min-height: 64px; /* Required for react-lazy-load-image-component library */
+  min-width: 64px;
 }
 
 .albumCard .lazy-load-image-background {
@@ -64,14 +76,12 @@
   text-shadow: 0 0 10px rgba(0, 0, 0, 0.7);
 }
 
-.albumCard-year {
-  background-color: #7a828899 !important;
-}
-
 .albumCard-title {
   font-size: 1.2rem;
+  line-height: 1rem;
 }
 
 .albumCard-artist {
   font-size: 0.9rem;
+  line-height: 1rem;
 }

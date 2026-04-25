@@ -55,34 +55,34 @@ describe('Scrobble user (results)', () => {
     });
 
     it('resets scrobble button in list after changing pages', () => {
-      cy.get('[data-cy="ScrobbleItem"]').first().find('.quick-scrobble-button').contains('Scrobble');
-      cy.get('[data-cy="ScrobbleItem"]').first().find('.quick-scrobble-button').click();
+      cy.get('[data-cy="ScrobbleItem"]').first().find('[data-cy="ScrobbleButton"]').contains('Scrobble');
+      cy.get('[data-cy="ScrobbleItem"]').first().find('[data-cy="ScrobbleButton"]').click();
       cy.wait('@scrobbleData');
-      cy.get('[data-cy="ScrobbleItem"]').first().find('.quick-scrobble-button svg').should('exist');
+      cy.get('[data-cy="ScrobbleItem"]').first().find('[data-cy="ScrobbleButton"] svg').should('exist');
 
       cy.get('[data-cy="Paginator"] .page-item button').contains('2').click();
       cy.wait('@page2');
-      cy.get('[data-cy="ScrobbleItem"]').first().find('.quick-scrobble-button').contains('Scrobble');
+      cy.get('[data-cy="ScrobbleItem"]').first().find('[data-cy="ScrobbleButton"]').contains('Scrobble');
     });
 
     it('should disable scrobbling for a song after clicking the scrobble button', () => {
       cy.get('[data-cy="FriendScrobbles-ScrobbleList"] [data-cy="ScrobbleItem"]')
         .first()
-        .find('.quick-scrobble-button')
+        .find('[data-cy="ScrobbleButton"]')
         .contains('Scrobble');
       cy.get('[data-cy="FriendScrobbles-ScrobbleList"] [data-cy="ScrobbleItem"]')
         .first()
-        .find('.quick-scrobble-button')
+        .find('[data-cy="ScrobbleButton"]')
         .click();
       cy.wait('@scrobbleData');
 
       cy.get('[data-cy="FriendScrobbles-ScrobbleList"] [data-cy="ScrobbleItem"]')
         .first()
-        .find('.quick-scrobble-button')
+        .find('[data-cy="ScrobbleButton"]')
         .should('be.disabled');
       cy.get('[data-cy="FriendScrobbles-ScrobbleList"] [data-cy="ScrobbleItem"]')
         .first()
-        .find('.quick-scrobble-button svg')
+        .find('[data-cy="ScrobbleButton"] svg')
         .should('exist');
     });
 
@@ -93,7 +93,7 @@ describe('Scrobble user (results)', () => {
       // the visual top is the last DOM item; .eq(-2) is the second song from the top.
       cy.get('[data-cy="FriendScrobbles-ScrobbleList"] [data-cy="ScrobbleItem"]')
         .eq(-2)
-        .find('.quick-scrobble-button')
+        .find('[data-cy="ScrobbleButton"]')
         .click();
       cy.wait('@scrobbleData');
 
@@ -108,7 +108,7 @@ describe('Scrobble user (results)', () => {
 
       cy.get('[data-cy="FriendScrobbles-ScrobbleList"] [data-cy="ScrobbleItem"]')
         .eq(-4)
-        .find('.quick-scrobble-button')
+        .find('[data-cy="ScrobbleButton"]')
         .should('exist')
         .should('be.disabled');
     });

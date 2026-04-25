@@ -1,0 +1,25 @@
+.ows-social-discord {
+  .btn:hover,
+  .btn:active {
+    background: #454b64;
+    color: white;
+  }
+
+  .btn:focus,
+  .btn:focus:active {
+    box-shadow: 0 0 0 0.2rem rgba(122, 144, 239, 0.5);
+  }
+}
+
+.ows-social-support {
+  .btn:hover,
+  .btn:active {
+    background: #ad8148; /* ToDo: improve color */
+    color: white;
+  }
+
+  .btn:focus,
+  .btn:focus:active {
+    box-shadow: 0 0 0 0.2rem rgba(39, 154, 45, 0.5);
+  }
+}

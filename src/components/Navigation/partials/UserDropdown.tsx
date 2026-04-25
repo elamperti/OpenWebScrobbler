@@ -5,24 +5,20 @@ import ReactGA from 'react-ga-neo';
 import { Trans } from 'react-i18next';
 import { useDispatch } from 'react-redux';
 
-import { DropdownItem, DropdownMenu, DropdownToggle, NavItem, NavLink, UncontrolledDropdown } from 'reactstrap';
+import { Dropdown } from 'react-daisyui';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faCog, faCrown, faExternalLinkAlt, faSignOutAlt } from '@fortawesome/free-solid-svg-icons';
 
 import Avatar from 'components/Avatar';
-import { SettingsModalContext } from 'components/SettingsModal/SettingsModalContext';
+import { SettingsModalContext } from 'domains/Settings/SettingsModalContext';
 import { useSettings } from 'hooks/useSettings';
 import { useUserData } from 'hooks/useUserData';
 import { logOut } from 'store/actions/userActions';
-import { BS_SIZE_MD, useBootstrapBreakpoint } from 'utils/bootstrapBreakpoints';
-
-import './UserDropdown.scss';
 
 export default function UserDropdow() {
   const dispatch = useDispatch();
   const { user } = useUserData();
   const { settings } = useSettings();
-  const bsBreakpoint = useBootstrapBreakpoint();
   const queryClient = useQueryClient();
   const growthbook = useGrowthBook();
   const { setSettingsModalVisible } = useContext(SettingsModalContext);
@@ -53,36 +49,34 @@ export default function UserDropdow() {
 
   return (
     <>
-      <UncontrolledDropdown data-cy="UserDropdown" nav inNavbar={bsBreakpoint < BS_SIZE_MD}>
-        <DropdownToggle nav caret className="ows-dropdown-user">
+      <Dropdown data-cy="UserDropdown" hover={false} className="dropdown-end">
+        <Dropdown.Toggle
+          button={false}
+          className="btn btn-ghost bg-transparent! border-0! h-8.25 text-base-content/70 hover:text-base-content font-medium normal-case px-2 ows-dropdown-user"
+        >
+          {/* ToDo: fix crown icon */}
           {settings?.hasActiveSubscription && <FontAwesomeIcon icon={faCrown} className="ows-crown" size="xs" />}
           <Avatar url={user.avatar?.md} alt={user.name} size="sm" />
-          <span className="ows-username sentry-mask" data-cy="UserDropdown-username">
+          <span className="ows-username sentry-mask ms-1" data-cy="UserDropdown-username">
             {user.name}
           </span>
-        </DropdownToggle>
-        <DropdownMenu end>
-          <DropdownItem href={user.url} target="_blank" rel="noopener" data-cy="UserDropdown-profileLink">
+        </Dropdown.Toggle>
+        <Dropdown.Menu className="bg-base-200 z-1 w-52 p-2 shadow">
+          <Dropdown.Item href={user.url} target="_blank" rel="noopener" data-cy="UserDropdown-profileLink">
             <Trans i18nKey="viewProfile">Visit profile</Trans>
-            <FontAwesomeIcon className="ms-1" color="var(--bs-gray)" icon={faExternalLinkAlt} />
-          </DropdownItem>
-          <DropdownItem divider />
-          <DropdownItem onClick={() => setSettingsModalVisible(true)} data-cy="UserDropdown-settings">
+            <FontAwesomeIcon className="ms-1 text-gray-500" icon={faExternalLinkAlt} />
+          </Dropdown.Item>
+          <div className="divider my-0"></div>
+          <Dropdown.Item onClick={() => setSettingsModalVisible(true)} data-cy="UserDropdown-settings">
             <FontAwesomeIcon icon={faCog} />
             <Trans i18nKey="settings">Settings</Trans>
-          </DropdownItem>
-          <DropdownItem className="d-none d-md-block" onClick={onLogOut} data-cy="UserDropdown-logout">
+          </Dropdown.Item>
+          <Dropdown.Item onClick={onLogOut} data-cy="UserDropdown-logout">
             <FontAwesomeIcon icon={faSignOutAlt} />
             <Trans i18nKey="logOut">Sign out</Trans>
-          </DropdownItem>
-        </DropdownMenu>
-      </UncontrolledDropdown>
-      <NavItem className="d-block d-md-none">
-        <NavLink onClick={onLogOut}>
-          <FontAwesomeIcon icon={faSignOutAlt} />
-          <Trans i18nKey="logOut">Sign out</Trans>
-        </NavLink>
-      </NavItem>
+          </Dropdown.Item>
+        </Dropdown.Menu>
+      </Dropdown>
     </>
   );
 }

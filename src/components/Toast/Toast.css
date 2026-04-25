@@ -1,0 +1,25 @@
+@keyframes ows-toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.ows-toast {
+  animation: ows-toast-in 0.25s ease-out;
+}
+
+/* Fade-out is slightly slower than the fade-in. Keep this duration in sync
+   with TOAST_FADE_OUT_MS in constants.ts. */
+.ows-toast--leaving {
+  animation: none;
+  opacity: 0;
+  transform: translateY(8px);
+  transition:
+    opacity 0.4s ease-in,
+    transform 0.4s ease-in;
+}

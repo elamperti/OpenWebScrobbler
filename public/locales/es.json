@@ -15,7 +15,7 @@
   "noArtistsFound": "No se encontraron aristas para <1>{{albumOrArtist}}</1>",
   "emptyAlbum": "Este álbum parece estar vacío.",
   "scrobbleSongs": "Scrobblear canciones",
-  "scrobbleSelected": "Scrobblear seleccionadas",
+  "scrobbleSelected": "Scrobblear selección",
   "findAlbumCopy": "Escribe un álbum o artista",
   "customTimestamp": "Fecha personalizada",
   "albumTimestampLogicDescription": "Scrobblear canciones \"ahora\" usará la fecha actual para la última canción y restando el tiempo hacia atrás (como si hubieras terminado de escuchar el álbum recién). La \"fecha personalizada\" aplicará a la primera canción (sumando tiempo a partir de ella), como si especificaras en qué momento empezaste a escuchar el álbum.",

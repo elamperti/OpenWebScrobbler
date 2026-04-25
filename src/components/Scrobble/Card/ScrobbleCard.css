@@ -1,0 +1,48 @@
+.ScrobbleCard {
+  &:hover .cover {
+    filter: grayscale(0);
+    transition: 0.1s;
+  }
+
+  &.card {
+    border: 1px solid rgba(0, 0, 0, 0.3);
+    box-shadow: 0px 2px 8px rgba(0, 0, 0, 0.2);
+    margin-left: 0.5rem;
+
+    &.status-error {
+      background: radial-gradient(
+          circle at bottom left,
+          color-mix(in hsl, var(--color-red-900) 30%, transparent),
+          rgba(255, 0, 0, 0) 25%
+        )
+        no-repeat;
+      border: 1px solid color-mix(in hsl, var(--color-red-900) 30%, transparent);
+      transition: 0.2s;
+
+      &:hover {
+        border-color: color-mix(in hsl, var(--color-red-900) 60%, transparent);
+      }
+    }
+
+    &.status-retry {
+      color: var(--color-gray-400);
+    }
+  }
+
+  .error {
+    border-radius: 4px;
+    color: var(--color-gray-300);
+    font-size: 0.7rem;
+    margin: 4px;
+    margin-top: -0.8rem;
+    text-align: right;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+  }
+
+  .truncate {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}

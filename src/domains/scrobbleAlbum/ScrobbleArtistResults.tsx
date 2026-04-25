@@ -3,10 +3,10 @@ import { useQuery } from '@tanstack/react-query';
 import { Trans, useTranslation } from 'react-i18next';
 import { useLocation, useParams, useSearchParams } from 'react-router-dom';
 
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faCompactDisc } from '@fortawesome/free-solid-svg-icons';
 
 import Spinner from 'components/Spinner';
+import TitleWithIcon from 'components/TitleWithIcon';
 import { searchTopAlbums as DiscogsSearch } from 'utils/clients/discogs';
 import { searchTopAlbums as LastFmSearch } from 'utils/clients/lastfm';
 import { sanitizeProvider } from 'utils/common';
@@ -49,17 +49,14 @@ export function ScrobbleArtistResults() {
 
   return (
     <>
-      <h2 className="m-0 d-inline">
-        <FontAwesomeIcon icon={faCompactDisc} className="me-2" />
-        {t('scrobbleAlbum')}
-      </h2>
+      <TitleWithIcon icon={faCompactDisc} i18nKey="scrobbleAlbum" className="m-0 inline" />
       <AlbumBreadcrumb
         artistQuery={state?.artist || artistName}
         artistDiscogsId={params?.discogsId}
         albumQuery={state?.query}
         dataProvider={dataProvider}
       />
-      <h3 className="mt-3 mb-0">
+      <h3 className="h3 mt-3 mb-0">
         {state?.artist && <Trans i18nKey="topAlbumsBy" t={t} values={{ nameOfArtist: state.artist }} />}
       </h3>
       {isFetching ? <Spinner /> : <AlbumResults albums={data} query={artistName} useFullWidth={true} />}

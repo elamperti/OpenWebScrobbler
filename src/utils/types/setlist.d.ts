@@ -1,3 +1,5 @@
+import type { Track } from './track';
+
 type SetlistVenue = {
   name: string;
   city: string;
@@ -12,6 +14,6 @@ export type Setlist = {
   tour: string;
   venue: SetlistVenue;
   trackCount: number;
-  tracks?: MusicalSet[];
+  tracks?: Track[];
   url: string;
 };

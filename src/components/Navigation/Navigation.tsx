@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 
-import { Collapse, Nav, Navbar, NavbarBrand, NavbarToggler } from 'reactstrap';
+import { Menu, Navbar } from 'react-daisyui';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faPlayCircle } from '@fortawesome/free-regular-svg-icons';
 import { faCompactDisc, faHeadphonesAlt, faList, faSignInAlt, faUserFriends } from '@fortawesome/free-solid-svg-icons';
@@ -16,56 +16,52 @@ import UserDropdown from './partials/UserDropdown';
 
 import { LASTFM_AUTH_URL } from 'Constants';
 
-import './Navigation.scss';
-
 export default function Navigation() {
   const { isLoggedIn } = useUserData();
   const { settings } = useSettings();
   const location = useLocation();
-  const [menuIsOpen, toggleMenu] = useState(false);
   const [showUserMenu, setUserMenuVisible] = useState(true);
-  const bsBreakpoint = useBootstrapBreakpoint();
-  const langSelectorInNav = bsBreakpoint > BS_SIZE_SM;
+  const bsBreakpoint = useBootstrapBreakpoint(); // ToDo: adapt this, using Tailwind properly
 
   useEffect(() => {
     setUserMenuVisible(!location.pathname.includes('/lastfm/callback'));
   }, [location.pathname]);
 
   return (
-    <Navbar
-      color="dark"
-      dark
-      expand="md"
-      data-cy="Navigation"
-      id="ows-Navigation"
-      className={`${settings?.hasActiveSubscription ? 'ows-subscriber' : ''}`}
-    >
-      <NavbarBrand tag={Link} to="/" data-cy="Navigation-logo" className="flex-grow-1 flex-md-grow-0">
-        <FontAwesomeIcon icon={faHeadphonesAlt} className="d-none d-sm-inline" />
-        Open Scrobbler
-      </NavbarBrand>
-      <ul className="m-auto ps-0">{!langSelectorInNav && <LanguageSelector />}</ul>
-      <NavbarToggler title="Menu" onClick={() => toggleMenu(!menuIsOpen)} />
-      <Collapse isOpen={menuIsOpen} navbar>
-        {/* ToDo: show these items for visitors too */}
-        {isLoggedIn && (
-          <Nav navbar className="flex-grow-1" data-cy="Navigation-appMenuItems">
-            <NavigationItem href="/scrobble/song" i18nKey="song" icon={faPlayCircle} />
-            <NavigationItem href="/scrobble/album" i18nKey="album" icon={faCompactDisc} />
-            <NavigationItem href="/scrobble/user" i18nKey="otherUser" icon={faUserFriends} />
-            <NavigationItem href="/scrobble/setlist" i18nKey="setlist" icon={faList} />
-          </Nav>
-        )}
-        <Nav navbar className="justify-content-end flex-grow-1">
-          {langSelectorInNav && <LanguageSelector />}
+    <>
+      <Navbar
+        data-cy="Navigation"
+        className={`bg-surface-1 text-nowrap flex-col sm:flex-row mb-2 shadow-md shadow-grape-900 gap-0 md:gap-4 lg:gap-6 px-4 lg:px-8 ${settings?.hasActiveSubscription ? 'ows-subscriber' : ''}`}
+      >
+        <Navbar.Start className="w-full max-md:pt-2.5 max-md:self-start sm:w-auto block">
+          <Link to="/" data-cy="Navigation-logo" className="normal-case max-sm:my-auto text-xl text-white">
+            <FontAwesomeIcon icon={faHeadphonesAlt} className="hidden sm:inline me-2" />
+            Open Scrobbler
+          </Link>
+        </Navbar.Start>
+        <Navbar.Center className="grow">
+          {/* ToDo: fix horizontal here not working as expected (currently: override in classname) */}
+          {isLoggedIn && (
+            <Menu className="flex-row px-1 max-xs:justify-center-safe">
+              <NavigationItem href="/scrobble/song" i18nKey="song" icon={faPlayCircle} />
+              <NavigationItem href="/scrobble/album" i18nKey="album" icon={faCompactDisc} />
+              <NavigationItem href="/scrobble/user" i18nKey="otherUser" icon={faUserFriends} />
+              <NavigationItem href="/scrobble/setlist" i18nKey="setlist" icon={faList} />
+            </Menu>
+          )}
+        </Navbar.Center>
+        <Navbar.End className="flex flex-row xs:flex-wrap">
+          <LanguageSelector />
           {showUserMenu &&
             (isLoggedIn ? (
               <UserDropdown />
             ) : (
-              <NavigationItem external href={LASTFM_AUTH_URL} i18nKey="logIn" icon={faSignInAlt} />
+              <Menu horizontal={bsBreakpoint > BS_SIZE_SM} className="p-0">
+                <NavigationItem external href={LASTFM_AUTH_URL} i18nKey="logIn" icon={faSignInAlt} />
+              </Menu>
             ))}
-        </Nav>
-      </Collapse>
-    </Navbar>
+        </Navbar.End>
+      </Navbar>
+    </>
   );
 }

@@ -1,4 +1,5 @@
 import type { QueryKey } from '@tanstack/react-query';
+import type { Provider } from 'Constants';
 
 type AlbumCoverSizeSteps = 'sm' | 'lg';
 
@@ -12,6 +13,7 @@ export type BaseAlbum = {
   coverSizes: AlbumCoverSizes;
   name: string;
   releasedate?: string;
+  source: Provider;
   trackCount?: number;
   url?: string;
   queryKey?: QueryKey;

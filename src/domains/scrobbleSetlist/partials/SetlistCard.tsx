@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 
-import { Card, CardBody } from 'reactstrap';
+import { Card } from 'react-daisyui';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faMapMarkerAlt, faUser } from '@fortawesome/free-solid-svg-icons';
 
@@ -27,23 +27,22 @@ export function SetlistCard({
   );
 
   return (
-    <Card className={className}>
-      <CardBody className="row no-gutters px-4">
-        <div className="col-3 calendar-thing text-center bg-dark rounded-1 py-1" style={{ whiteSpace: 'nowrap' }}>
-          <span className="month text-small lh-1 position-relative text-uppercase" style={{ top: '0.2em' }}>
+    <Card className={`${className} bg-base-200 p-2`}>
+      <Card.Body className="flex flex-row gap-4 px-1">
+        <div className="w-1/4 calendar-thing text-center bg-neutral rounded-lg py-1" style={{ whiteSpace: 'nowrap' }}>
+          <span className="month text-sm leading-none relative uppercase" style={{ top: '0.2em' }}>
             {shortMonth}
           </span>
-          <span className="day d-block fs-1 lh-1 fw-bold py-0 my-0 text-white">{setlist.date.getDate()}</span>
-          <small className="year text-small">{setlist.date.getFullYear()}</small>
+          <span className="day block text-4xl leading-none font-bold py-0 my-0 text-white">
+            {setlist.date.getDate()}
+          </span>
+          <small className="year text-sm">{setlist.date.getFullYear()}</small>
         </div>
-        <div className="col-9 ps-3">
-          <h3 className="h4 pt-1 text-truncate text-white">{setlist.venue.name}</h3>
-          <span className="d-block text-truncate">
+        <div className="w-3/4">
+          <h3 className="text-lg pt-1 truncate text-white">{setlist.venue.name}</h3>
+          <span className="block truncate">
             {linkArtist ? (
-              <Link
-                to={`/scrobble/setlist/search/${encodeURIComponent(setlist.artist)}`}
-                className="text-decoration-none"
-              >
+              <Link to={`/scrobble/setlist/search/${encodeURIComponent(setlist.artist)}`} className="no-underline">
                 {ArtistInfo}
               </Link>
             ) : (
@@ -56,7 +55,7 @@ export function SetlistCard({
             {setlist.venue.state ? `, ${setlist.venue.state}` : ''} <span>({setlist.venue.country})</span>
           </small>
         </div>
-      </CardBody>
+      </Card.Body>
     </Card>
   );
 }

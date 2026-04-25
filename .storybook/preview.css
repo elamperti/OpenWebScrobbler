@@ -1,0 +1,6 @@
+/* The app is dark-themed; give the preview iframe the same base surface + text
+   colors so stories (and the design-system reference) render as they do in-app. */
+body {
+  background: var(--bg, #0e0e10);
+  color: var(--text, #e8e8f0);
+}

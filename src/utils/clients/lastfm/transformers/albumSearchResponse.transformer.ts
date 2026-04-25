@@ -1,3 +1,5 @@
+import { PROVIDER_LASTFM } from 'Constants';
+
 export function albumSearchTransformer(response: any) {
   const albums = [];
   const rawAlbumList = response?.data?.results?.albummatches?.album ?? [];
@@ -8,6 +10,7 @@ export function albumSearchTransformer(response: any) {
       artist: album.artist,
       mbid: album.mbid,
       name: album.name,
+      source: PROVIDER_LASTFM,
       url: album.url,
       cover: {
         sm: album.image?.[2]?.['#text'],

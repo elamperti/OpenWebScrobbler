@@ -10,8 +10,6 @@ import history from 'utils/history';
 
 // import reportWebVitals from 'utils/reportWebVitals';
 
-import 'bootswatch/dist/slate/bootstrap.min.css';
-
 import { GrowthBook, GrowthBookProvider } from '@growthbook/growthbook-react';
 import * as Sentry from '@sentry/react';
 import ReactGA from 'react-ga-neo';

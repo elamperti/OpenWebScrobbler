@@ -1,0 +1,11 @@
+.ows-LanguageSelector {
+  /* The menu uses Tailwind's `grid` utility for its multi-column layout, but
+     `display: grid` lives in the top-level `utilities` layer and outranks
+     daisyUI's `display: none` hide rule (nested in a `utilities.daisyui.*`
+     sublayer). Without this, a closed menu stays laid out with only opacity:0,
+     turning it into an invisible click-trap. Re-assert the hidden state from an
+     unlayered rule so it wins back. */
+  &:not(.dropdown-open):not(:focus-within) .dropdown-content {
+    display: none;
+  }
+}

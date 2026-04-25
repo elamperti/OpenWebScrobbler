@@ -1,3 +1,5 @@
+import { PROVIDER_DISCOGS } from 'Constants';
+
 import { sanitizeArtistName } from './common/sanitizeArtistName';
 
 import type { QueryKey } from '@tanstack/react-query';
@@ -24,6 +26,7 @@ export function albumGetInfoTransformer(response: any, discogsId?: string, query
     name: response?.data?.title || '',
     artist,
     artistId: (hasArtist && response.data.artists[0].id) || null,
+    source: PROVIDER_DISCOGS,
     releasedate: parseInt(albumYear) > 0 ? albumYear : undefined,
     url: '',
     cover: image && {

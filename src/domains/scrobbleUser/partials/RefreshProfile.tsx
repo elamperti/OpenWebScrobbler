@@ -1,7 +1,7 @@
 import { useQueryClient } from '@tanstack/react-query';
 import { Trans } from 'react-i18next';
 
-import { Button } from 'reactstrap';
+import { Button } from 'react-daisyui';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faSync } from '@fortawesome/free-solid-svg-icons';
 
@@ -17,7 +17,7 @@ export default function RefreshProfileButton({ username }: { username: string })
   };
 
   return (
-    <Button className="align-self-center w-100" onClick={invalidateUserScrobbles}>
+    <Button className="self-center w-full" onClick={invalidateUserScrobbles}>
       <FontAwesomeIcon icon={faSync} /> <Trans i18nKey="refresh">Refresh</Trans>
     </Button>
   );

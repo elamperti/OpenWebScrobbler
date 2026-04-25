@@ -1,14 +1,12 @@
 import { Trans, useTranslation } from 'react-i18next';
 
-import { Button, Col, Row } from 'reactstrap';
+import { Button } from 'react-daisyui';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faLastfm } from '@fortawesome/free-brands-svg-icons';
 import { faLock } from '@fortawesome/free-solid-svg-icons';
 
 import SocialNetworksBlock from './partials/SocialNetworksBlock';
 import WelcomeBlock from './partials/WelcomeBlock';
-
-import './HomeVisitor.scss';
 
 const logIn = () => {
   window.location.href =
@@ -21,23 +19,23 @@ export default function Home() {
 
   return (
     <>
-      <Row data-cy="HomeVisitor">
-        <Col lg="7" xl="8">
-          <div className="jumbotron rounded px-3 px-sm-4 py-3 py-sm-5">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4" data-cy="HomeVisitor">
+        <div className="lg:col-span-7 xl:col-span-8">
+          <div className="jumbotron rounded px-3 sm:px-4 py-3 sm:py-5">
             <WelcomeBlock />
             <p className="text-center">{t('authNeeded')}</p>
-            <p className="lead text-center">
-              <Button onClick={logIn} size="lg" color="danger">
+            <p className="mt-1 text-lg text-center">
+              <Button onClick={logIn} size="lg" className="btn-error text-white">
                 <FontAwesomeIcon icon={faLastfm} color="white" /> {t('logInWithLastFm')}
               </Button>
-              <small className="text-muted text-copy d-block mt-1">
+              <small className="text-gray-500 text-sm block mt-1">
                 <FontAwesomeIcon icon={faLock} /> {t('logInIsSafe')}
               </small>
             </p>
           </div>
-        </Col>
-        <Col lg="5" xl="4">
-          <div data-cy="HomeVisitor-about" className="jumbotron rounded px-3 px-sm-4 py-3 py-sm-5 ows-Home-about">
+        </div>
+        <div className="lg:col-span-5 xl:col-span-4">
+          <div data-cy="HomeVisitor-about" className="jumbotron rounded px-3 sm:px-4 py-3 sm:py-5 ows-Home-about">
             <h4>
               <Trans t={t} i18nKey="about.title">
                 What is this?
@@ -47,11 +45,11 @@ export default function Home() {
             <img
               src="/img/screenshot-180915-sm.webp"
               alt="Application screenshot"
-              className="img-fluid d-none d-lg-block img-thumbnail mx-auto mb-2"
+              className="max-w-full hidden lg:block border border-secondary rounded mx-auto my-2"
             />
           </div>
-        </Col>
-      </Row>
+        </div>
+      </div>
       <SocialNetworksBlock />
     </>
   );

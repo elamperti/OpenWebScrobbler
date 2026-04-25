@@ -8,7 +8,7 @@ footer {
 
 footer,
 footer a {
-  color: var(--bs-secondary);
+  color: var(--color-gray-400);
 }
 
 footer p a {

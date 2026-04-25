@@ -2,7 +2,7 @@ import ReactGA from 'react-ga-neo';
 import { Trans } from 'react-i18next';
 import { useDispatch, useSelector } from 'react-redux';
 
-import { Button } from 'reactstrap';
+import { Button } from 'react-daisyui';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faTrashAlt } from '@fortawesome/free-regular-svg-icons';
 
@@ -23,9 +23,15 @@ export function ClearHistoryButton() {
   };
 
   return (
-    <Button disabled={!isThereAnyHistory} className="btn-clear" size="sm" color="secondary" onClick={clearHistory}>
-      <FontAwesomeIcon icon={faTrashAlt} className="me-1" />
+    <Button
+      disabled={!isThereAnyHistory}
+      className="btn-ghost text-gray-400 me-1 hover:text-white focus:text-white border-0"
+      size="sm"
+      color="error"
+      onClick={clearHistory}
+    >
       <Trans i18nKey="clearHistory">Clear history</Trans>
+      <FontAwesomeIcon icon={faTrashAlt} className="ms-1" />
     </Button>
   );
 }

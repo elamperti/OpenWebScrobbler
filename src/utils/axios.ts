@@ -7,7 +7,7 @@ import { faExclamationTriangle } from '@fortawesome/free-solid-svg-icons';
 import { createAlert } from 'store/actions/alertActions';
 import { logOut } from 'store/actions/userActions';
 
-import { OPENSCROBBLER_API_URL } from 'Constants';
+import { DEFAULT_ALERT_DURATION, OPENSCROBBLER_API_URL, PERSISTENT_ALERT_DURATION } from 'Constants';
 
 import type { InternalAxiosRequestConfig } from 'axios';
 import type { Alert } from 'components/AlertZone/types';
@@ -30,7 +30,7 @@ function axiosErrorHandler(payload, dispatch) {
   const errorNumber = payload?.data?.error ?? payload?.status ?? -1;
   let newError: Partial<Alert> = {
     type: 'danger',
-    persistent: false,
+    duration: DEFAULT_ALERT_DURATION,
     title: '',
     message: null,
     rawMessage: null,
@@ -49,7 +49,7 @@ function axiosErrorHandler(payload, dispatch) {
     case 17: // User must be logged in
       newError.type = 'warning';
       newError.message = 'loginAgain';
-      newError.persistent = true;
+      newError.duration = PERSISTENT_ALERT_DURATION;
       showErrorNumber = true;
 
       if (payload?.config?.params?.method !== 'user.getRecentTracks') {
@@ -68,7 +68,7 @@ function axiosErrorHandler(payload, dispatch) {
       break;
     case 429: // OWS Rate limit
       newError = {
-        persistent: false,
+        duration: DEFAULT_ALERT_DURATION,
         icon: faExclamationTriangle,
         type: 'warning',
         title: 'slowDown',

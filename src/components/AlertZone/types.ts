@@ -6,7 +6,7 @@ export type Alert = {
   type: 'danger' | 'success' | 'info' | 'warning';
   title: string;
   category?: string; // Used to avoid duplicates
-  persistent: boolean;
+  duration?: number; // Lifetime in seconds; -1 means persistent (see Constants)
   errorNumber?: number;
   message?: string;
   rawMessage?: ReactNode;

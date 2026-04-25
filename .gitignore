@@ -20,6 +20,9 @@ deploy.sh
 /build
 /public/reset.html
 
+# storybook
+/storybook-static
+
 # misc
 .DS_Store
 .env.local

@@ -16,6 +16,24 @@ function _HMSStrToSeconds(str) {
   return str ? str.split(':', 3).reverse().reduce((acc, n, i) => acc + n * powersOf60LUT[i], 0) : 30;
 }
 
+/*
+  Discogs positions come in many shapes depending on the medium.
+  We grab the trailing run of digits as the track number and treat whatever
+  comes before it (minus any separator) as the disc/side identifier.
+ */
+export function _parsePosition(position: string): { disc?: string; trackNumber: string } {
+  const match = position?.match(/^(.*?)[-.\s]*(\d+)\s*$/);
+  if (!match) {
+    return { trackNumber: position };
+  }
+
+  const disc = match[1].trim();
+  return {
+    disc: disc.length > 0 ? disc : undefined,
+    trackNumber: match[2],
+  };
+}
+
 export function tracksTransformer(
   response: any,
   options?: {
@@ -31,29 +49,45 @@ export function tracksTransformer(
   const albumArtist = options?.artist ?? '';
   const album = options?.album ?? '';
 
-  return response?.data.tracklist
-    .filter(({ type_: trackType }) => {
-      if (!trackType || trackType === 'track' || trackType === 'index') {
-        return true;
-      }
-      return false;
-    })
-    .map((track) => {
-      const transformedTrack = {
-        artist: sanitizeArtistName(track.artists?.[0]?.name || options?.artist || ''),
-        title: track.title,
-        album,
-        albumArtist,
-        duration: track.duration && _HMSStrToSeconds(track.duration),
-        id: shortid.generate(),
-        cover: null,
-        trackNumber: track.position || null,
-      } as Track;
+  const tracks: Track[] = [];
+  // Keep the latest heading so it can label every track until a new one appears.
+  let currentHeading = '';
 
-      if (options?.cover) {
-        transformedTrack.cover = options.cover;
-      }
+  for (const track of response.data.tracklist) {
+    const trackType = track.type_;
 
-      return transformedTrack;
-    });
+    if (trackType === 'heading') {
+      currentHeading = track.title ?? '';
+      continue;
+    }
+
+    if (trackType && trackType !== 'track' && trackType !== 'index') {
+      continue;
+    }
+
+    const { disc, trackNumber } = _parsePosition(track.position);
+
+    const transformedTrack = {
+      artist: sanitizeArtistName(track.artists?.[0]?.name || options?.artist || ''),
+      title: track.title,
+      album,
+      albumArtist,
+      duration: track.duration && _HMSStrToSeconds(track.duration),
+      id: shortid.generate(),
+      cover: null,
+      trackNumber: trackNumber || null,
+    } as Track;
+
+    if (disc !== undefined) {
+      transformedTrack.disc = { number: disc, title: currentHeading };
+    }
+
+    if (options?.cover) {
+      transformedTrack.cover = options.cover;
+    }
+
+    tracks.push(transformedTrack);
+  }
+
+  return tracks;
 }

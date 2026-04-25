@@ -4,14 +4,17 @@ import ReactGA from 'react-ga-neo';
 import { Trans } from 'react-i18next';
 import { useDispatch, useSelector } from 'react-redux';
 
-import { Badge, Nav, NavItem, NavLink, TabContent, TabPane } from 'reactstrap';
+import { Badge } from 'react-daisyui';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faPlayCircle } from '@fortawesome/free-regular-svg-icons';
 import { faCompactDisc, faHistory, faUserAstronaut } from '@fortawesome/free-solid-svg-icons';
 
 import { ClearHistoryButton } from 'components/ClearHistoryButton';
+import Container from 'components/Container';
 import EmptyScrobbleListFiller from 'components/EmptyScrobbleListFiller';
-import ScrobbleList from 'components/ScrobbleList';
+import { ScrobbleCardList } from 'components/Scrobble/CardList';
+import { TabItem, Tabs } from 'components/Tabs';
+import TitleWithIcon from 'components/TitleWithIcon';
 import { useUserData } from 'hooks/useUserData';
 import { scrobbleCounterEnabled } from 'store/actions/scrobbleActions';
 
@@ -68,63 +71,58 @@ export const ScrobbleSong: FC = () => {
 
   return (
     <ScrobbleCloneContext.Provider value={{ cloneFn: cloneReceiver, setCloneFn: setCloneReceiver }}>
-      <div className="row flex-lg-grow-1 mt-3" data-cy="ScrobbleSong">
-        <div className="col-md-6 mb-4 SongForm-container">
-          <h2 className="mb-sm-4 mb-md-3">
-            <FontAwesomeIcon icon={faPlayCircle} /> <Trans i18nKey="scrobbleSongs">Scrobble songs</Trans>
-          </h2>
+      <div
+        className="grid lg:grid-flow-col xl:flex auto-cols-[12fr] gap-4 md:flex-1 md:min-h-0 md:grid-rows-[auto_minmax(0,1fr)] lg:grid-rows-[minmax(0,1fr)] lg:items-start xl:items-start"
+        data-cy="ScrobbleSong"
+      >
+        <Container className="lg:col-span-8 xl:grow">
+          <TitleWithIcon icon={faPlayCircle} i18nKey="scrobbleSongs" className="mb-3 sm:mb-4 text-2xl" />
           <SongForm />
-        </div>
-        <div className="col-md-6 SongFormLists-container">
-          <Nav tabs>
-            <NavItem>
-              <NavLink
-                className={activeTab === 'history' ? 'active' : ''}
-                onClick={goToHistoryTab}
-                data-cy="ScrobbleSong-history-tab"
-              >
+        </Container>
+        <Container className="lg:w-125 flex flex-col justify-start h-full max-h-full overflow-y-hidden">
+          <div className="flex items-center gap-2">
+            <Tabs
+              activeTab={activeTab}
+              onTabChange={(id) => (id === 'history' ? goToHistoryTab() : goToProfileTab())}
+              className="grow"
+            >
+              <TabItem id="history" className="pe-2 ps-3" data-cy="ScrobbleSong-history-tab">
                 <FontAwesomeIcon icon={faHistory} />
-                <span className="ps-1 px-2">
+                <span className="ps-1 pe-2">
                   <Trans i18nKey="history">History</Trans>
                 </span>
                 {unreadScrobbles > 0 && <Badge color="secondary">{unreadScrobbles}</Badge>}
-              </NavLink>
-            </NavItem>
-            <NavItem>
-              <NavLink
+              </TabItem>
+              <TabItem
+                id="userProfile"
+                className="pe-2 ps-3"
                 disabled={!hasUsername}
-                className={activeTab === 'userProfile' ? 'active' : ''}
-                onClick={goToProfileTab}
                 data-cy="ScrobbleSong-profile-tab"
               >
                 <FontAwesomeIcon icon={hasUsername ? faUserAstronaut : faCompactDisc} spin={!hasUsername} />
                 <span className="ps-2">
                   <Trans i18nKey="yourProfile">Your profile</Trans>
                 </span>
-              </NavLink>
-            </NavItem>
+              </TabItem>
+            </Tabs>
             {activeTab === 'history' && (
-              <div className="ms-auto d-flex my-auto">
+              <div className="h-10">
                 <ClearHistoryButton />
               </div>
             )}
-          </Nav>
-          <TabContent activeTab={activeTab}>
-            <TabPane className="ScrobbleList-container pt-2" tabId="history">
-              <ScrobbleList scrobbles={localScrobbles}>
+          </div>
+
+          <div className="grow min-h-0 h-full max-h-full overflow-y-auto md:overflow-y-scroll md:min-h-0 mask-b-from-90% mask-b-to-95% pb-8">
+            {activeTab === 'history' && (
+              <ScrobbleCardList scrobbles={localScrobbles}>
                 <EmptyScrobbleListFiller />
-              </ScrobbleList>
-            </TabPane>
-            <TabPane className="ScrobbleList-container pt-2" tabId="userProfile">
-              {user?.name && (
-                <LastFmProfileHistory
-                  username={user.name}
-                  enabled={activeTab === 'userProfile' /* FIXME: use a better tab component */}
-                />
-              )}
-            </TabPane>
-          </TabContent>
-        </div>
+              </ScrobbleCardList>
+            )}
+            {activeTab === 'userProfile' && user?.name && (
+              <LastFmProfileHistory username={user.name} enabled={activeTab === 'userProfile'} />
+            )}
+          </div>
+        </Container>
       </div>
     </ScrobbleCloneContext.Provider>
   );

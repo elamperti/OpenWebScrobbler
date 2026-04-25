@@ -1,18 +1,10 @@
 Label.required::after {
   content: ' *';
-  color: #b00;
-}
-
-@media (max-width: 575.98px) {
-  .SongForm {
-    padding-left: 1rem;
-    padding-right: 1rem;
-  }
+  color: var(--color-red-700);
 }
 
 .scrobble-button {
   width: 100%;
-  width: calc(100% + 15px);
 }
 
 input.has-button {
@@ -24,79 +16,71 @@ input.has-two-buttons {
 }
 
 input.autofill-success {
-  box-shadow: inset 0 0 0.4em #5bc0de;
-  border-color: #5bc0de;
+  border-color: var(--color-success);
 }
 
 input.autofill-fail {
-  box-shadow: inset 0 0 0.4em var(--bs-red);
-  border-color: var(--bs-danger-border-subtle);
+  box-shadow: inset 0 0 0.4em var(--color-error);
+  border-color: var(--color-error);
 }
 
 .lock-button {
-  position: relative;
+  position: absolute;
+  top: 50%;
+  right: 0.5rem;
+  transform: translateY(-50%);
   height: 1.6rem;
-  top: -1.8rem;
-  right: 0.15rem;
-  margin-left: calc(100% - 1.5rem);
   padding: 0.1rem 0.4rem 0.1rem;
   cursor: pointer;
 }
 
 .autofill-button {
-  position: relative;
+  position: absolute;
+  top: 50%;
+  right: 2.1rem;
+  transform: translateY(-50%);
   height: 1.6rem;
-  top: -3.4rem;
-  right: 1.75rem;
-  margin-left: calc(100% - 1.5rem);
   padding: 0.1rem 0.4rem 0.1rem;
   cursor: pointer;
 }
 
 .input-with-lock {
-  max-height: 1rem;
+  position: relative;
 }
 
 .fa-thumbtack,
 .fa-wand-magic-sparkles {
-  color: #aaaaaa;
+  color: var(--color-gray-500);
   transition: 0.2s;
 }
 
 .fa-thumbtack:hover,
 .fa-wand-magic-sparkles:hover {
-  color: #777777;
+  color: var(--color-gray-300);
 }
 
 .fa-wand-magic-sparkles.disabled {
-  color: #cccccc;
+  color: var(--color-gray-700);
+  cursor: not-allowed;
 }
 
 .fa-thumbtack.active {
-  color: #333333;
+  color: var(--color-gray-100);
   position: relative;
   transform: rotate(30deg);
 }
 
 .swaptool-top,
 .swaptool-bottom {
-  height: 1em;
+  /* height: 1em; */
   position: relative;
   top: 0.25rem;
 }
 
 #btn-swap {
-  left: -0.15em;
-  padding: 0.1em 0.2em !important;
-  position: relative;
+  height: 1.75em;
+  max-width: 1.75em;
   z-index: 900; /* for mobile */
-}
-
-@media (max-width: 575.98px) {
-  #btn-swap {
-    /* padding: 0 !important; */
-    top: 1em;
-  }
 }
 
 .SongForm-PasteAlert {

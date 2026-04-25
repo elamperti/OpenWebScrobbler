@@ -1,4 +1,4 @@
-import { tracksTransformer } from './tracksResponse.transformer';
+import { _parsePosition, tracksTransformer } from './tracksResponse.transformer';
 
 vi.mock('shortid', async () => {
   return {
@@ -6,6 +6,40 @@ vi.mock('shortid', async () => {
       generate: () => 'fakeShortId',
     },
   };
+});
+
+describe('Discogs transformer: disc and track (_parsePosition())', () => {
+  it.each([
+    // position, disc, trackNumber
+    ['A13', 'A', '13'], // vinyl side A, track 13
+    ['X1', 'X', '1'], // two-sided vinyl, side X
+    ['1-5', '1', '5'], // disc 1, track 5
+    ['2-03', '2', '03'], // disc 2, track 3 (zero-padded preserved)
+    ['CD1-1', 'CD1', '1'], // labelled disc
+  ])('splits "%s" into disc "%s" and track "%s"', (position, disc, trackNumber) => {
+    expect(_parsePosition(position)).toEqual({ disc, trackNumber });
+  });
+
+  it.each([
+    // position with no disc/side prefix
+    ['01', '01'],
+    ['5', '5'],
+  ])('reports no disc for "%s"', (position, trackNumber) => {
+    expect(_parsePosition(position)).toEqual({ disc: undefined, trackNumber });
+  });
+
+  it.each([
+    // roman numerals (no trailing digits) are returned untouched as the track number
+    ['VIII'],
+    ['IX'],
+    ['A'],
+  ])('keeps "%s" as the track number when there are no digits', (position) => {
+    expect(_parsePosition(position)).toEqual({ trackNumber: position });
+  });
+
+  it('handles an empty position', () => {
+    expect(_parsePosition('')).toEqual({ trackNumber: '' });
+  });
 });
 
 describe('Discogs transformer: tracks response', () => {

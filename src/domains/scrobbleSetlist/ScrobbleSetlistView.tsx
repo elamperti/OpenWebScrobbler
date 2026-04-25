@@ -9,8 +9,9 @@ import { faHistory, faList } from '@fortawesome/free-solid-svg-icons';
 
 import { ClearHistoryButton } from 'components/ClearHistoryButton';
 import EmptyScrobbleListFiller from 'components/EmptyScrobbleListFiller';
-import ScrobbleList from 'components/ScrobbleList';
+import { ScrobbleCardList } from 'components/Scrobble/CardList';
 import Spinner from 'components/Spinner';
+import TitleWithIcon from 'components/TitleWithIcon';
 import { getSetlistById } from 'utils/clients/api/methods/setlistGetById';
 
 import SetlistViewer from './partials/SetlistViewer';
@@ -37,23 +38,20 @@ export function ScrobbleSetlistView() {
 
   return (
     <>
-      <h2>
-        <FontAwesomeIcon icon={faList} className="me-2" />
-        <Trans i18nKey="scrobbleSetlist">Scrobble Setlist</Trans>
-      </h2>
-      <div className="row mb-5">
-        <div className="col-md-7 mb-4">{isLoading || !data ? <Spinner /> : <SetlistViewer setlist={data} />}</div>
-        <div className="col-md-5">
-          <div className="d-flex flex-row justify-content-between">
+      <TitleWithIcon icon={faList} i18nKey="scrobbleSetlist" />
+      <div className="grid grid-cols-1 md:grid-cols-12 gap-4 mb-12">
+        <div className="md:col-span-7 mb-6">{isLoading || !data ? <Spinner /> : <SetlistViewer setlist={data} />}</div>
+        <div className="md:col-span-5">
+          <div className="flex flex-row justify-between">
             <h4>
               <FontAwesomeIcon icon={faHistory} /> <Trans i18nKey="yourHistory" />
             </h4>
             <ClearHistoryButton />
           </div>
           <div className="ScrobbleList-container">
-            <ScrobbleList scrobbles={scrobbles}>
+            <ScrobbleCardList scrobbles={scrobbles}>
               <EmptyScrobbleListFiller />
-            </ScrobbleList>
+            </ScrobbleCardList>
           </div>
         </div>
       </div>

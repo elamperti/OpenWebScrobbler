@@ -1,3 +1,5 @@
+import { PROVIDER_LASTFM } from 'Constants';
+
 import { albumSearchTransformer } from './albumSearchResponse.transformer';
 
 describe('Last.fm transformer: album search', () => {
@@ -39,6 +41,7 @@ describe('Last.fm transformer: album search', () => {
         mbid: '1',
         name: 'title',
         url: 'https://example.com',
+        source: PROVIDER_LASTFM,
       },
     ]);
   });

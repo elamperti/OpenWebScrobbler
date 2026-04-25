@@ -1,0 +1,9 @@
+.albumArt {
+  .cover {
+    box-shadow: -2px 2px 4px rgba(0, 0, 0, 0.3);
+    filter: grayscale(0.3);
+    max-height: 3em;
+    transition: 0.1s ease-in filter;
+    width: 3em;
+  }
+}

@@ -21,7 +21,6 @@ export default function AlbumResults({
   albums: Album[];
 }) {
   const navigate = useNavigate();
-  const colSizes = useFullWidth ? 'col-6 col-md-4 col-xl-3' : 'col-6 col-xl-4';
 
   if (Array.isArray(albums)) {
     if (albums.length === 0) {
@@ -70,7 +69,13 @@ export default function AlbumResults({
         }
       };
 
-      return <AlbumList albums={albums} className={colSizes} onClick={navigateToAlbum} />;
+      return (
+        <AlbumList
+          albums={albums}
+          className={useFullWidth ? '' : 'md:col-span-2'}
+          onClick={navigateToAlbum}
+        />
+      );
     }
   } else {
     return <Spinner />;

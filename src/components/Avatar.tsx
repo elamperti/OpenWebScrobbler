@@ -6,8 +6,6 @@ import { faUserAstronaut } from '@fortawesome/free-solid-svg-icons';
 import type { SizeProp } from '@fortawesome/fontawesome-svg-core';
 import type { AvatarSizes } from 'utils/types/avatar';
 
-import './Avatar.css';
-
 interface AvatarProps {
   alt: string;
   className?: string;
@@ -17,32 +15,35 @@ interface AvatarProps {
 }
 
 const iconSizes: Record<AvatarSizes, SizeProp> = {
-  xl: '5x',
-  lg: '5x',
-  md: '3x',
+  lg: '4x',
+  md: '2x',
   sm: '1x',
 };
 
-const imgSizes: Record<AvatarSizes, number> = {
-  xl: 300,
-  lg: 128,
+const imgSize: Record<AvatarSizes, number> = {
+  sm: 32,
   md: 64,
-  sm: 24,
+  lg: 128,
+};
+
+const tailwindSizes: Record<AvatarSizes, string> = {
+  sm: 'w-8 h-8',
+  md: 'w-16 h-16',
+  lg: 'w-32 h-32',
 };
 
 export default function Avatar({ alt = '', className = '', isArtist = false, size = 'sm', url = null }: AvatarProps) {
-  const iconSize = iconSizes[size];
-  const baseClassName = `user-avatar user-avatar-${size} rounded-circle ${className}`;
-
-  if (!url) {
-    return (
-      <div className={`${baseClassName} d-inline-flex justify-content-center align-items-center without-img`}>
-        <FontAwesomeIcon icon={faUserAstronaut} size={iconSize} color="white" className="d-block me-0" />
+  return (
+    <div className={`avatar ${className}`}>
+      <div
+        className={`${tailwindSizes[size]} ${isArtist ? 'rounded' : 'mask mask-squircle'} bg-black/20 flex justify-center items-center`}
+      >
+        {url ? (
+          <LazyLoadImage src={url} alt={alt} width={imgSize[size]} height={imgSize[size]} />
+        ) : (
+          <FontAwesomeIcon icon={faUserAstronaut} size={iconSizes[size]} color="white" className="opacity-60" />
+        )}
       </div>
-    );
-  }
-
-  const imgSize = isArtist ? null : imgSizes[size];
-
-  return <LazyLoadImage src={url} alt={alt} className={baseClassName} width={imgSize} height={imgSize} />;
+    </div>
+  );
 }

@@ -1,7 +1,8 @@
 import { Navigate, Route, Routes as Switch } from 'react-router-dom';
 
 import PrivateRoute from 'components/PrivateRoute';
-import Home from 'domains/home';
+import HomeUser from 'domains/home/HomeUser';
+import HomeVisitor from 'domains/home/HomeVisitor';
 import { Callback } from 'domains/lastfm/Callback';
 import { PatreonCallback } from 'domains/patreon';
 import {
@@ -39,7 +40,7 @@ export default function Routes() {
       <Route path="/scrobble/setlist/view/:setlistId" element={<PrivateRoute using={ScrobbleSetlistView} />} />
 
       <Route path="/patreon/callback" element={<PrivateRoute using={PatreonCallback} />} />
-      <Route path="/" element={<Home />} />
+      <Route path="/" element={<PrivateRoute using={HomeUser} fallback={HomeVisitor} />} />
       <Route path="*" element={<Navigate to="/" />} />
     </Switch>
   );

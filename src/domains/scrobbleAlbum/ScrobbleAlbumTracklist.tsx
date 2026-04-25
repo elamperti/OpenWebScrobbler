@@ -10,8 +10,7 @@ import { faHistory } from '@fortawesome/free-solid-svg-icons';
 
 import { ClearHistoryButton } from 'components/ClearHistoryButton';
 import EmptyScrobbleListFiller from 'components/EmptyScrobbleListFiller';
-import ScrobbleList from 'components/ScrobbleList';
-import Spinner from 'components/Spinner';
+import { ScrobbleCardList } from 'components/Scrobble/CardList';
 import useLocalStorage from 'hooks/useLocalStorage';
 import { _discogsFindBestMatch } from 'store/actions/albumActions';
 import { albumGetInfo as DiscogsAlbumGetInfo } from 'utils/clients/discogs';
@@ -148,27 +147,23 @@ export function ScrobbleAlbumTracklist() {
         album={albumInfo.data?.info || state?.album}
         dataProvider={tracklistDataProvider}
       />
-      <div className="row mb-5">
-        <div className="col-md-7 mb-4">
+      <div className="grid grid-cols-1 md:grid-cols-12 gap-4 mb-12">
+        <div className="md:col-span-7 mb-6">
           <CleanupPatternContext.Provider value={{ cleanupPattern, setCleanupPattern }}>
-            {showTracklist ? (
-              <Tracklist tracks={albumInfo.data?.tracks} albumInfo={albumInfo.data?.info} />
-            ) : (
-              <Spinner />
-            )}
+            <Tracklist tracks={albumInfo.data?.tracks} albumInfo={albumInfo.data?.info} isLoading={!showTracklist} />
           </CleanupPatternContext.Provider>
         </div>
-        <div className="col-md-5">
-          <div className="d-flex flex-row justify-content-between">
+        <div className="md:col-span-5">
+          <div className="flex flex-row justify-between mb-2">
             <h4>
               <FontAwesomeIcon icon={faHistory} /> <Trans i18nKey="yourHistory" />
             </h4>
             <ClearHistoryButton />
           </div>
           <div className="ScrobbleList-container">
-            <ScrobbleList scrobbles={scrobbles}>
+            <ScrobbleCardList scrobbles={scrobbles}>
               <EmptyScrobbleListFiller />
-            </ScrobbleList>
+            </ScrobbleCardList>
           </div>
         </div>
       </div>

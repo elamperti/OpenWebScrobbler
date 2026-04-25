@@ -4,10 +4,10 @@ import { Trans } from 'react-i18next';
 import lazyWithPreload from 'react-lazy-with-preload';
 import { useDispatch } from 'react-redux';
 
-import { Button } from 'reactstrap';
+import { Button } from 'react-daisyui';
 
 import { TurnstileWrapper } from 'components/Captcha';
-import ScrobbleList from 'components/ScrobbleList';
+import { TrackList } from 'components/Scrobble/TrackList';
 import { useCaptcha } from 'hooks/useCaptcha';
 import { enqueueScrobble } from 'store/actions/scrobbleActions';
 
@@ -28,7 +28,6 @@ export default function SetlistViewer({ setlist }: { setlist: Setlist | null }) 
     const twoWeeksAgo = subDays(new Date(), 14);
     return setlist.date && setlist.date > twoWeeksAgo ? setlist.date : new Date();
   });
-  const [hasBeenScrobbled, setSetlistScrobbled] = useState(false);
   const { getCaptchaToken } = useCaptcha();
   const setlistIsValid = setlist.trackCount > 0;
 
@@ -70,7 +69,6 @@ export default function SetlistViewer({ setlist }: { setlist: Setlist | null }) 
       }, []);
 
     enqueueScrobble(dispatch, getCaptchaToken)(tracksToScrobble);
-    setSetlistScrobbled(true);
     setSelectedTracks(new Set());
   };
 
@@ -81,16 +79,11 @@ export default function SetlistViewer({ setlist }: { setlist: Setlist | null }) 
   return (
     <>
       <SetlistCard linkArtist className="mt-1 border-0" setlist={setlist} />
-      {setlistIsValid && <DateTimePicker value={customTimestamp} onChange={setCustomTimestamp} />}
+      {setlistIsValid && <DateTimePicker value={customTimestamp} onChange={setCustomTimestamp} className="my-2" />}
 
-      <div className="row">
-        <div className="my-2 col-9 col-lg-6 offset-lg-6">
-          <Button
-            className="w-100 me-3"
-            color="success"
-            onClick={scrobbleSelectedTracks}
-            disabled={hasBeenScrobbled || !setlistIsValid}
-          >
+      <div className="flex justify-end my-2">
+        <div className="w-full md:w-1/2">
+          <Button className="w-full" color="primary" onClick={scrobbleSelectedTracks} disabled={!setlistIsValid}>
             <Trans
               i18nKey={
                 selectedTracks.size > 0 && selectedTracks.size < tracks.length ? 'scrobbleSelected' : 'scrobbleSetlist'
@@ -104,18 +97,12 @@ export default function SetlistViewer({ setlist }: { setlist: Setlist | null }) 
 
       <TurnstileWrapper action="scrobble-setlist" className="mb-2" />
 
-      <ScrobbleList
-        compact={true}
-        isAlbum={true}
-        noMenu
-        analyticsEventForScrobbles="Scrobble individual setlist song"
-        scrobbles={tracks || []}
-        albumHasVariousArtists={true}
-        onSelect={toggleSelectedTrack}
+      <TrackList
+        tracks={tracks}
         selected={selectedTracks}
-      >
-        <EmptySetlistMessage />
-      </ScrobbleList>
+        onSelect={toggleSelectedTrack}
+        empty={<EmptySetlistMessage />}
+      />
     </>
   );
 }

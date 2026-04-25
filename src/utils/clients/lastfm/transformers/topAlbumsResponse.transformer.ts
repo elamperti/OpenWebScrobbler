@@ -1,3 +1,5 @@
+import { PROVIDER_LASTFM } from 'Constants';
+
 import type { Album } from 'utils/types/album';
 
 export function topAlbumsTransformer(response: any) {
@@ -10,6 +12,7 @@ export function topAlbumsTransformer(response: any) {
       artist: album.artist.name,
       mbid: album.mbid,
       name: album.name,
+      source: PROVIDER_LASTFM,
       cover: {
         sm: album.image?.[2]?.['#text'],
         lg: album.image?.[3]?.['#text'],

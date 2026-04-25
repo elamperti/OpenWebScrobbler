@@ -5,6 +5,10 @@ export type TrackID = string;
 export type Track = {
   id: TrackID;
   trackNumber: string | number; // This could be things like 'A1'
+  disc?: {
+    number: string | number;
+    title: string;
+  };
   artist: string;
   title: string;
   album: string;

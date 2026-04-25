@@ -1,18 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
 import { Trans } from 'react-i18next';
 
-import {
-  Button,
-  DropdownMenu,
-  DropdownToggle,
-  FormFeedback,
-  FormGroup,
-  Label,
-  Row,
-  UncontrolledDropdown,
-} from 'reactstrap';
+import { Button } from 'react-daisyui';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faChevronDown } from '@fortawesome/free-solid-svg-icons';
 
-import type { ChangeEvent, ReactNode } from 'react';
+import type { ChangeEvent, MouseEventHandler, ReactNode } from 'react';
 
 // ToDo: check and fix any double-renders on change/validation
 
@@ -46,7 +39,9 @@ export default function SearchForm({
   validator,
 }: SearchFormProps) {
   const [query, setQuery] = useState(initialValue || '');
+  const [menuOpen, setMenuOpen] = useState(false);
   const searchInput = useRef<HTMLInputElement>(null);
+  const menuRef = useRef<HTMLDivElement>(null);
   const isValid = validator ? validator(query.trim()) : true;
 
   useEffect(() => {
@@ -55,6 +50,17 @@ export default function SearchForm({
       searchInput.current.setSelectionRange(0, searchInput.current.value.length);
     }
   }, [searchInput]);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onPointerDown = (event: PointerEvent) => {
+      if (menuRef.current && !menuRef.current.contains(event.target as Node)) {
+        setMenuOpen(false);
+      }
+    };
+    document.addEventListener('pointerdown', onPointerDown);
+    return () => document.removeEventListener('pointerdown', onPointerDown);
+  }, [menuOpen]);
 
   const updateQuery = (e: ChangeEvent<HTMLInputElement>) => {
     setQuery(e.target.value);
@@ -76,12 +82,13 @@ export default function SearchForm({
 
   const searchButton = (
     <Button
-      block
+      fullWidth
       size={size}
-      color="success"
-      onClick={callOnSearch}
+      color="primary"
+      onClick={callOnSearch as MouseEventHandler<HTMLButtonElement>}
       disabled={disableSearch}
       data-cy="SearchForm-submit"
+      className={searchOptions ? 'join-item' : ''}
     >
       {searchCopy}
     </Button>
@@ -89,43 +96,65 @@ export default function SearchForm({
 
   return (
     <div>
-      <Row className="mt-2 g-0">
-        <div className="col-12 col-sm-7 pe-sm-3">
-          <FormGroup>
-            <Label for="title" className="required sr-only">
+      <div className="flex flex-wrap gap-3 mt-2">
+        <div className="w-full sm:flex-1">
+          <div className="form-control w-full">
+            <label htmlFor={id} className="sr-only">
               {ariaLabel}
-            </Label>
+            </label>
             <input
               type="text"
               name={id}
               id={id}
               ref={searchInput}
-              className={`form-control form-control-${size}${inputIsInvalid ? ' is-invalid' : ''}`}
+              className={`input input-bordered w-full ${size === 'sm' ? 'input-sm' : ''} ${inputIsInvalid ? 'input-error' : ''}`}
               value={query}
               aria-invalid={inputIsInvalid}
               autoComplete={autocomplete || 'on'}
               readOnly={readOnly}
               onKeyDown={catchEnter}
               onChange={updateQuery}
-              maxLength={maxLength}
+              maxLength={maxLength || undefined}
               data-cy="SearchForm-input"
             />
-            <FormFeedback valid={query.length < 1 || isValid} data-cy="SongForm-invalid-feedback">
-              {feedbackMessageKey ? <Trans i18nKey={feedbackMessageKey} /> : 'Unknown error'}
-            </FormFeedback>
-          </FormGroup>
+            {inputIsInvalid && (
+              <div className="text-error text-sm mt-1" data-cy="SongForm-invalid-feedback">
+                {feedbackMessageKey ? <Trans i18nKey={feedbackMessageKey} /> : 'Unknown error'}
+              </div>
+            )}
+          </div>
         </div>
-        <div className="col-12 col-sm-5">
+        <div className="flex w-full justify-end sm:w-auto">
           {!searchOptions && searchButton}
           {searchOptions && (
-            <UncontrolledDropdown group className="w-100" data-cy="SearchForm-dropdown">
-              {searchButton}
-              <DropdownToggle caret color="success" data-cy="SearchForm-dropdown-toggle" />
-              <DropdownMenu data-cy="SearchForm-dropdown-menu">{searchOptions}</DropdownMenu>
-            </UncontrolledDropdown>
+            <div className="relative" ref={menuRef} data-cy="SearchForm-dropdown">
+              <div className="join">
+                {searchButton}
+                <Button
+                  size={size}
+                  color="primary"
+                  className="join-item rounded-s-none border-s-1 border-s-black/30"
+                  onClick={() => setMenuOpen((open) => !open)}
+                  aria-haspopup="menu"
+                  aria-expanded={menuOpen}
+                  data-cy="SearchForm-dropdown-toggle"
+                >
+                  <FontAwesomeIcon icon={faChevronDown} />
+                </Button>
+              </div>
+              {menuOpen && (
+                <ul
+                  className="menu bg-base-200 rounded-box absolute inset-e-0 z-1 mt-1 w-52 p-2 shadow"
+                  onClick={() => setMenuOpen(false)}
+                  data-cy="SearchForm-dropdown-menu"
+                >
+                  {searchOptions}
+                </ul>
+              )}
+            </div>
           )}
         </div>
-      </Row>
+      </div>
     </div>
   );
 }

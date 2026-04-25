@@ -72,7 +72,7 @@ export default function ScrobbleList({
     });
     return (
       <div className="ScrobbleList">
-        <div className={`d-flex ${isAlbum ? 'flex-column' : 'flex-column-reverse'}`}>{ScrobbleListContent}</div>
+        <div className={`flex ${isAlbum ? 'flex-col' : 'flex-col'}`}>{ScrobbleListContent}</div>
       </div>
     );
   } else {

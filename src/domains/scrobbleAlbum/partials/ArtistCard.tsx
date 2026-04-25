@@ -17,9 +17,9 @@ const ArtistCard = ({
   onClick: MouseEventHandler<HTMLAnchorElement>;
 }) => {
   return (
-    <div className={`artistCard ${className} my-2 py-2 rounded`} data-cy="ArtistCard">
-      <a href={artist.url} className="ms-2 d-flex h-100 align-items-center" data-artist-id={artistId} onClick={onClick}>
-        <Avatar url={artist.avatar?.sm} size="sm" alt={artist.name} isArtist />
+    <div className={`artistCard ${className} py-2 pe-1 rounded`} data-cy="ArtistCard">
+      <a href={artist.url} className="ms-2 flex items-center" data-artist-id={artistId} onClick={onClick}>
+        <Avatar url={artist.avatar?.sm} size="md" alt={artist.name} isArtist />
         <span className="artistCard-name ps-3">{artist.name}</span>
       </a>
     </div>

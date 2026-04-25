@@ -6,19 +6,19 @@ import { Trans, useTranslation } from 'react-i18next';
 import lazyWithPreload from 'react-lazy-with-preload';
 import { useDispatch } from 'react-redux';
 
-import { Alert, Button, FormGroup, Input, Label } from 'reactstrap';
+import { Button } from 'react-daisyui';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faQuestionCircle, faShoppingCart } from '@fortawesome/free-solid-svg-icons';
+import { faInfoCircle, faQuestionCircle, faShoppingCart } from '@fortawesome/free-solid-svg-icons';
 
 import { TurnstileWrapper } from 'components/Captcha';
-import ScrobbleList from 'components/ScrobbleList';
+import { TrackList } from 'components/Scrobble/TrackList';
+import Spinner from 'components/Spinner';
 import { useCaptcha } from 'hooks/useCaptcha';
 import { enqueueScrobble } from 'store/actions/scrobbleActions';
 
 import { cleanTitleWithPattern, CleanupPatternContext } from '../CleanupContext';
 import { AlbumMetadata } from './AlbumMetadata';
 import { EmptyDiscMessage } from './EmptyDiscMessage';
-import { TracklistFilter } from './TracklistFilter';
 
 import { DEFAULT_SONG_DURATION, getAmznLink } from 'Constants';
 
@@ -30,7 +30,15 @@ const DateTimePicker = lazyWithPreload(() => import('components/DateTimePicker')
 
 // ToDo: refactor this component completely.
 // It's too complex and carries several blocks from old code.
-export default function Tracklist({ albumInfo, tracks = [] }: { albumInfo: Album | null; tracks: Track[] }) {
+export default function Tracklist({
+  albumInfo,
+  isLoading = false,
+  tracks = [],
+}: {
+  albumInfo: Album | null;
+  isLoading: boolean;
+  tracks: Track[];
+}) {
   const dispatch = useDispatch();
   const { t } = useTranslation();
 
@@ -148,102 +156,101 @@ export default function Tracklist({ albumInfo, tracks = [] }: { albumInfo: Album
 
   return (
     <>
-      {hasAlbumInfo && (
-        <AlbumMetadata albumInfo={albumInfo} tracks={tracks}>
-          {albumHasTracks && (
-            <div className="align-self-end mb-0">
-              <FormGroup check inline>
-                <Input
-                  type="radio"
-                  id="useNowTimestamp"
-                  name="useCustomTimestamp"
-                  checked={!useCustomTimestamp}
-                  onChange={toggleCustomTimestamp}
-                />
-                <Label for="useNowTimestamp" check>
-                  <Trans i18nKey="now" />
-                </Label>
-              </FormGroup>
-              <FormGroup check inline>
-                <Input
+      <AlbumMetadata albumInfo={albumInfo} tracks={tracks} isLoading={!hasAlbumInfo}>
+        {hasAlbumInfo && albumHasTracks && (
+          <div className="self-end">
+            <label className="cursor-pointer label justify-start gap-2 me-4">
+              <input
+                type="radio"
+                id="useNowTimestamp"
+                name="useCustomTimestamp"
+                className="radio radio-sm"
+                checked={!useCustomTimestamp}
+                onChange={toggleCustomTimestamp}
+              />
+              <span className="label-text">
+                <Trans i18nKey="now" />
+              </span>
+            </label>
+            <span>
+              <label className="cursor-pointer label justify-start gap-2">
+                <input
                   type="radio"
                   id="useCustomTimestamp"
                   name="useCustomTimestamp"
+                  className="radio radio-sm"
                   checked={useCustomTimestamp}
                   onChange={toggleCustomTimestamp}
                 />
-                <Label for="useCustomTimestamp" check>
+                <span className="label-text">
                   <Trans i18nKey="customTimestamp" />
-                </Label>
-              </FormGroup>
+                </span>
+              </label>
               <FontAwesomeIcon
                 id="timestampInfoIcon"
                 icon={faQuestionCircle}
-                color="var(--bs-gray)"
+                className="text-gray-500 cursor-pointer ms-2 mb-1"
                 onClick={toggleTimestampCopy}
               />
-            </div>
-          )}
-        </AlbumMetadata>
+            </span>
+          </div>
+        )}
+      </AlbumMetadata>
+
+      {showTimestampCopy && (
+        <div role="alert" className="alert alert-info alert-soft items-start text-justify">
+          <FontAwesomeIcon icon={faInfoCircle} color="var(--color-info)" size="2x" className="mt-1 opacity-80" />
+          <span>
+            <Trans i18nKey="albumTimestampLogicDescription" />
+          </span>
+          <button className="btn btn-sm btn-ghost" onClick={toggleTimestampCopy}>
+            ✕
+          </button>
+        </div>
       )}
 
       {useCustomTimestamp && (
         <Suspense
           fallback={
-            <div>
-              <Trans i18nKey="loading">Loading...</Trans>
+            <div className="grid grid-cols-2 gap-4 mt-3 mb-4">
+              <div className="skeleton h-8"></div>
+              <div className="skeleton h-8"></div>
             </div>
           }
         >
-          <DateTimePicker value={customTimestamp} onChange={handleTimestampChange} />
+          <DateTimePicker className="mt-3 mb-4" value={customTimestamp} onChange={handleTimestampChange} />
         </Suspense>
       )}
-      <Alert
-        color="dark"
-        isOpen={showTimestampCopy}
-        toggle={toggleTimestampCopy}
-        className="text-justify mt-3"
-        fade={false}
-      >
-        <Trans i18nKey="albumTimestampLogicDescription" />
-      </Alert>
+
       {albumHasTracks && (
-        <div className="row">
-          <div className="my-2 col-3 col-lg-2 offset-lg-4 pe-0 text-end">
-            {amznLink && (
-              <a
-                href={amznLink}
-                className="w-100 btn btn-secondary"
-                target="_blank"
-                rel="noopener noreferrer"
-                title={t('buyOnAmzn')}
-              >
-                <FontAwesomeIcon icon={faShoppingCart} />
-              </a>
-            )}
-          </div>
-          <div className="my-2 col-9 col-lg-6">
-            <Button className="w-100 me-3" color="success" onClick={scrobbleSelectedTracks} disabled={!canScrobble}>
-              <Trans i18nKey={selectedTracks.size > 0 ? 'scrobbleSelected' : 'scrobbleAlbum'}>Scrobble it</Trans>
-            </Button>
-          </div>
+        <div className="flex flex-wrap items-center gap-2 my-2">
+          <div className="lg:flex-1" />
+          {amznLink && (
+            <a href={amznLink} className="btn" target="_blank" rel="noopener noreferrer" title={t('buyOnAmzn')}>
+              <FontAwesomeIcon icon={faShoppingCart} />
+            </a>
+          )}
+          <Button className="grow lg:flex-1" color="primary" onClick={scrobbleSelectedTracks} disabled={!canScrobble}>
+            <Trans i18nKey={selectedTracks.size > 0 ? 'scrobbleSelected' : 'scrobbleAlbum'}>Scrobble it</Trans>
+          </Button>
           <TurnstileWrapper action="scrobble-album" className="mt-1 mb-3" />
         </div>
       )}
 
-      <TracklistFilter />
-      <ScrobbleList
-        compact
-        isAlbum
-        noMenu
-        analyticsEventForScrobbles="Scrobble individual album song"
-        scrobbles={tracksUsingAlbumInfo}
-        onSelect={selectTrack}
-        selected={selectedTracks}
-        key={selectedTracks.size}
-      >
-        <EmptyDiscMessage />
-      </ScrobbleList>
+      {isLoading ? (
+        <Spinner />
+      ) : (
+        <TrackList
+          tracks={tracksUsingAlbumInfo}
+          selected={selectedTracks}
+          onSelect={selectTrack}
+          empty={<EmptyDiscMessage />}
+        >
+          <TrackList.Toolbar>
+            <TrackList.Filter />
+          </TrackList.Toolbar>
+        </TrackList>
+      )}
     </>
   );
 }

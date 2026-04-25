@@ -1,18 +1,28 @@
-import { useState } from 'react';
+import { useMemo } from 'react';
+import { useTranslation } from 'react-i18next';
 
-import { Tooltip as BSTooltip } from 'reactstrap';
+export type TooltipProps = ({ i18nKey: string; msg?: never } | { msg: string; i18nKey?: never }) & {
+  className?: string;
+  children: React.ReactNode;
+  placement?: 'top' | 'bottom' | 'left' | 'right';
+} & React.HTMLAttributes<HTMLDivElement>;
 
-import type { TooltipProps } from 'reactstrap';
-
-export default function Tooltip(props: TooltipProps) {
-  const [isOpen, setIsOpen] = useState(false);
-  const { target, children } = props;
-
-  const toggle = () => setIsOpen(!isOpen);
+export default function Tooltip({
+  i18nKey = '',
+  msg = '',
+  children,
+  className,
+  placement = 'top',
+  ...args
+}: TooltipProps) {
+  const { t } = useTranslation();
+  const message = useMemo(() => {
+    return i18nKey ? t(i18nKey) : msg;
+  }, [i18nKey, msg, t]);
 
   return (
-    <BSTooltip {...props} target={target} isOpen={isOpen} toggle={toggle}>
+    <div className={`tooltip tooltip-${placement}${className ? ' ' + className : ''}`} data-tip={message} {...args}>
       {children}
-    </BSTooltip>
+    </div>
   );
 }

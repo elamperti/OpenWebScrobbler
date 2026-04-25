@@ -1,3 +1,5 @@
+import { PROVIDER_DISCOGS } from 'Constants';
+
 import { albumGetInfoTransformer } from './albumGetInfoResponse.transformer';
 
 describe('Discogs transformer: album info', () => {
@@ -14,6 +16,7 @@ describe('Discogs transformer: album info', () => {
       releasedate: undefined,
       trackCount: 0,
       url: '',
+      source: PROVIDER_DISCOGS,
     });
   });
 
@@ -113,6 +116,7 @@ describe('Discogs transformer: album info', () => {
       cover: null,
       coverSizes: null,
       trackCount: 0,
+      source: PROVIDER_DISCOGS,
     });
   });
 

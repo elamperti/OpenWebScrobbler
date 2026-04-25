@@ -2,20 +2,21 @@ import { useEffect, useState } from 'react';
 import { Trans, useTranslation } from 'react-i18next';
 import { useLocation, useNavigate } from 'react-router-dom';
 
-import { Row } from 'reactstrap';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faUserFriends } from '@fortawesome/free-solid-svg-icons';
 
 import Avatar from 'components/Avatar';
 import SearchForm from 'components/SearchForm';
+import TitleWithIcon from 'components/TitleWithIcon';
 import useLocalStorage from 'hooks/useLocalStorage';
 import { usernameIsValid } from 'utils/common';
+
+import type { RecentUser } from 'utils/types/user';
 
 export function ScrobbleUserSearch() {
   const navigate = useNavigate();
   const { state: locationState } = useLocation();
   const { t } = useTranslation();
-  const [recentUsers] = useLocalStorage('recentUsers', []);
+  const [recentUsers] = useLocalStorage<RecentUser[]>('recentUsers', []);
   const [previousFailedSearch, setFailedSearch] = useState('');
   const [isSameUserAsBefore, setSameUserAsBefore] = useState(false);
 
@@ -37,12 +38,9 @@ export function ScrobbleUserSearch() {
   };
 
   return (
-    <Row className="flex-lg-grow-1 mt-3">
-      <div className="col-12 col-md-10 offset-md-1 col-lg-8 offset-lg-2 col-xl-6 offset-xl-3">
-        <h2 className="w-100 mb-3">
-          <FontAwesomeIcon icon={faUserFriends} className="me-2" />
-          <Trans i18nKey="scrobbleFromOtherUser">Scrobble from other user</Trans>
-        </h2>
+    <div className="flex-1 mt-3">
+      <div className="w-full md:w-10/12 lg:w-8/12 xl:w-1/2 mx-auto">
+        <TitleWithIcon icon={faUserFriends} i18nKey="scrobbleFromOtherUser" className="mb-3" />
         <Trans i18nKey="findFriendCopy">Enter a last.fm username to see their last tracks</Trans>:
         <SearchForm
           onSearch={searchUser}
@@ -58,20 +56,26 @@ export function ScrobbleUserSearch() {
         />
         {recentUsers.length > 0 && (
           <>
-            <h4>
+            <h3 className="h3 mt-4 mb-2">
               <Trans i18nKey="recentlySearchedUsers">Searched recently</Trans>
-            </h4>
-            <ul className="list-group mx-2 recent-users" data-cy="RecentUsers-list">
-              {recentUsers.map((recentUser) => (
-                <li key={recentUser} className="list-group-item sentry-mask" onClick={() => searchUser(recentUser)}>
-                  <Avatar url={'' /* ToDo: restore this */} alt={recentUser} size="sm" className="me-2" />
-                  {recentUser}
-                </li>
-              ))}
+            </h3>
+            <ul className="menu bg-base-200 rounded-box mx-2 w-auto recent-users" data-cy="RecentUsers-list">
+              {recentUsers.map((recentUser) => {
+                const name = typeof recentUser === 'string' ? recentUser : recentUser.name;
+                const avatar = typeof recentUser === 'string' ? null : recentUser.avatar;
+                return (
+                  <li key={name} className="sentry-mask cursor-pointer" onClick={() => searchUser(name)}>
+                    <a>
+                      <Avatar url={avatar} alt={name} size="sm" className="me-2" />
+                      {name}
+                    </a>
+                  </li>
+                );
+              })}
             </ul>
           </>
         )}
       </div>
-    </Row>
+    </div>
   );
 }

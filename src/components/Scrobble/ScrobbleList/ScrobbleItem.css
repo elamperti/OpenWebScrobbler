@@ -1,0 +1,6 @@
+.ScrobbleItem {
+  & del {
+    color: var(--color-red-800) !important;
+    background-color: rgba(255, 32, 0, 0.2);
+  }
+}

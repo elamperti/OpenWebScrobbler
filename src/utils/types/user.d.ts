@@ -6,3 +6,8 @@ export type User = {
   avatar: Avatar;
   url?: string;
 };
+
+export type RecentUser = {
+  name: string;
+  avatar: string | null;
+};

@@ -3,10 +3,9 @@ import addDays from 'date-fns/addDays';
 import addSeconds from 'date-fns/addSeconds';
 import ReactGA from 'react-ga-neo';
 import { Trans } from 'react-i18next';
-import { lazyWithPreload } from 'react-lazy-with-preload';
 import { useDispatch } from 'react-redux';
 
-import { Button, ButtonGroup, Form, FormGroup, Input, Label } from 'reactstrap';
+import { Button, Radio } from 'react-daisyui';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faLightbulb } from '@fortawesome/free-regular-svg-icons';
 import { faExchangeAlt, faHeart, faThumbtack, faWandMagicSparkles } from '@fortawesome/free-solid-svg-icons';
@@ -23,14 +22,13 @@ import { DEFAULT_SONG_DURATION } from 'Constants';
 import './SongForm.css';
 
 import { TurnstileWrapper } from 'components/Captcha';
+import DateTimePicker from 'components/DateTimePicker';
+import Tooltip from 'components/Tooltip';
 import { trackGetInfo } from 'utils/clients/lastfm/methods/trackGetInfo';
 import { splitArtistTitleFromText } from 'utils/string';
 
 import type { Scrobble } from 'utils/types/scrobble';
 import type { SongMatch } from 'utils/types/string';
-
-const DateTimePicker = lazyWithPreload(() => import('components/DateTimePicker'));
-const Tooltip = lazyWithPreload(() => import('components/Tooltip'));
 
 const controlOrder = ['artist', 'title', 'album']; // Used for arrow navigation
 
@@ -88,12 +86,7 @@ export function SongForm() {
 
   useEffect(() => {
     document.getElementById('artist').focus();
-    Tooltip.preload();
   }, []);
-
-  useEffect(() => {
-    if (isCustomDate) DateTimePicker.preload();
-  }, [isCustomDate]);
 
   useEffect(() => {
     validateForm();
@@ -302,193 +295,187 @@ export function SongForm() {
   };
 
   return (
-    <Form className="SongForm" data-cy="SongForm">
-      <FormGroup className="row">
-        <Label for="artist" className="col-sm-3 required">
-          <Trans i18nKey="artist">Artist</Trans>
-        </Label>
-        <div className="col-10 col-sm-8 p-0 input-with-lock">
-          <Input
-            bsSize="sm"
-            type="text"
-            name="artist"
-            id="artist"
-            tabIndex={1}
-            className="has-button"
-            data-cy="SongForm-artist"
-            value={artist}
-            onChange={(e) => setArtist((e.target as HTMLInputElement).value)}
-            onKeyUp={catchKeys}
-            onPaste={catchPaste}
-          />
-          <div
-            className="lock-button rounded"
-            id="lock-artist"
-            data-cy="SongForm-artist-lock"
-            onClick={toggleLock('artist')}
-          >
-            <FontAwesomeIcon className={locks.artist ? 'active' : ''} icon={faThumbtack} />
-          </div>
-          <Tooltip target="lock-artist">
-            <Trans i18nKey="lockArtist">Lock artist</Trans>
-          </Tooltip>
-        </div>
-        <div className="col-1 swaptool-top">
-          <span>⏋</span>
-          <Button onClick={swapArtistTitle} data-cy="SongForm-swap" id="btn-swap" size="sm">
-            <FontAwesomeIcon rotation={90} icon={faExchangeAlt} />
-          </Button>
-        </div>
-        <Tooltip placement="left" target="btn-swap">
-          <Trans i18nKey="swapArtistTitle">Swap artist and track</Trans>
-        </Tooltip>
-      </FormGroup>
-      <FormGroup className="row">
-        <Label for="title" className="col-sm-3 required">
-          <Trans i18nKey="title">Title</Trans>
-        </Label>
-        <div className="col-10 col-sm-8 p-0">
-          <Input
-            bsSize="sm"
-            type="text"
-            name="title"
-            id="title"
-            tabIndex={2}
-            data-cy="SongForm-title"
-            value={title}
-            onChange={(e) => setTitle((e.target as HTMLInputElement).value)}
-            onKeyUp={catchKeys}
-            onPaste={catchPaste}
-          />
-        </div>
-        <div className="col-1 swaptool-bottom">
-          <span>⏌</span>
-        </div>
-      </FormGroup>
-      <FormGroup className="row">
-        <Label for="album" className="col-sm-3">
-          <Trans i18nKey="album">Album</Trans>
-        </Label>
-        <div className="col-sm-9 p-0 input-with-lock">
-          <Input
-            bsSize="sm"
-            type="text"
-            name="album"
-            id="album"
-            tabIndex={3}
-            className={'has-two-buttons ' + albumAutoFillStatus}
-            data-cy="SongForm-album"
-            value={album}
-            onChange={(e) => setAlbum((e.target as HTMLInputElement).value)}
-            onKeyUp={catchKeys}
-          />
-
-          <div
-            className={'lock-button rounded ' + albumAutoFillStatus}
-            id="lock-album"
-            data-cy="SongForm-album-lock"
-            onClick={toggleLock('album')}
-          >
-            <FontAwesomeIcon className={locks.album ? 'active' : ''} icon={faThumbtack} />
-          </div>
-          <Tooltip target="lock-album">
-            <Trans i18nKey="lockAlbum">Lock album</Trans>
-          </Tooltip>
-
-          <div
-            className={'autofill-button rounded ' + albumAutoFillStatus}
-            id="autofill-album"
-            data-cy="SongForm-autofill-button"
-            onClick={autoFillAlbum}
-          >
-            <FontAwesomeIcon
-              icon={faWandMagicSparkles}
-              className={formIsValid || albumAutoFillStatus === AutoFillStatus.Fail ? '' : 'disabled'}
-            />
-          </div>
-          <Tooltip target="autofill-album">
-            {formIsValid ? (
-              <Trans i18nKey="autoFillAlbum">Fill album name from last.fm</Trans>
-            ) : (
-              <Trans i18nKey="autoFillAlbumInvalidForm">Enter artist and track for album auto-fill</Trans>
-            )}
-          </Tooltip>
-        </div>
-      </FormGroup>
-      <FormGroup className="row">
-        <Label for="album" className="col-sm-3">
-          <Trans i18nKey="albumArtist">Album artist</Trans>
-        </Label>
-        <div className="col-sm-9 p-0">
-          <Input
-            bsSize="sm"
-            type="text"
-            name="albumArtist"
-            id="albumArtist"
-            tabIndex={3}
-            className="has-button"
-            data-cy="SongForm-albumArtist"
-            value={albumArtist}
-            onChange={(e) => setAlbumArtist((e.target as HTMLInputElement).value)}
-            onKeyUp={catchKeys}
-          />
-        </div>
-      </FormGroup>
-      <FormGroup className="row">
-        <Label className="col-sm-3">
-          <Trans i18nKey="timestamp">Timestamp</Trans>
-        </Label>
-        <div className="col-sm-9 p-0">
-          <ButtonGroup className="w-100">
-            <Button
-              onClick={toggleTimestampMode}
-              aria-pressed={!isCustomDate}
-              data-cy="timestampMode-now"
-              active={!isCustomDate}
-              size="sm"
-              className="w-50"
-              outline
-            >
-              <Trans i18nKey="now">Now</Trans>
-            </Button>
-            <Button
-              onClick={toggleTimestampMode}
-              aria-pressed={isCustomDate}
-              data-cy="timestampMode-custom"
-              active={isCustomDate}
-              size="sm"
-              className="w-50"
-              outline
-            >
-              <Trans i18nKey="custom">Custom</Trans>
-            </Button>
-          </ButtonGroup>
-          {isCustomDate && (
-            <Suspense
-              fallback={
-                <div>
-                  <Trans i18nKey="loading">Loading...</Trans>
+    <div className="SongForm" data-cy="SongForm">
+      <div className="flex flex-col gap-y-4">
+        <div className="flex flex-col sm:flex-row sm:items-center">
+          <label htmlFor="artist" className="sm:w-1/4 shrink-0 mb-1 sm:mb-0 required">
+            <Trans i18nKey="artist">Artist</Trans>
+          </label>
+          <div className="flex items-stretch flex-1 min-w-0">
+            <div className="flex-1 min-w-0 p-0 input-with-lock">
+              <input
+                type="text"
+                name="artist"
+                id="artist"
+                tabIndex={1}
+                className="input input-sm w-full has-button"
+                data-cy="SongForm-artist"
+                value={artist}
+                onChange={(e) => setArtist((e.target as HTMLInputElement).value)}
+                onKeyUp={catchKeys}
+                onPaste={catchPaste}
+              />
+              <Tooltip i18nKey="lockArtist" className="lock-button">
+                <div id="lock-artist" data-cy="SongForm-artist-lock" onClick={toggleLock('artist')}>
+                  <FontAwesomeIcon className={locks.artist ? 'active' : ''} icon={faThumbtack} />
                 </div>
-              }
-            >
-              <DateTimePicker value={timestamp} onChange={setTimestamp} />
-            </Suspense>
-          )}
-          <div className="row">
-            <div className="col-12 mt-1">
-              <FontAwesomeIcon icon={faLightbulb} />{' '}
-              <Trans i18nKey="lastfmWillRejectOldTimestamps">Last.fm will reject scrobbles older than two weeks</Trans>
+              </Tooltip>
+            </div>
+            <div className="w-1/12 ps-3 text-nowrap swaptool-top">
+              <span className="select-none inline-block rtl:transform-[scaleX(-1)]">⏋</span>
+              <Tooltip
+                placement="left"
+                i18nKey="swapArtistTitle"
+                className="relative top-[2em] sm:top-[1.2em] inset-s-[-1.05em]"
+              >
+                <button onClick={swapArtistTitle} className="btn btn-sm border-0" data-cy="SongForm-swap" id="btn-swap">
+                  <FontAwesomeIcon rotation={90} icon={faExchangeAlt} size="sm" />
+                </button>
+              </Tooltip>
             </div>
           </div>
         </div>
-      </FormGroup>
+        <div className="flex flex-col sm:flex-row sm:items-center">
+          <label htmlFor="title" className="sm:w-1/4 shrink-0 mb-1 sm:mb-0 required">
+            <Trans i18nKey="title">Title</Trans>
+          </label>
+          <div className="flex items-stretch flex-1 min-w-0">
+            <div className="flex-1 min-w-0 p-0">
+              <input
+                type="text"
+                name="title"
+                id="title"
+                tabIndex={2}
+                className="input input-sm w-full"
+                data-cy="SongForm-title"
+                value={title}
+                onChange={(e) => setTitle((e.target as HTMLInputElement).value)}
+                onKeyUp={catchKeys}
+                onPaste={catchPaste}
+              />
+            </div>
+            <div className="w-1/12 ps-3 swaptool-bottom">
+              <span className="select-none inline-block rtl:transform-[scaleX(-1)]">⏌</span>
+            </div>
+          </div>
+        </div>
+        <div className="flex flex-col sm:flex-row sm:items-center">
+          <label htmlFor="album" className="sm:w-1/4 shrink-0 mb-1 sm:mb-0">
+            <Trans i18nKey="album">Album</Trans>
+          </label>
+          <div className="flex-1 min-w-0 p-0 input-with-lock">
+            <input
+              type="text"
+              name="album"
+              id="album"
+              tabIndex={3}
+              className="input input-sm w-full has-two-buttons"
+              data-cy="SongForm-album"
+              value={album}
+              onChange={(e) => setAlbum((e.target as HTMLInputElement).value)}
+              onKeyUp={catchKeys}
+            />
 
+            <Tooltip i18nKey="lockAlbum" className="lock-button">
+              <div id="lock-album" data-cy="SongForm-album-lock" onClick={toggleLock('album')}>
+                <FontAwesomeIcon className={locks.album ? 'active' : ''} icon={faThumbtack} />
+              </div>
+            </Tooltip>
+
+            <Tooltip i18nKey={formIsValid ? 'autoFillAlbum' : 'autoFillAlbumInvalidForm'} className="autofill-button">
+              <div
+                className={albumAutoFillStatus}
+                id="autofill-album"
+                data-cy="SongForm-autofill-button"
+                onClick={autoFillAlbum}
+              >
+                <FontAwesomeIcon
+                  icon={faWandMagicSparkles}
+                  className={formIsValid || albumAutoFillStatus === AutoFillStatus.Fail ? '' : 'disabled'}
+                />
+              </div>
+            </Tooltip>
+          </div>
+        </div>
+        <div className="flex flex-col sm:flex-row sm:items-center">
+          <label htmlFor="albumArtist" className="sm:w-1/4 shrink-0 mb-1 sm:mb-0">
+            <Trans i18nKey="albumArtist">Album artist</Trans>
+          </label>
+          <div className="flex-1 min-w-0 p-0">
+            <input
+              type="text"
+              name="albumArtist"
+              id="albumArtist"
+              tabIndex={3}
+              className="input input-sm w-full has-button"
+              data-cy="SongForm-albumArtist"
+              value={albumArtist}
+              onChange={(e) => setAlbumArtist((e.target as HTMLInputElement).value)}
+              onKeyUp={catchKeys}
+            />
+          </div>
+        </div>
+        <div className="flex flex-col sm:flex-row sm:items-start">
+          <label className="sm:w-1/4 shrink-0 mb-1 sm:mb-0 sm:pt-1">
+            <Trans i18nKey="timestamp">Timestamp</Trans>
+          </label>
+          <div className="flex-1 min-w-0 p-0">
+            <div className="flex gap-4">
+              <label className="label cursor-pointer gap-2 py-1">
+                <Radio
+                  name="timestampMode"
+                  checked={!isCustomDate}
+                  onChange={toggleTimestampMode}
+                  data-cy="timestampMode-now"
+                  size="sm"
+                />
+                <span className="label-text">
+                  <Trans i18nKey="now">Now</Trans>
+                </span>
+              </label>
+              <label className="label cursor-pointer gap-2 py-1">
+                <Radio
+                  name="timestampMode"
+                  checked={isCustomDate}
+                  onChange={toggleTimestampMode}
+                  data-cy="timestampMode-custom"
+                  size="sm"
+                />
+                <span className="label-text">
+                  <Trans i18nKey="custom">Custom</Trans>
+                </span>
+              </label>
+            </div>
+          </div>
+        </div>
+        {isCustomDate && (
+          <div>
+            <>
+              <Suspense
+                fallback={
+                  <div>
+                    <Trans i18nKey="loading">Loading...</Trans>
+                  </div>
+                }
+              >
+                <DateTimePicker value={timestamp} onChange={setTimestamp} />
+              </Suspense>
+              <div className="mt-1 text-info border-0 p-2 px-4 text-xs">
+                <FontAwesomeIcon icon={faLightbulb} />{' '}
+                <Trans i18nKey="lastfmWillRejectOldTimestamps">
+                  Last.fm will reject scrobbles older than two weeks
+                </Trans>
+              </div>
+            </>
+          </div>
+        )}
+      </div>
       <TurnstileWrapper action="scrobble-song" className="mb-2 mx-auto" />
 
       <Button
-        className="scrobble-button mt-2"
+        className="scrobble-button mt-4"
         tabIndex={4}
-        color="success"
+        color="primary"
         onClick={scrobbleSong}
         data-cy="scrobble-button"
         disabled={!formIsValid || settingsLoading}
@@ -497,13 +484,13 @@ export function SongForm() {
       </Button>
 
       {!settings?.hasActiveSubscription && (
-        <div className="donation-cta mt-2">
+        <div className="text-center text-sm text-secondary mt-2">
           <a href="https://www.patreon.com/OpenScrobbler" rel="noopener">
             <Trans i18nKey="considerDonating">Consider donating to the project!</Trans>
           </a>
-          <FontAwesomeIcon icon={faHeart} />
+          <FontAwesomeIcon className="ms-2" icon={faHeart} />
         </div>
       )}
-    </Form>
+    </div>
   );
 }

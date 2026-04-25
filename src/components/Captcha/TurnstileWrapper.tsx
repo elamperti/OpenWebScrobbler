@@ -9,7 +9,7 @@ import { getTurnstileSiteKey } from 'Constants';
 
 import type { BoundTurnstileObject, TurnstileProps } from 'react-turnstile';
 
-import './TurnstileWrapper.scss';
+import './TurnstileWrapper.css';
 
 import { useFeatureIsOn } from '@growthbook/growthbook-react';
 

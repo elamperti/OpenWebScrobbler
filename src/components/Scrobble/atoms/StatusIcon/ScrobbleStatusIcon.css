@@ -1,0 +1,17 @@
+.status-icon {
+  display: block;
+  text-align: center;
+
+  & .fa-check {
+    color: var(--color-green-500);
+  }
+
+  & .fa-circle,
+  & .fa-xmark {
+    color: var(--color-red-600);
+  }
+
+  & .fa-compact-disc {
+    color: var(--color-gray-400);
+  }
+}

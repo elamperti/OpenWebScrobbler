@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 
-import { Button, Input } from 'reactstrap';
+import { Button, Input } from 'react-daisyui';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faPencilAlt, faUndoAlt } from '@fortawesome/free-solid-svg-icons';
 
@@ -67,28 +67,27 @@ const EditableText: React.FC<EditableTextProps> = ({ value, onEdit, className = 
   };
 
   return (
-    <div className={`editable-text d-inline-flex align-items-center ${className}`}>
+    <div className={`editable-text inline-flex items-center ${className}`}>
       {isEditing ? (
         <Input
-          innerRef={inputRef}
+          ref={inputRef}
           type="text"
           value={inputValue}
-          onChange={handleChange}
-          onKeyDown={handleKeyDown}
+          onChange={handleChange as any}
+          onKeyDown={handleKeyDown as any}
           onBlur={saveChanges}
-          bsSize="sm"
-          className="editable-text-input"
+          size="sm"
+          className="editable-text-input flex-1"
         />
       ) : (
-        <div>
+        <div className="inline-flex items-center">
           <span className="editable-text-value">{inputValue}</span>
           {!disabled && (
-            <div className="d-inline-flex ms-1 align-items-center gap-1 editable-text-actions">
+            <div className="inline-flex ml-1 items-center gap-1 editable-text-actions">
               <Button
                 onClick={handleEditClick}
-                className="editable-text-button edit-button"
+                className="editable-text-button edit-button btn-ghost border-0 btn-sm px-2"
                 title="Edit"
-                color="link"
                 size="sm"
               >
                 <FontAwesomeIcon icon={faPencilAlt} />
@@ -96,9 +95,8 @@ const EditableText: React.FC<EditableTextProps> = ({ value, onEdit, className = 
               {isModified && (
                 <Button
                   onClick={handleResetClick}
-                  className="editable-text-button reset-button"
+                  className="editable-text-button btn-ghost border-0 btn-sm px-2 color-red-700 hover:color-red-500"
                   title="Reset to original value"
-                  color="link"
                   size="sm"
                 >
                   <FontAwesomeIcon icon={faUndoAlt} />

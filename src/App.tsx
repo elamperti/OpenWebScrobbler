@@ -10,20 +10,23 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import Routes from 'Routes';
 import { useRegisterSW } from 'virtual:pwa-register/react';
 
+import { Theme } from 'react-daisyui';
+
 import AlertZone from 'components/AlertZone';
 import AnalyticsListener from 'components/AnalyticsListener';
 import { CaptchaContext } from 'components/Captcha/CaptchaContext';
 import Footer from 'components/Footer';
 import Navigation from 'components/Navigation';
-import { SettingsModalContext } from 'components/SettingsModal/SettingsModalContext';
 import Spinner from 'components/Spinner';
+import { ToastProvider, ToastViewport } from 'components/Toast';
 import UpdateToast from 'components/UpdateToast';
+import { SettingsModalContext } from 'domains/Settings/SettingsModalContext';
 import { useLanguage } from 'hooks/useLanguage';
 import { useUserData } from 'hooks/useUserData';
 import { interceptAxios } from 'utils/axios';
 import { fallbackLng, languageList } from 'utils/i18n';
 
-const SettingsModal = lazyWithPreload(() => import('components/SettingsModal'));
+const SettingsModal = lazyWithPreload(() => import('domains/Settings'));
 
 function App() {
   const dispatch = useDispatch();
@@ -89,29 +92,34 @@ function App() {
   }, [user]);
 
   const LoadingSpinner = (
-    <div id="ows-loading">
+    <div className="flex h-screen w-full items-center">
       <Spinner noTranslation={!i18nReady} />
     </div>
   );
 
   return (
     <Suspense fallback={LoadingSpinner}>
-      <SettingsModalContext.Provider value={{ isOpen: modalIsOpen, setSettingsModalVisible: setModalIsOpen }}>
-        {isLoggedIn && <SettingsModal />}
-        <Navigation />
-      </SettingsModalContext.Provider>
-      <div className="d-flex flex-column" style={{ height: 'calc(100vh - 86px)' }}>
-        {process.env.REACT_APP_ANALYTICS_CODE && <AnalyticsListener />}
-        {serviceWorker.needRefresh[0] && <UpdateToast onUpdate={serviceWorker.updateServiceWorker} />}
-
-        <AlertZone />
-        <main className="container flex-wrap flex-grow-1">
-          <CaptchaContext.Provider value={{ captchaToken, setCaptchaToken }}>
-            <Routes />
-          </CaptchaContext.Provider>
-        </main>
-        <Footer />
-      </div>
+      <Theme dataTheme="ows" className="flex flex-col gap-4 min-h-screen lg:h-screen ows-main-bg">
+        <ToastProvider>
+          <SettingsModalContext.Provider value={{ isOpen: modalIsOpen, setSettingsModalVisible: setModalIsOpen }}>
+            {isLoggedIn && <SettingsModal />}
+            <Navigation />
+          </SettingsModalContext.Provider>
+          <div className="flex flex-col flex-1 min-h-0 lg:overflow-y-auto">
+            {process.env.REACT_APP_ANALYTICS_CODE && <AnalyticsListener />}
+            {serviceWorker.needRefresh[0] && <UpdateToast onUpdate={serviceWorker.updateServiceWorker} />}
+            <UpdateToast />
+            <AlertZone />
+            <main className="container mx-auto w-full px-4 lg:flex lg:flex-col lg:flex-1 lg:min-h-0 mb-6">
+              <CaptchaContext.Provider value={{ captchaToken, setCaptchaToken }}>
+                <Routes />
+              </CaptchaContext.Provider>
+            </main>
+          </div>
+          <Footer />
+          <ToastViewport />
+        </ToastProvider>
+      </Theme>
     </Suspense>
   );
 }

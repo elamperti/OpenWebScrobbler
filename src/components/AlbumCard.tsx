@@ -1,10 +1,11 @@
-import { random } from 'lodash-es';
 import { LazyLoadImage } from 'react-lazy-load-image-component';
 
 import type { CSSProperties } from 'react';
 
 import 'react-lazy-load-image-component/src/effects/opacity.css';
 import './AlbumCard.css';
+
+import { GenericAlbumIcon } from './Scrobble/atoms/GenericAlbumIcon/GenericAlbumIcon';
 
 import type { AlbumCover, AlbumCoverSizes } from 'utils/types/album';
 
@@ -31,19 +32,18 @@ export default function AlbumCard({
   let srcset = '';
 
   if (background) {
-    albumCardStyle.backgroundColor = '#A0A0A0';
     if (sizes && background.lg) {
       srcset = `${background.sm} ${sizes.sm}w, ${background.lg} ${sizes.lg}w`;
     }
-  } else {
-    albumCardStyle.backgroundColor = `hsl(${random(0, 359)},50%,30%)`;
+    // } else { // In the past, the background was random. Maybe someday reimplement this?
+    //   albumCardStyle.backgroundColor = `hsl(${random(0, 359)},50%,30%)`;
   }
 
   const albumCaption = name && (
     <div className="albumCard-caption px-3 pb-2">
       {year && (
         <>
-          <small className="albumCard-year badge badge-secondary">{year}</small>
+          <span className="albumCard-year badge bg-black/40 px-1.5 border-0 text-xs">{year}</span>
           <br />
         </>
       )}
@@ -53,7 +53,9 @@ export default function AlbumCard({
     </div>
   );
 
-  const albumArt = background?.sm && (
+  const albumArt = !background?.sm ? (
+    <GenericAlbumIcon showLabel={!(name || artist)} />
+  ) : (
     <LazyLoadImage className="albumArt" src={background.sm} srcSet={srcset} alt={name} effect="opacity" />
   );
 

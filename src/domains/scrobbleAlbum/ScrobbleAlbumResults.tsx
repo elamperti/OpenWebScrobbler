@@ -3,11 +3,10 @@ import { useQuery } from '@tanstack/react-query';
 import { Trans } from 'react-i18next';
 import { useLocation, useParams, useSearchParams } from 'react-router-dom';
 
-import { Row } from 'reactstrap';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faCompactDisc } from '@fortawesome/free-solid-svg-icons';
 
 import Spinner from 'components/Spinner';
+import TitleWithIcon from 'components/TitleWithIcon';
 import { albumSearch as DiscogsSearch } from 'utils/clients/discogs';
 import { albumSearch as LastFmSearch } from 'utils/clients/lastfm';
 import { sanitizeProvider } from 'utils/common';
@@ -45,16 +44,13 @@ export function ScrobbleAlbumResults() {
 
   return (
     <>
-      <h2 className="m-0 d-inline">
-        <FontAwesomeIcon icon={faCompactDisc} className="me-2" />
-        <Trans i18nKey="scrobbleAlbum">Scrobble Album</Trans>
-      </h2>
+      <TitleWithIcon icon={faCompactDisc} i18nKey="scrobbleAlbum" className="m-0 inline" />
       <AlbumBreadcrumb albumQuery={query} dataProvider={dataProvider} showProviderDropdown={true} />
-      <Row className="mb-4">
-        <div className="col-md-8">
+      <div className="grid grid-cols-1 md:grid-cols-12 gap-4 mb-4">
+        <div className="md:col-span-8">
           {isFetching ? <Spinner /> : <AlbumResults albums={data} query={query} useFullWidth={false} />}
         </div>
-        <div className="col-md-4">
+        <div className="md:col-span-4">
           <h3 className="mt-3 mb-0">
             <Trans i18nKey="artist" count={3}>
               Artist
@@ -62,7 +58,7 @@ export function ScrobbleAlbumResults() {
           </h3>
           <ArtistResults query={query} dataProvider={dataProvider} />
         </div>
-      </Row>
+      </div>
     </>
   );
 }

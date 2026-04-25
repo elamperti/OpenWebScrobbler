@@ -11,10 +11,11 @@
   "importOrder": [
     "^(vitest|@testing-library)",
     "^(react|react-dom/client)$",
+    "^@storybook",
     "<BUILTIN_MODULES>",
     "<THIRD_PARTY_MODULES>",
     "",
-    "^(reactstrap|react-day|react-time)",
+    "^(react-daisyui|react-day|react-time)",
     "^@fortawesome/react-fontawesome",
     "^@fortawesome",
     "",

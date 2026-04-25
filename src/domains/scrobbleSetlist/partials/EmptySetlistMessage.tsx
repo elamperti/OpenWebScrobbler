@@ -14,12 +14,18 @@ export function EmptySetlistMessage() {
 
   return (
     <div className="row">
-      <div className="col-12 text-center mt-4">
-        <FontAwesomeIcon icon={faBolt} transform="shrink-5 down-2 left-2 rotate-120" mask={faGuitar} size="4x" />
+      <div className="col-12 text-center mt-8">
+        <FontAwesomeIcon
+          icon={faBolt}
+          transform="shrink-5 down-2 left-2 rotate-120"
+          className="opacity-60"
+          mask={faGuitar}
+          size="4x"
+        />
         <p className="mt-2">
           <Trans i18nKey="emptySetlist">This setlist seems to be empty.</Trans>
         </p>
-        <a href="/scrobble/album" onClick={goBack} className="my-2">
+        <a href="/scrobble/album" onClick={goBack} className="my-2 btn btn-ghost border-1">
           <FontAwesomeIcon icon={faArrowLeft} /> <Trans i18nKey="goBack">Go back</Trans>
         </a>
       </div>

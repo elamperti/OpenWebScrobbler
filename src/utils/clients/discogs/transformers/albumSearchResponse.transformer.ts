@@ -1,3 +1,5 @@
+import { PROVIDER_DISCOGS } from 'Constants';
+
 export function albumSearchTransformer(response: any) {
   const results = response?.data?.results || [];
 
@@ -7,6 +9,7 @@ export function albumSearchTransformer(response: any) {
         artist: '', // It's part of the name, impossible to tell
         discogsId: album.type === 'master' ? album.master_id.toString() : `release-${album.id}`,
         name: album.title,
+        source: PROVIDER_DISCOGS,
         url: `https://www.discogs.com/${album.type}/${album.id}`,
         releasedate: album.year && parseInt(album.year) > 0 ? album.year : undefined,
         cover: {

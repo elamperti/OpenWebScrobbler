@@ -1,3 +1,5 @@
+import { PROVIDER_LASTFM } from 'Constants';
+
 import { topAlbumsTransformer } from './topAlbumsResponse.transformer';
 
 describe('Last.fm transformer: top albums', () => {
@@ -38,6 +40,7 @@ describe('Last.fm transformer: top albums', () => {
         },
         mbid: '1',
         name: 'title',
+        source: PROVIDER_LASTFM,
       },
     ]);
   });

@@ -64,6 +64,9 @@ class BootstrapBreakpointEvent extends EventTarget {
 
 const __breakpointListener = new BootstrapBreakpointEvent();
 
+/**
+ * @deprecated
+ */
 export function useBootstrapBreakpoint(returnBreakpointName = false) {
   const [breakpoint, setBreakpoint] = useState(__breakpointListener.current);
 

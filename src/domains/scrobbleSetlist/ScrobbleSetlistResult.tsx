@@ -1,13 +1,12 @@
 import { useEffect, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
-import { Trans } from 'react-i18next';
 import { useParams } from 'react-router-dom';
 
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faList } from '@fortawesome/free-solid-svg-icons';
 
 import Paginator from 'components/Paginator';
 import Spinner from 'components/Spinner';
+import TitleWithIcon from 'components/TitleWithIcon';
 import { searchSetlist } from 'utils/clients/api/methods/setlistSearchByArtist';
 
 import { SetlistList } from './partials/SetlistList';
@@ -32,10 +31,7 @@ export function ScrobbleSetlistResult() {
 
   return (
     <>
-      <h2>
-        <FontAwesomeIcon icon={faList} className="me-2" />
-        <Trans i18nKey="scrobbleSetlist">Scrobble Setlist</Trans>
-      </h2>
+      <TitleWithIcon icon={faList} i18nKey="scrobbleSetlist" />
       {isLoading ? (
         <Spinner />
       ) : (
