@@ -12,7 +12,7 @@ This repository contains the frontend code for Open Scrobbler, a tool that allow
 | **Component dev**   | Storybook 10                     |
 | **Backend**         | Accessed through an API          |
 | **Package manager** | yarn                             |
-| **Testing**         | Vitest (unit), Cypress (E2E)     |
+| **Testing**         | Vitest (unit), Playwright (E2E)  |
 | **CI**              | GitHub Actions                   |
 
 ---
@@ -34,9 +34,9 @@ This repository contains the frontend code for Open Scrobbler, a tool that allow
 ├─ .storybook/         # Storybook config (main.ts, preview.tsx)
 ├─ public/             # Static assets (favicon, manifest, etc.)
 │  └─ locales/         # Localization files (JSON)
-├─ cypress/            # Cypress config and tests
-│  ├─ fixtures/        # Test data (mocked API responses)
-│  └─ e2e/             # End-to-end tests
+├─ test/               # Playwright E2E tests, fixtures and unit test setup
+│  ├─ e2e/             # End-to-end specs and shared helpers
+│  └─ fixtures/        # Test data (mocked API responses)
 ├─ .github/            # GitHub configs
 │  └─ workflows/       # CI pipelines (GitHub Actions)
 ├─ .husky/             # Git hooks (pre-commit, etc.)
@@ -118,10 +118,10 @@ Agents **must not** write to `public/` and **must refrain** from touching `.gith
 | Level     | Tool                           | Notes                            |
 | --------- | ------------------------------ | -------------------------------- |
 | **Unit**  | Vitest + React‑Testing‑Library | Aim > 90 % critical paths        |
-| **E2E**   | Cypress                        | Runs on Chromium & Firefox in CI |
+| **E2E**   | Playwright                     | Runs on Chrome in CI             |
 
 - Place unit tests in a `*.test.ts` right next to source files.
-- E2E tests live in `cypress/e2e`.
+- E2E tests live in `test/e2e/`.
 - All tests must be deterministic, idempotent, and clean up after themselves.
 - Assume tests will run in different timezones.
 - Avoid the "should" prefix in test names, start with verb phrases that describe the behavior being tested.

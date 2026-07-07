@@ -37,7 +37,7 @@ export function Callback() {
   const user = useUserData();
   const settings = useSettings();
 
-  // ToDo: remove from window, used only to stub with Cypress :(
+  // ToDo: remove from window, used only to stub in E2E tests :(
   const turnstileSiteKey = (window.getTurnstileSiteKey ?? getTurnstileSiteKey)();
   const [turnstileLoading, setTurnstileLoaded] = useState(false);
   const [turnstileError, setTurnstileError] = useState(false);

@@ -22,5 +22,5 @@ describe('DateTime Picker', () => {
     expect(onChange).not.toHaveBeenCalled();
   });
 
-  // ToDo: test date/time changes? Maybe with Cypress is easier
+  // Note: date/time changes are covered by the E2E tests (e2e/scrobbleSong/scrobble-song-submit.spec.ts)
 });

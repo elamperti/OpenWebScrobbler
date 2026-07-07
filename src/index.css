@@ -244,3 +244,12 @@ hr {
 @source inline("modal modal-open modal-box modal-action modal-backdrop");
 @source inline("modal-{top,middle,bottom,start,end}");
 @source inline("tabs tabs-box tab tab-active tab-disabled");
+@source inline("dropdown dropdown-content dropdown-open dropdown-hover");
+@source inline("dropdown-{top,bottom,start,end}");
+
+/* Display utilities on dropdown menus (e.g. `grid`) override daisyUI's
+   `display: none` for the closed state, leaving an invisible layer that
+   swallows clicks. Make closed dropdown content click-through. */
+.dropdown:not(.dropdown-open, .dropdown-hover:hover, :focus-within) .dropdown-content {
+  pointer-events: none;
+}

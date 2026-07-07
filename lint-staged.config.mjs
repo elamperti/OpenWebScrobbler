@@ -7,8 +7,8 @@ export default {
     () => 'yarn prettier',
     () => 'yarn test:unit --silent',
   ],
-  'cypress/**/*': () => [
+  'test/**/*': () => [
     'yarn lint',
-    'yarn test:e2e:quiet',
+    'yarn test:e2e',
   ],
 };

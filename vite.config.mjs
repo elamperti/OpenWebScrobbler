@@ -153,7 +153,8 @@ const viteConfig = ({ mode }) =>
       },
       globals: true,
       environment: 'jsdom',
-      setupFiles: 'src/setupTests.ts',
+      include: ['src/**/*.test.?(c|m)[jt]s?(x)'],
+      setupFiles: 'test/setupTests.ts',
     },
   });
 

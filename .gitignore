@@ -8,12 +8,10 @@
 # testing
 /coverage
 /.nyc_output
-/cypress/downloads
-/cypress/screenshots
-/cypress/videos
-/cypress/config/*
-!/cypress/config/cypress.test.json
-!/cypress/config/cypress.example.json
+/test/results
+/playwright-report
+/blob-report
+/playwright/.cache
 
 # production
 deploy.sh

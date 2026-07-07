@@ -79,7 +79,7 @@ export function ScrobbleItem(props: ScrobbleItemProps) {
   const formattedTitle = cleanupPattern ? strikethroughMatch(properTitle, cleanupPattern) : properTitle;
 
   return (
-    <div className="ScrobbleItem group flex items-center gap-3 px-3 min-h-10 border-b border-base-content/5 hover:bg-base-content/5 transition-colors">
+    <div className="ScrobbleItem group flex items-center gap-3 px-3 min-h-10 border-b border-base-content/5 hover:bg-base-content/5 transition-colors" data-cy="ScrobbleItem">
       <div className="flex-1 min-w-0 flex flex-col justify-center gap-0.5 py-1">
         <span className="text-sm text-base-content truncate leading-snug">{formattedTitle}</span>
         {!hideArtist && (

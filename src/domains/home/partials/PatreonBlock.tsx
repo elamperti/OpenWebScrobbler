@@ -12,8 +12,6 @@ import { useUserData } from 'hooks/useUserData';
 
 import { PATREON_AUTH_URL } from 'Constants';
 
-import './SocialNetworksBlock.scss';
-
 export function PatreonBlock() {
   const { settings } = useSettings();
   const { isLoggedIn } = useUserData();

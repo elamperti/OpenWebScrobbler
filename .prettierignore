@@ -1,4 +1,4 @@
 *.md
 .eslintrc
-cypress/fixtures/**/*.json
+e2e/fixtures/**/*.json
 index.html

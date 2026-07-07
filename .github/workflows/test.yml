@@ -58,25 +58,23 @@ jobs:
       - name: Setup environment
         uses: ./.github/actions/setup
 
+      - name: Cache Playwright browsers
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('yarn.lock') }}
+          restore-keys: |
+            playwright-${{ runner.os }}-
+
+      - name: Install Playwright browsers
+        run: yarn playwright install --with-deps chromium
+
       - name: E2E tests
-        uses: cypress-io/github-action@v7
-        with:
-          install: false
-          build: npx cypress info
-          command: yarn test:e2e:rec
-        env:
-          CYPRESS_RECORD_KEY: ${{ secrets.CYPRESS_RECORD_KEY }}
+        run: yarn test:e2e
 
-      - name: Upload screenshots
+      - name: Upload Playwright report
         uses: actions/upload-artifact@v4
         if: failure()
         with:
-          name: screenshots
-          path: cypress/screenshots
-
-      - name: Upload videos
-        uses: actions/upload-artifact@v4
-        if: failure()
-        with:
-          name: videos
-          path: cypress/videos
+          name: playwright-report
+          path: playwright-report

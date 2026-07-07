@@ -1,6 +1,6 @@
 # Open Scrobbler
 
-[![GitHub Actions](https://github.com/elamperti/OpenWebScrobbler/actions/workflows/test.yml/badge.svg)](https://github.com/elamperti/OpenWebScrobbler/actions) [![E2E tests](https://img.shields.io/endpoint?url=https://cloud.cypress.io/badge/count/b19z84/main&style=flat&logo=cypress)](https://cloud.cypress.io/projects/b19z84/runs) [![codecov](https://codecov.io/gh/elamperti/OpenWebScrobbler/graph/badge.svg?token=VbgOTPlw8v)](https://codecov.io/gh/elamperti/OpenWebScrobbler) [![Discord](https://img.shields.io/badge/Discord-online-green.svg?logo=discord)](https://discord.gg/vcbprTz) [![Patreon](https://img.shields.io/badge/Patreon-support-orange.svg)](https://www.patreon.com/OpenScrobbler)
+[![GitHub Actions](https://github.com/elamperti/OpenWebScrobbler/actions/workflows/test.yml/badge.svg)](https://github.com/elamperti/OpenWebScrobbler/actions) [![codecov](https://codecov.io/gh/elamperti/OpenWebScrobbler/graph/badge.svg?token=VbgOTPlw8v)](https://codecov.io/gh/elamperti/OpenWebScrobbler) [![Discord](https://img.shields.io/badge/Discord-online-green.svg?logo=discord)](https://discord.gg/vcbprTz) [![Patreon](https://img.shields.io/badge/Patreon-support-orange.svg)](https://www.patreon.com/OpenScrobbler)
 
 ![Screenshot](https://user-images.githubusercontent.com/910672/45590262-55333c00-b90b-11e8-9f95-c360d35ced5f.jpg)
 
@@ -36,9 +36,7 @@ To join the translators team, follow the link at the bottom of the language sele
 
 ## Testing
 
-You will need to copy `cypress.env.json` to `cypress.development.json` and update the file to execute the tests. Don't use last.fm account credentials from a real account!
-
-Tests can be run with `yarn test`, Cypress console can be accessed with `yarn cy`.
+Tests can be run with `yarn test`. E2E tests use [Playwright](https://playwright.dev/): run them with `yarn test:e2e`, or open the interactive UI mode with `yarn test:e2e:ui`. All network requests are mocked, so no Last.fm credentials are needed.
 
 To check test coverage run `yarn test:coverage`
 

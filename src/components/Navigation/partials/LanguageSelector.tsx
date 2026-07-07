@@ -10,8 +10,6 @@ import { useSettings } from 'hooks/useSettings';
 import { useUserData } from 'hooks/useUserData';
 import { languageList } from 'utils/i18n';
 
-import './LanguageSelector.scss';
-
 export default function LanguageSelector({ className = '' }: { className?: string }) {
   const { t } = useTranslation();
   const { isLoggedIn } = useUserData();

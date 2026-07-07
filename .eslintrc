@@ -2,15 +2,13 @@
   "env": {
     "browser": true,
     "es6": true,
-    "node": true,
-    "cypress/globals": true
+    "node": true
   },
   "extends": [
     "standard",
     "plugin:react/recommended",
     "plugin:react-hooks/recommended",
     "plugin:react/jsx-runtime",
-    "plugin:cypress/recommended",
     "plugin:vitest/recommended",
     "plugin:@typescript-eslint/recommended"
   ],
@@ -33,7 +31,6 @@
     "react-hooks",
     "eslint-plugin-react-compiler",
     "vitest",
-    "cypress",
     "n",
     "promise",
     "no-only-tests"
@@ -73,11 +70,11 @@
   },
   "overrides": [
     {
-      "files": ["cypress/**"],
+      "files": ["test/**"],
       "rules": {
         "vitest/expect-expect": "off",
         "vitest/valid-expect": "off",
-        "@typescript-eslint/no-require-imports": "off"
+        "react-hooks/rules-of-hooks": "off"
       }
     }
   ]
