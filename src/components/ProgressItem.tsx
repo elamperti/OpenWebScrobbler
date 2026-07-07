@@ -30,7 +30,7 @@ export function ProgressItem({
   switch (status) {
     case 'error':
       icon = <FontAwesomeIcon icon={faCircleExclamation} className="me-2" />;
-      classname = 'text-danger';
+      classname = 'text-error';
       break;
     case 'loading':
       icon = <FontAwesomeIcon icon={faCompactDisc} className="me-2" spin />;

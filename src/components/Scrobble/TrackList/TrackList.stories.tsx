@@ -12,7 +12,7 @@ const multiDiscTracks: Track[] = [
 ];
 
 const meta = {
-  title: 'Scrobble/TrackList',
+  title: 'Components/Scrobble/TrackList',
   component: TrackList,
   parameters: { layout: 'padded' },
   args: {

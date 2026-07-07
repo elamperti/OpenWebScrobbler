@@ -8,10 +8,10 @@ import './Toast.css';
 import type { Alert } from 'components/AlertZone/types';
 
 const TYPES: Record<Alert['type'], { dot: string; accent: string; halo: string }> = {
-  success: { dot: 'bg-(--success)', accent: 'text-(--success-hi)', halo: 'bg-(--success-dim)' },
-  danger: { dot: 'bg-(--danger)', accent: 'text-(--danger-hi)', halo: 'bg-(--danger-dim)' },
-  warning: { dot: 'bg-(--warning)', accent: 'text-(--warning-hi)', halo: 'bg-(--warning-dim)' },
-  info: { dot: 'bg-(--info)', accent: 'text-(--info-hi)', halo: 'bg-(--info-dim)' },
+  success: { dot: 'bg-success', accent: 'text-success-content', halo: 'bg-success/12' },
+  danger: { dot: 'bg-error', accent: 'text-error-content', halo: 'bg-error/12' },
+  warning: { dot: 'bg-warning', accent: 'text-warning-content', halo: 'bg-warning/12' },
+  info: { dot: 'bg-info', accent: 'text-info', halo: 'bg-info/12' },
 };
 
 type ToastProps = {
@@ -32,7 +32,7 @@ export default function Toast({ alert, isLeaving, onDismiss }: ToastProps) {
   return (
     <div
       role="alert"
-      className={`ows-toast${isLeaving ? ' ows-toast--leaving' : ''} pointer-events-auto flex w-80 items-start gap-3 rounded-lg border border-(--border-hairline) bg-surface-2 px-3.5 py-3 shadow-lg shadow-black/40`}
+      className={`ows-toast${isLeaving ? ' ows-toast--leaving' : ''} pointer-events-auto flex w-80 items-start gap-3 rounded-lg border border-(--border-hairline) bg-base-300 px-3.5 py-3 shadow-lg shadow-black/40`}
     >
       {/* Dot indicator with soft halo */}
       <span className="relative mt-1.5 flex h-1.5 w-1.5 shrink-0">
@@ -50,7 +50,7 @@ export default function Toast({ alert, isLeaving, onDismiss }: ToastProps) {
               </p>
               {errorBadge}
             </div>
-            {body && <div className="mt-1 text-xs leading-snug text-(--muted)">{body}</div>}
+            {body && <div className="mt-1 text-xs leading-snug text-muted">{body}</div>}
           </>
         ) : (
           <div className="flex items-center gap-2">

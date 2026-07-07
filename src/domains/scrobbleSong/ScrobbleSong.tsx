@@ -112,7 +112,7 @@ export const ScrobbleSong: FC = () => {
             )}
           </div>
 
-          <div className="grow min-h-0 h-full max-h-full overflow-y-auto md:overflow-y-scroll md:min-h-0 mask-b-from-90% mask-b-to-95% pb-8">
+          <div className="grow min-h-0 h-full max-h-full overflow-y-auto md:overflow-y-scroll md:min-h-0 mask-b-from-90% mask-b-to-95% pb-8 pt-2 pe-3">
             {activeTab === 'history' && (
               <ScrobbleCardList scrobbles={localScrobbles}>
                 <EmptyScrobbleListFiller />

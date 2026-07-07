@@ -230,7 +230,7 @@ export default function Tracklist({
               <FontAwesomeIcon icon={faShoppingCart} />
             </a>
           )}
-          <Button className="grow lg:flex-1" color="primary" onClick={scrobbleSelectedTracks} disabled={!canScrobble}>
+          <Button className="grow lg:flex-1" color="accent" onClick={scrobbleSelectedTracks} disabled={!canScrobble}>
             <Trans i18nKey={selectedTracks.size > 0 ? 'scrobbleSelected' : 'scrobbleAlbum'}>Scrobble it</Trans>
           </Button>
           <TurnstileWrapper action="scrobble-album" className="mt-1 mb-3" />

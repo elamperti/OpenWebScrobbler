@@ -22,26 +22,21 @@ export default function AlertItem({ id: alertId, type, errorNumber, title, messa
   const alertStatus = type === 'danger' ? 'error' : type;
 
   return (
-    <div className={`alert alert-${alertStatus} shadow-lg mb-4`}>
-      <div className="flex flex-row items-center w-full">
-        {icon && (
-          <div className="me-4">
-            <FontAwesomeIcon size={title ? '3x' : undefined} icon={icon} />
-          </div>
-        )}
+    <div className={`alert alert-${alertStatus} shadow-lg mb-4 flex`}>
+      <div className="flex flex-row items-start justify-center w-full gap-4">
+        {icon && <FontAwesomeIcon className="mt-1.5" size={title ? '2x' : undefined} icon={icon} />}
         <div className="flex-1 text-left">
           {title && (
-            <span>
-              <strong>
-                <Trans i18nKey={title} />
-              </strong>
-              <br />
-            </span>
+            <h4 className="font-bold">
+              <Trans i18nKey={title} />
+            </h4>
           )}
-          {errorNumber && `(${errorNumber}) `}
-          {rawMessage || <Trans i18nKey={message} />}
+          <span className="opacity-75">
+            {errorNumber && `(${errorNumber}) `}
+            {rawMessage || <Trans i18nKey={message} />}
+          </span>
         </div>
-        <button className="btn btn-sm btn-ghost" onClick={onClose} aria-label="Close">
+        <button className="btn btn-xs btn-ghost text-sm px-1.5 -mr-1" onClick={onClose} aria-label="Close">
           ✕
         </button>
       </div>

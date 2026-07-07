@@ -20,10 +20,12 @@ export type BaseAlbum = {
 };
 
 export type LastFmAlbum = BaseAlbum & {
+  source: 'lastfm';
   mbid: string;
 };
 
 export type DiscogsAlbum = BaseAlbum & {
+  source: 'discogs';
   discogsId: string;
   artistId: string | null;
 };

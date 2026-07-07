@@ -1,4 +1,4 @@
-import { Pagination, Button } from 'react-daisyui';
+import { Button } from 'react-daisyui';
 
 import type { SyntheticEvent } from 'react';
 
@@ -9,6 +9,10 @@ type PaginatorProps = {
   pageCount: number;
   onPageChange: (page: number) => void;
 };
+
+function PaginatorButton(props) {
+  return <Button className="join-item w-10" size="sm" {...props} />;
+}
 
 export default function Paginator({ currentPage, pageCount, onPageChange }: PaginatorProps) {
   const minBound = Math.max(currentPage - Math.floor(MAX_PAGE_ITEMS / 2), 1);
@@ -24,32 +28,24 @@ export default function Paginator({ currentPage, pageCount, onPageChange }: Pagi
     .map((_, i) => minBound + i);
 
   return (
-    <div className="mt-3 flex justify-center w-full" data-cy="Paginator">
-      <Pagination>
-        {currentPage > Math.ceil(MAX_PAGE_ITEMS / 2) && (
-          <Button className="join-item" onClick={goToPage} data-page={1}>
-            «
-          </Button>
-        )}
+    <div className="mt-3 join flex justify-center w-full" data-cy="Paginator">
+      {currentPage > Math.ceil(MAX_PAGE_ITEMS / 2) && (
+        <PaginatorButton onClick={goToPage} data-page={1}>
+          «
+        </PaginatorButton>
+      )}
 
-        {pageItems.map((page) => (
-          <Button
-            className="join-item"
-            key={page}
-            active={page === currentPage}
-            onClick={goToPage}
-            data-page={page}
-          >
-            {page}
-          </Button>
-        ))}
+      {pageItems.map((page) => (
+        <PaginatorButton key={page} active={page === currentPage} onClick={goToPage} data-page={page}>
+          {page}
+        </PaginatorButton>
+      ))}
 
-        {maxBound < pageCount && (
-          <Button className="join-item" onClick={goToPage} data-page={pageCount}>
-            »
-          </Button>
-        )}
-      </Pagination>
+      {maxBound < pageCount && (
+        <PaginatorButton onClick={goToPage} data-page={pageCount}>
+          »
+        </PaginatorButton>
+      )}
     </div>
   );
 }

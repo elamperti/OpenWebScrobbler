@@ -113,7 +113,7 @@ function SpaceBar({ token }: { token: ScaleToken }) {
   return (
     <div className="flex items-center gap-3">
       <span className="w-20 text-xs font-mono">{token.name}</span>
-      <div className="h-4 rounded-sm bg-grape-500" style={{ width: value }} />
+      <div className="h-4 rounded-sm bg-accent" style={{ width: value }} />
       <span className="text-[10px] font-mono opacity-50">{value}</span>
     </div>
   );
@@ -123,7 +123,7 @@ function RadiusBox({ token }: { token: ScaleToken }) {
   const value = useResolved(token.cssVar);
   return (
     <div className="flex flex-col items-center gap-1">
-      <div className="w-16 h-16 bg-surface-4 border border-white/10" style={{ borderRadius: value }} />
+      <div className="w-16 h-16 bg-neutral border border-white/10" style={{ borderRadius: value }} />
       <span className="text-[10px] font-mono opacity-60">{token.name}</span>
       <span className="text-[10px] font-mono opacity-40">{value}</span>
     </div>
@@ -134,7 +134,7 @@ function BorderRow({ token }: { token: ScaleToken }) {
   const value = useResolved(token.cssVar);
   return (
     <div className="flex items-center gap-3">
-      <div className="w-24 h-10 rounded-md bg-surface-2" style={{ border: `1px solid var(${token.cssVar})` }} />
+      <div className="w-24 h-10 rounded-md bg-base-300" style={{ border: `1px solid var(${token.cssVar})` }} />
       <span className="text-xs font-mono">{token.name}</span>
       <span className="text-[10px] font-mono opacity-50 break-all">{value}</span>
     </div>

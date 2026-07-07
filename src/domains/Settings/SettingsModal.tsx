@@ -82,7 +82,7 @@ export default function SettingsModal() {
       id="SettingsModal"
       open={isOpen}
       onClose={close}
-      className="bg-surface-3/80 backdrop-blur-sm"
+      className="bg-neutral/80 backdrop-blur-sm"
       data-cy="SettingsModal"
     >
       <Modal.Header className="font-bold text-lg mb-2">

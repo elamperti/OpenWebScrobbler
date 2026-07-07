@@ -105,10 +105,9 @@ function App() {
             {isLoggedIn && <SettingsModal />}
             <Navigation />
           </SettingsModalContext.Provider>
+          {serviceWorker.needRefresh[0] && <UpdateToast onUpdate={serviceWorker.updateServiceWorker} />}
           <div className="flex flex-col flex-1 min-h-0 lg:overflow-y-auto">
             {process.env.REACT_APP_ANALYTICS_CODE && <AnalyticsListener />}
-            {serviceWorker.needRefresh[0] && <UpdateToast onUpdate={serviceWorker.updateServiceWorker} />}
-            <UpdateToast />
             <AlertZone />
             <main className="container mx-auto w-full px-4 lg:flex lg:flex-col lg:flex-1 lg:min-h-0 mb-6">
               <CaptchaContext.Provider value={{ captchaToken, setCaptchaToken }}>

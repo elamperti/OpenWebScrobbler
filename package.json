@@ -40,6 +40,12 @@
     "redux-promise-middleware": "^6.2.0",
     "shortid": "^2.2.17"
   },
+  "optionalDependencies": {
+    "@elamperti/pro-duotone-svg-icons": "5.15.4",
+    "@elamperti/pro-light-svg-icons": "5.15.4",
+    "@elamperti/pro-regular-svg-icons": "5.15.4",
+    "@elamperti/pro-solid-svg-icons": "5.15.4"
+  },
   "devDependencies": {
     "@ianvs/prettier-plugin-sort-imports": "^4.4.2",
     "@locator/babel-jsx": "^0.4.4",

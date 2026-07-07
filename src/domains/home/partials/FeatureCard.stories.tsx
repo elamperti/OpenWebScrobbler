@@ -5,7 +5,7 @@ import FeatureCard from './FeatureCard';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
 const meta = {
-  title: 'Home/FeatureCard',
+  title: 'Views/Home/FeatureCard',
   component: FeatureCard,
   parameters: { layout: 'centered' },
   args: {

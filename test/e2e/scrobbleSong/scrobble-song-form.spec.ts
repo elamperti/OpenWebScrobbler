@@ -19,8 +19,8 @@ test.describe('Scrobble song (form)', () => {
     await expect(page.getByTestId('SongForm')).toBeVisible();
   });
 
-  // FIXME: since the tailwind-revibe restyle the form renders while user data
-  // is still loading (navbar even shows "Log in"). This guard passed on main;
+  // FIXME: since the restyle the form renders while user data is still loading
+  // (navbar even shows "Log in"). This guard passed on main;
   // re-enable once the loading gate is restored.
   test.fixme('hides the song form while user data is loading', async ({ page }) => {
     const userGate = gate();
@@ -149,9 +149,7 @@ test.describe('Scrobble song (form)', () => {
     });
 
     test('fills the form properly with a scrobble from the user profile', async ({ page }) => {
-      const recentTracks = page.waitForResponse((response) =>
-        response.url().includes('method=user.getRecentTracks')
-      );
+      const recentTracks = page.waitForResponse((response) => response.url().includes('method=user.getRecentTracks'));
       await page.getByTestId('ScrobbleSong-profile-tab').click();
       await recentTracks;
 

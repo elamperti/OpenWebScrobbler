@@ -99,7 +99,7 @@ export const WithAction: Story = {
         rawMessage: (
           <div className="flex flex-col items-start gap-1.5">
             <span>We couldn&apos;t upload your file.</span>
-            <button type="button" onClick={onRetry} className="text-xs font-medium text-(--danger-hi) hover:underline">
+            <button type="button" onClick={onRetry} className="text-xs font-medium text-error-content hover:underline">
               Try again
             </button>
           </div>

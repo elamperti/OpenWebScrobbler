@@ -6,15 +6,21 @@
   prefersdark: true; /* set as default dark mode (prefers-color-scheme:dark) */
   color-scheme: dark; /* color of browser-provided UI */
 
-  /* DaisyUI v5 semantic color slots */
-  --color-primary: #714580;
-  --color-primary-content: #eec1f2;
+  /* ----------------------------------------------------------
+     DaisyUI v5 semantic color slots — components use these
+     - accent is the themeable color: it resolves through the ACCENT ramp
+       (see @theme below); grape today, remappable by a future theme picker
+     - primary is a fixed neutral ink, deliberately independent from the
+       accent so main CTAs stay stable when the accent palette changes
+     - elevation stack: base-100 (page) -> base-200 (card, often at /60) ->
+       base-300 (input, secondary card) -> neutral (raised element)
+     ---------------------------------------------------------- */
+  --color-primary: #e8e8f0;
+  --color-primary-content: #131316;
   --color-secondary: #655e70;
   --color-secondary-content: #ac9fc2;
-  /* --color-secondary: #c8a96e; */
-  /* --color-secondary-content: #e8c98e; */
-  --color-accent: #9b63ad;
-  --color-accent-content: #f5e0ff;
+  --color-accent: var(--color-accent-500);
+  --color-accent-content: var(--color-accent-100);
   --color-neutral: #26262f;
   --color-neutral-content: #e8e8f0;
   --color-base-100: #0e0e10;
@@ -22,7 +28,7 @@
   --color-base-300: #18181d;
   --color-base-content: #e8e8f0;
   --color-info: #97d8ff;
-  --color-info-content: #17383f;
+  --color-info-content: #17383f; /* dark-on-info; the other -content pairs are light tints */
   --color-success: #8ead4a;
   --color-success-content: #c0d880;
   --color-warning: #e99733;
@@ -47,75 +53,10 @@
   --noise: 0;
 
   /* ----------------------------------------------------------
-     TEXT
-     ---------------------------------------------------------- */
-  --text: #e8e8f0; /* primary text */
-  --muted: #9696a4; /* secondary / placeholder */
-  --subtle: #3a3a48; /* disabled / count / very dim */
-
-  /* ----------------------------------------------------------
-     GRAPE — primary interactive accent
-     ---------------------------------------------------------- */
-  --grape: #9b63ad;
-  --grape-hi: #f9b3ff;
-  --grape-hi2: #f5e0ff; /* near-white — focused input borders */
-  --grape-dim: rgba(155, 99, 173, 0.13);
-  --grape-border: rgba(155, 99, 173, 0.2);
-
-  /* ----------------------------------------------------------
-     GOLD — Supporters only
-     ---------------------------------------------------------- */
-  --gold: #c8a96e;
-  --gold-hi: #e8c98e;
-  --gold-dim: rgba(200, 169, 110, 0.12);
-  --gold-border: rgba(200, 169, 110, 0.38);
-
-  /* ----------------------------------------------------------
-     BACKGROUNDS — surface elevation stack
-     ---------------------------------------------------------- */
-  --bg: #0e0e10; /* page background — deepest */
-  --s1: #13131699; /* card background */
-  --s2: #18181d; /* input background, secondary card */
-  --s3: #1e1e25; /* album art placeholder, section label */
-  --s4: #26262f; /* hover surface, raised element */
-
-  /* ----------------------------------------------------------
-     SEMANTIC — Danger
-     ---------------------------------------------------------- */
-  --danger: #c73535;
-  --danger-hi: #f08080;
-  --danger-dim: rgba(199, 53, 53, 0.12);
-  --danger-border: rgba(199, 53, 53, 0.3);
-
-  /* ----------------------------------------------------------
-     SEMANTIC — Success
-     ---------------------------------------------------------- */
-  --success: #8ead4a;
-  --success-hi: #c0d880;
-  --success-dim: rgba(142, 173, 74, 0.12);
-  --success-border: rgba(142, 173, 74, 0.3);
-
-  /* ----------------------------------------------------------
-     SEMANTIC — Warning
-     ---------------------------------------------------------- */
-  --warning: #e99733;
-  --warning-hi: #f8c870;
-  --warning-dim: rgba(233, 151, 51, 0.12);
-  --warning-border: rgba(233, 151, 51, 0.3);
-
-  /* ----------------------------------------------------------
-     SEMANTIC — Info
-     ---------------------------------------------------------- */
-  --info: #97d8ff;
-  --info-hi: #d0f0ff;
-  --info-dim: rgba(151, 216, 255, 0.12);
-  --info-border: rgba(151, 216, 255, 0.3);
-
-  /* ----------------------------------------------------------
      BORDERS — opacity-based, same hue
      ---------------------------------------------------------- */
   /* NOTE: do not name these `--border` — that token is reserved by DaisyUI
-     for component border-width (see ~line 43) and would be clobbered. */
+     for component border-width (see above) and would be clobbered. */
   --border-hairline: rgba(180, 180, 210, 0.07); /* hairline — card, default */
   --border-medium: rgba(180, 180, 210, 0.13); /* medium — inputs, secondary */
   --border-strong: rgba(180, 180, 210, 0.22); /* strong — focused separators */
@@ -163,17 +104,65 @@
   themes: ows --default;
 }
 
-@theme inline {
-  --color-surface-1: var(--s1);
-  --color-surface-2: var(--s2);
-  --color-surface-3: var(--s3);
-  --color-surface-4: var(--s4);
+/* Raw palette ramps + the semantic ACCENT ramp.
+   Components should reach for daisyUI slots or accent-* — never grape-*
+   directly. To add a selectable palette (orange, teal...): define its ramp
+   here and remap the ACCENT ramp to it (statically, or at runtime by
+   overriding --color-accent-* under e.g. [data-accent='teal']).
+   For one-off transparency use opacity modifiers (bg-accent/13,
+   border-error/30) instead of dedicated tokens.
+   `static` so every step is emitted even while unused — the design system
+   page resolves them at runtime, and the theme picker will remap them. */
+@theme static {
+  /* ----------------------------------------------------------
+     GRAPE — default accent palette
+     ---------------------------------------------------------- */
+  --color-grape-50: #fbf4fe;
+  --color-grape-100: #f5e0ff;
+  --color-grape-200: #ebc8f6;
+  --color-grape-300: #d9a9e6;
+  --color-grape-400: #bb85cc;
+  --color-grape-500: #9b63ad;
+  --color-grape-600: #855a93;
+  --color-grape-700: #714580;
+  --color-grape-800: #5a3567;
+  --color-grape-900: #43264e;
+  --color-grape-950: #2d1836;
 
-  --color-grape-900: var(--grape-dim);
-  --color-grape-700: var(--grape-border);
-  --color-grape-500: var(--grape);
-  --color-grape-200: var(--grape-hi);
-  --color-grape-50: var(--grape-hi2);
+  /* ----------------------------------------------------------
+     GOLD — Supporters only
+     ---------------------------------------------------------- */
+  --color-gold-50: #fbf7ee;
+  --color-gold-100: #f6ecd6;
+  --color-gold-200: #efdcb4;
+  --color-gold-300: #e8c98e;
+  --color-gold-400: #d8b97e;
+  --color-gold-500: #c8a96e;
+  --color-gold-600: #ab8d55;
+  --color-gold-700: #8b7142;
+  --color-gold-800: #6a5531;
+  --color-gold-900: #4a3b21;
+  --color-gold-950: #302614;
+
+  /* ----------------------------------------------------------
+     ACCENT — themeable ramp, points at the active palette
+     ---------------------------------------------------------- */
+  --color-accent-50: var(--color-grape-50);
+  --color-accent-100: var(--color-grape-100);
+  --color-accent-200: var(--color-grape-200);
+  --color-accent-300: var(--color-grape-300);
+  --color-accent-400: var(--color-grape-400);
+  --color-accent-500: var(--color-grape-500);
+  --color-accent-600: var(--color-grape-600);
+  --color-accent-700: var(--color-grape-700);
+  --color-accent-800: var(--color-grape-800);
+  --color-accent-900: var(--color-grape-900);
+  --color-accent-950: var(--color-grape-950);
+
+  /* ----------------------------------------------------------
+     TEXT — secondary text; use base-content for primary text
+     ---------------------------------------------------------- */
+  --color-muted: #9696a4;
 }
 
 @layer components {
@@ -182,14 +171,14 @@
     font-weight: 700;
     line-height: 1.2;
     letter-spacing: -0.01em;
-    color: var(--text);
+    color: var(--color-base-content);
   }
 
   .h3 {
     font-size: var(--text-title);
     font-weight: 600;
     line-height: 1.3;
-    color: var(--text);
+    color: var(--color-base-content);
   }
 
   .h4 {
@@ -197,7 +186,7 @@
     font-weight: 600;
     line-height: 1.4;
     letter-spacing: 0.01em;
-    color: var(--muted);
+    color: var(--color-muted);
   }
 
   .checkbox,
@@ -216,7 +205,7 @@
 }
 
 hr {
-  color: var(--grape);
+  color: var(--color-accent);
   opacity: 30%;
   box-shadow: 0px 1px 2px #0006;
   margin-top: 0.5em;
@@ -224,14 +213,15 @@ hr {
 }
 
 .ows-main-bg {
-  background-image: linear-gradient(160deg, rgb(133, 90, 147) 0%, rgb(14, 14, 16) 34%);
-  background-color: rgb(14, 14, 16); /* so everything outside the gradient is the same color*/
+  background-image: linear-gradient(160deg, var(--color-accent-600) 0%, var(--color-base-100) 34%);
+  background-color: var(--color-base-100); /* so everything outside the gradient is the same color*/
   background-size: 100% 100vh;
   background-repeat: no-repeat;
 }
 
-.tab.tab-active {
-  background: linear-gradient(0deg, var(--grape-dim) 30%, transparent 100%);
+.tab.tab-active,
+.btn.btn-active {
+  background: linear-gradient(0deg, color-mix(in srgb, var(--color-accent) 13%, transparent) 30%, transparent 100%);
 }
 
 /* Forcing DaisyUI classes that otherwise aren't included 🫠

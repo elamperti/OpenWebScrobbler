@@ -41,7 +41,7 @@ export function ScrobbleList(props: ScrobbleListProps) {
   }
 
   return (
-    <div className="ScrobbleList rounded-box border border-base-content/[0.07] bg-base-200 overflow-hidden">
+    <div className="ScrobbleList rounded-box border border-base-content/[0.07] bg-base-200">
       {scrobbles.map((scrobble, index) => {
         const key = scrobble.scrobbleUUID || scrobble.id || index;
 

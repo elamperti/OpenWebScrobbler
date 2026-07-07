@@ -20,7 +20,7 @@ export default function SocialNetworksBlock() {
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 gap-4 ows-SocialNetworkBlock" data-cy="SocialNetworkBlock">
       <div className="order-last md:order-first h-full">
-        <Card className="ows-social-discord p-4 h-full bg-surface-2" data-cy="SocialNetworkBlock-discord">
+        <Card className="ows-social-discord p-4 h-full bg-base-300" data-cy="SocialNetworkBlock-discord">
           <Card.Body>
             <div className="flex gap-4">
               <div className="w-1/4 ows-logo flex items-start lg:items-center mt-2">

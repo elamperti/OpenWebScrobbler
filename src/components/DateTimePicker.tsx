@@ -16,6 +16,8 @@ import { useSettings } from 'hooks/useSettings';
 import '@daypicker/react/style.css';
 import './DateTimePicker.css';
 
+import Icon from './Icon';
+
 interface DateTimePickerProps {
   className?: string;
   onChange: (timestamp: Date) => void;
@@ -112,6 +114,15 @@ export default function DateTimePicker({ className = '', onChange, value }: Date
           startMonth={minDate}
           endMonth={maxDate}
           disabled={{ before: minDate, after: maxDate }}
+          footer={t('lastfmWillRejectOldTimestamps')}
+          components={{
+            Footer: ({ children }) => (
+              <div className="text-info bg-info/10 rounded-md w-0 min-w-full mt-2 p-2 px-4 text-xs flex items-start gap-2">
+                <Icon icon="lightbulb" className="mt-0.5 shrink-0" />
+                <span>{children}</span>
+              </div>
+            ),
+          }}
           // locale={}
         />
       </div>

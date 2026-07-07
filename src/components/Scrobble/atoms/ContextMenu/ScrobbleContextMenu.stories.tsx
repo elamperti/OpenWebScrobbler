@@ -6,7 +6,7 @@ import { ScrobbleContextMenu } from './ScrobbleContextMenu';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
 const meta = {
-  title: 'Scrobble/Atoms/ContextMenu',
+  title: 'Components/Scrobble/Atoms/ContextMenu',
   component: ScrobbleContextMenu,
   parameters: { layout: 'centered' },
   args: {

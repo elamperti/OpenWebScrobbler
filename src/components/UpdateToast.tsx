@@ -1,11 +1,8 @@
 import ReactGA from 'react-ga-neo';
 import { Trans } from 'react-i18next';
 
-import { Alert, Button } from 'react-daisyui';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faComment, faExclamation } from '@fortawesome/free-solid-svg-icons';
-
-import './UpdateToast.css';
+import { faComment } from '@fortawesome/free-regular-svg-icons';
 
 export default function UpdateToast({ onUpdate }: { onUpdate: () => void }) {
   const reloadPage = () => {
@@ -17,14 +14,14 @@ export default function UpdateToast({ onUpdate }: { onUpdate: () => void }) {
   };
 
   return (
-    <Alert status="info" className="UpdateToast mx-12 py-1 flex items-center justify-center mb-4">
-      <FontAwesomeIcon icon={faExclamation} transform="shrink-8" mask={faComment} className="me-2" />
+    <div className="alert alert-info bg-info/60 py-1 flex items-center justify-center w-auto md:min-w-160 mx-6 md:mx-auto gap-0">
+      <FontAwesomeIcon icon={faComment} className="me-2 opacity-65" />
       <Trans i18nKey="updates.newVersionAvailable">
         {"There's a new version available! Please "}
-        <Button size="sm" color="info" onClick={reloadPage}>
+        <button className="btn btn-sm btn-link px-1" onClick={reloadPage}>
           reload the page
-        </Button>
+        </button>
       </Trans>
-    </Alert>
+    </div>
   );
 }

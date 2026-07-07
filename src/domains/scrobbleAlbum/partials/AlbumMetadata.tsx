@@ -59,11 +59,11 @@ export function AlbumMetadata({
   };
 
   return (
-    <div className="relative flex gap-4 my-2 rounded-box border border-base-content/7 bg-surface-1 p-4">
+    <div className="relative flex gap-4 my-2 rounded-box border border-base-content/7 bg-base-200/60 p-4">
       {sourceLabel && (
         <div
           title={`Data source: ${sourceLabel}`}
-          className="absolute right-3 top-3 flex select-none items-center gap-1.5 rounded-full border border-base-content/13 bg-surface-2 px-2.5 py-1 text-[10px] font-medium uppercase tracking-wider text-base-content/60"
+          className="absolute right-3 top-3 flex select-none items-center gap-1.5 rounded-full border border-base-content/13 bg-base-300 px-2.5 py-1 text-[10px] font-medium uppercase tracking-wider text-base-content/60"
         >
           <FontAwesomeIcon icon={SOURCE_ICON[albumInfo.source] ?? faRecordVinyl} className="opacity-80" />
           <span>{sourceLabel}</span>

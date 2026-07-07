@@ -2,9 +2,9 @@ import ReactGA from 'react-ga-neo';
 import { useTranslation } from 'react-i18next';
 
 import { Dropdown } from 'react-daisyui';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faGlobe } from '@fortawesome/free-solid-svg-icons';
 
+import Icon from 'components/Icon';
 import { useLanguage } from 'hooks/useLanguage';
 import { useSettings } from 'hooks/useSettings';
 import { useUserData } from 'hooks/useUserData';
@@ -43,7 +43,7 @@ export default function LanguageSelector({ className = '' }: { className?: strin
         button={false}
         className="btn btn-neutral btn-ghost normal-case text-base-content/70 hover:text-base-content font-medium px-2 py-1 h-8.25 border-0 mx-2"
       >
-        <FontAwesomeIcon icon={faGlobe} />
+        <Icon icon="globe" />
         <span className="inline sm:hidden lg:inline ms-2">{t('language')}</span>
       </Dropdown.Toggle>
       <Dropdown.Menu className="bg-base-200 z-1 w-80 lg:w-96 p-2 shadow grid grid-cols-2 lg:grid-cols-3 text-base-content/70">

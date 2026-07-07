@@ -7,6 +7,8 @@ import { faCompactDisc, faUser } from '@fortawesome/free-solid-svg-icons';
 
 import ProviderItem from './ProviderItem';
 
+import { PROVIDER_DISCOGS, PROVIDER_LASTFM } from 'Constants';
+
 import type { IconProp } from '@fortawesome/fontawesome-svg-core';
 import type { Album, DiscogsAlbum, LastFmAlbum } from 'utils/types/album';
 
@@ -82,9 +84,9 @@ export default function AlbumBreadcrumb({
   if (album && album.name) {
     let targetPath;
 
-    if ((album as LastFmAlbum).mbid) {
+    if (album.source === PROVIDER_LASTFM) {
       targetPath = `/scrobble/album/view/mbid/${(album as LastFmAlbum).mbid}`;
-    } else if ((album as DiscogsAlbum).discogsId) {
+    } else if (album.source === PROVIDER_DISCOGS) {
       targetPath = `/scrobble/album/view/dsid/${(album as DiscogsAlbum).discogsId}`;
     } else {
       targetPath =
@@ -95,10 +97,13 @@ export default function AlbumBreadcrumb({
     itemList.push(generateBreadcrumbItem(targetPath, album.name, { query: albumQuery }, faCompactDisc));
   }
 
+  const hideDataSource = dataProvider && album?.source === dataProvider;
+  console.log('DATA PROVIDER IS', dataProvider, 'ALBUM SOURCE IS', album?.source, 'HIDE DATASOURCE?', hideDataSource);
+
   return (
-    <div className="flex items-center my-3 bg-surface-1/60 px-4 rounded-md">
+    <div className="flex items-center my-3 bg-base-200/35 px-4 rounded-md">
       <Breadcrumbs className="">{itemList}</Breadcrumbs>
-      {dataProvider && (
+      {dataProvider && !hideDataSource && (
         <div className="flex-1 text-right">
           <ProviderItem dataProvider={dataProvider} readOnly={!showProviderDropdown} />
         </div>

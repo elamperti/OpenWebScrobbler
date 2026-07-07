@@ -11,7 +11,7 @@ import './FeatureCard.css';
 
 export default function FeatureCard({ href, i18nKey, icon }: { href: string; i18nKey: string; icon: IconProp }) {
   return (
-    <Card className="ows-FeatureCard h-full bg-surface-2 p-4 border border-grape-700 hover:border-primary">
+    <Card className="ows-FeatureCard h-full bg-base-300 p-4 border border-accent/20 hover:border-accent">
       <Link to={href} className="h-full" data-cy={`FeatureCard-${i18nKey}`}>
         <Card.Body className="flex flex-col h-full">
           <Card.Title className="font-bold text-lg mt-2 lg:mt-1 mb-1">

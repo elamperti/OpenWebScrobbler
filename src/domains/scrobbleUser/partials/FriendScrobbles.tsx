@@ -49,7 +49,7 @@ export default function FriendScrobbles({
             <UserCard user={friendProfileQuery.data} name={username} isHeading withLinkToProfile />
           )}
         </div>
-        <div className="w-full sm:w-1/3 flex px-3 mb-2 flex-1 justify-end">
+        <div className="w-full sm:w-1/3 flex px-3 mb-2 flex-1 self-start mt-6 me-2 justify-end">
           <RefreshProfileButton username={lowercaseUsername} />
         </div>
         {dataIsReady && (

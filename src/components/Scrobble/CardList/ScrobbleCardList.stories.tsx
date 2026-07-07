@@ -1,5 +1,4 @@
 import { sampleScrobbles, withScrobbleProviders } from '../storyFixtures';
-
 import { ScrobbleCardList } from './ScrobbleCardList';
 
 import type { Meta, StoryObj } from '@storybook/react-vite';
@@ -7,7 +6,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 const emptyState = <p className="text-base-content/60">No scrobbles yet.</p>;
 
 const meta = {
-  title: 'Scrobble/CardList',
+  title: 'Components/Scrobble/CardList',
   component: ScrobbleCardList,
   parameters: { layout: 'padded' },
   args: {

@@ -16,7 +16,7 @@ export default function ToastViewport() {
   return (
     <div className="pointer-events-none fixed bottom-5 right-5 z-1100 flex flex-col items-end gap-2">
       {hiddenCount > 0 && (
-        <div className="ows-toast rounded-full border border-(--border-hairline) bg-surface-2 px-3 py-1 text-xs text-(--muted) shadow-lg shadow-black/40">
+        <div className="ows-toast rounded-full border border-(--border-hairline) bg-base-300 px-3 py-1 text-xs text-muted shadow-lg shadow-black/40">
           +{hiddenCount} more
         </div>
       )}

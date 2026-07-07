@@ -3,7 +3,7 @@ import { GenericAlbumIcon } from './GenericAlbumIcon';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
 const meta = {
-  title: 'Scrobble/Atoms/GenericAlbumIcon',
+  title: 'Components/Scrobble/Atoms/GenericAlbumIcon',
   component: GenericAlbumIcon,
   parameters: { layout: 'centered' },
   args: { showLabel: true },

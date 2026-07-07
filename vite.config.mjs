@@ -1,4 +1,5 @@
 /// <reference types="vitest" />
+import { createRequire } from 'node:module';
 import terser from '@rollup/plugin-terser';
 import { sentryVitePlugin } from '@sentry/vite-plugin';
 import tailwindcss from '@tailwindcss/vite';
@@ -50,6 +51,28 @@ const defineReactAppEnv = (mode) => {
 
 const reactCompilerConfig = {};
 
+// FontAwesome Pro icons (@elamperti/pro-*-svg-icons) are licensed and only
+// installed on authorized machines. When they're absent, redirect each import
+// to a stub whose icons are `undefined`, so callers fall back to the free icons
+// (see src/utils/icons.ts). This keeps install/build working for everyone.
+const require = createRequire(import.meta.url);
+const proIconPackages = [
+  '@elamperti/pro-duotone-svg-icons',
+  '@elamperti/pro-light-svg-icons',
+  '@elamperti/pro-regular-svg-icons',
+  '@elamperti/pro-solid-svg-icons',
+];
+const proIconAliases = Object.fromEntries(
+  proIconPackages.flatMap((pkg) => {
+    try {
+      require.resolve(pkg); // installed -> use the real package
+      return [];
+    } catch {
+      return [[pkg, require.resolve('./src/utils/proIconsStub.ts')]];
+    }
+  })
+);
+
 // https://vitejs.dev/config/
 const viteConfig = ({ mode }) =>
   defineConfig({
@@ -67,6 +90,9 @@ const viteConfig = ({ mode }) =>
       },
     },
     envPrefix,
+    resolve: {
+      alias: proIconAliases,
+    },
     define: {
       ...defineReactAppEnv(mode),
       'process.env.NODE_ENV': JSON.stringify(process.env.NODE_ENV),

@@ -1,11 +1,10 @@
 import { sampleScrobble, withScrobbleProviders } from '../../storyFixtures';
-
 import { ScrobbleButton } from './ScrobbleButton';
 
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
 const meta = {
-  title: 'Scrobble/Atoms/ScrobbleButton',
+  title: 'Components/Scrobble/Atoms/ScrobbleButton',
   component: ScrobbleButton,
   parameters: { layout: 'centered' },
   args: {

@@ -87,7 +87,7 @@ export function PatreonCallback() {
           {currentStatus === 'error' && errorData && (
             <div className="mt-3" data-cy="Callback-issues-block">
               <div className="border border-secondary rounded px-3 py-2">
-                <h4 className="text-danger">
+                <h4 className="text-error">
                   <Trans i18nKey="validationFailed">Something went wrong!</Trans>
                 </h4>
                 <p className="mb-0">

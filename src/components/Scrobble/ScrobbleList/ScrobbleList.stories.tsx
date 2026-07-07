@@ -1,7 +1,6 @@
 import { fn } from 'storybook/test';
 
 import { sampleScrobbles, withScrobbleProviders } from '../storyFixtures';
-
 import { ScrobbleList } from './ScrobbleList';
 
 import type { Meta, StoryObj } from '@storybook/react-vite';
@@ -9,7 +8,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 const emptyState = <p className="text-base-content/60">No scrobbles to show.</p>;
 
 const meta = {
-  title: 'Scrobble/ScrobbleList',
+  title: 'Components/Scrobble/ScrobbleList',
   component: ScrobbleList,
   parameters: { layout: 'padded' },
   args: {
@@ -19,6 +18,10 @@ const meta = {
     hideArtist: false,
   },
   argTypes: {
+    variant: {
+      control: 'select',
+      options: ['menu', 'button'],
+    },
     scrobbles: { table: { disable: true } },
     empty: { table: { disable: true } },
   },

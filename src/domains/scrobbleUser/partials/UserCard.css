@@ -1,6 +1,6 @@
 .UserCard-container {
-  background-color: #161619;
-  border: 1px solid rgba(0,0,0,0.5);
+  background-color: #161619; /*ToDo: replace with tailwind bg*/
+  border: 1px solid rgba(0, 0, 0, 0.5);
   border-radius: 4px;
 }
 

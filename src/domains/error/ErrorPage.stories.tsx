@@ -5,7 +5,7 @@ import ErrorPage from './ErrorPage';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
 const meta: Meta<typeof ErrorPage> = {
-  title: 'Error/ErrorPage',
+  title: 'Views/Error/ErrorPage',
   component: ErrorPage,
   tags: ['!autodocs'],
   parameters: {

@@ -16,7 +16,7 @@ const sampleArtist: Artist = {
 };
 
 const meta = {
-  title: 'Scrobble Album/ArtistCard',
+  title: 'Views/Scrobble Album/ArtistCard',
   component: ArtistCard,
   parameters: { layout: 'centered' },
   args: {

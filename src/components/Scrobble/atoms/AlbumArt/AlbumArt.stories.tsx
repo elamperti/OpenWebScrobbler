@@ -3,7 +3,7 @@ import { AlbumArt } from './AlbumArt';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
 const meta = {
-  title: 'Scrobble/Atoms/AlbumArt',
+  title: 'Components/Scrobble/Atoms/AlbumArt',
   component: AlbumArt,
   parameters: { layout: 'centered' },
   args: {

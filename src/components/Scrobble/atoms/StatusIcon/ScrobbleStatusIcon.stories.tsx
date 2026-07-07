@@ -3,7 +3,7 @@ import { ScrobbleStatusIcon } from './ScrobbleStatusIcon';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
 const meta = {
-  title: 'Scrobble/Atoms/StatusIcon',
+  title: 'Components/Scrobble/Atoms/StatusIcon',
   component: ScrobbleStatusIcon,
   parameters: { layout: 'centered' },
   args: { status: 'success' },

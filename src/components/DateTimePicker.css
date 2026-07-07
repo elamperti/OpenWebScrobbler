@@ -15,24 +15,28 @@
 /* Theme @daypicker/react (v10, .rdp-* classes) to match the ows palette.
    Most of the picker is driven by these CSS variables. */
 .rdp-root {
-  --rdp-accent-color: var(--color-primary);
-  --rdp-accent-background-color: var(--grape-dim, rgb(155 99 173 / 0.13));
-  --rdp-today-color: var(--color-primary-content);
+  --rdp-accent-color: var(--color-accent-700);
+  --rdp-accent-background-color: color-mix(in srgb, var(--color-accent) 13%, transparent);
+  --rdp-today-color: var(--color-accent-200);
 }
 
 .rdp-day_button:hover:not(:disabled) {
   background-color: var(--color-base-300);
 }
 
+.rdp-caption_label {
+  padding-left: 0.5rem;
+}
+
 /* Selected day: fill it instead of only ringing it */
 .rdp-selected .rdp-day_button {
-  background-color: var(--color-primary);
-  color: var(--color-primary-content);
-  border-color: var(--color-primary);
+  background-color: var(--color-accent-700);
+  color: var(--color-accent-200);
+  border-color: var(--color-accent-700);
 }
 
 .rdp-weekday {
-  color: var(--muted, var(--color-base-content));
+  color: var(--color-muted);
 }
 
 .DateTimePicker {
@@ -59,16 +63,16 @@
   --main-bg: transparent;
   --top-bg: transparent;
   --clock-wrapper-bg: transparent;
-  --top-selected-color: var(--grape-hi, var(--color-primary-content));
+  --top-selected-color: var(--color-accent-200);
   --meridiem-bg-color: rgb(255 255 255 / 0.08);
-  --meridiem-selected-bg-color: var(--color-primary);
-  --meridiem-selected-text-color: var(--color-primary-content);
+  --meridiem-selected-bg-color: var(--color-accent-700);
+  --meridiem-selected-text-color: var(--color-accent-200);
   --clock-bg: color-mix(in srgb, var(--color-base-content) 8%, transparent);
   --numbers-text-color: var(--color-base-content);
-  --hand-line-color: var(--color-primary);
-  --hand-circle-center: var(--color-primary);
-  --hand-circle-outer: color-mix(in srgb, var(--color-primary) 40%, transparent);
-  --hand-minute-circle: var(--color-primary);
+  --hand-line-color: var(--color-accent-700);
+  --hand-circle-center: var(--color-accent-700);
+  --hand-circle-outer: color-mix(in srgb, var(--color-accent-700) 40%, transparent);
+  --hand-minute-circle: var(--color-accent-700);
 
   &-noscroll {
     padding-right: 0 !important;

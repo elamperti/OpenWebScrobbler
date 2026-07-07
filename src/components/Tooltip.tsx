@@ -21,7 +21,11 @@ export default function Tooltip({
   }, [i18nKey, msg, t]);
 
   return (
-    <div className={`tooltip tooltip-${placement}${className ? ' ' + className : ''}`} data-tip={message} {...args}>
+    <div
+      className={`tooltip z-1000 tooltip-${placement}${className ? ' ' + className : ''}`}
+      data-tip={message}
+      {...args}
+    >
       {children}
     </div>
   );

@@ -14,7 +14,7 @@ import cssText from '../../index.css?raw';
 
 export interface ColorToken {
   name: string; // display label — the var name, minus the redundant `--color-` prefix
-  cssVar: string; // custom property to render + resolve, e.g. "--color-surface-2"
+  cssVar: string; // custom property to render + resolve, e.g. "--color-accent-500"
   content?: string; // optional foreground var, for "text-on-color" pairs
 }
 
@@ -54,21 +54,18 @@ function parseSection(comment: string): { title: string; hint?: string } {
 // trailing comments (e.g. `--text: #e8e; /* primary text */`) don't reset it.
 function parseDeclarations(css: string): Decl[] {
   const decls: Decl[] = [];
-  const re = /\/\*([\s\S]*?)\*\/|(@theme\s+inline)\b|(--[\w-]+)\s*:\s*([^;]+);/g;
+  const re = /\/\*([\s\S]*?)\*\/|(--[\w-]+)\s*:\s*([^;]+);/g;
   let section = '';
   let hint: string | undefined;
   let m: RegExpExecArray | null;
   while ((m = re.exec(css))) {
-    const [, comment, themeInline, name, value] = m;
+    const [, comment, name, value] = m;
     const lineStart = css.slice(css.lastIndexOf('\n', m.index) + 1, m.index).trim() === '';
     if (comment !== undefined) {
       // Only line-leading banner comments are headers — not inline trailing
       // comments, and not commented-out declarations (`/* --foo: bar; */`).
       const parsed = lineStart ? parseSection(comment) : null;
       if (parsed && parsed.title && !parsed.title.startsWith('--')) ({ title: section, hint } = parsed);
-    } else if (themeInline !== undefined) {
-      section = 'Tailwind color utilities';
-      hint = 'Custom utilities via @theme inline';
     } else if (name) {
       decls.push({ name, value: value.trim(), section, hint });
     }

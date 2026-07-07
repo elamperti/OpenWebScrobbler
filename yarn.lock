@@ -2163,6 +2163,42 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@elamperti/pro-duotone-svg-icons@npm:5.15.4":
+  version: 5.15.4
+  resolution: "@elamperti/pro-duotone-svg-icons@npm:5.15.4::__archiveUrl=https%3A%2F%2Fnpm.pkg.github.com%2Fdownload%2F%40elamperti%2Fpro-duotone-svg-icons%2F5.15.4%2Fcb3b55b0887003bd6084beb764fec126a9408a93"
+  dependencies:
+    "@fortawesome/fontawesome-common-types": "npm:^0.2.36"
+  checksum: 10c0/99022906f037d6f0231954a78307e922e11afd933e602655997fe7ba8fcf354c5d52dbe86da11003151bbfddb5da6fd48050faf4a78a9a940c080a90724ac136
+  languageName: node
+  linkType: hard
+
+"@elamperti/pro-light-svg-icons@npm:5.15.4":
+  version: 5.15.4
+  resolution: "@elamperti/pro-light-svg-icons@npm:5.15.4::__archiveUrl=https%3A%2F%2Fnpm.pkg.github.com%2Fdownload%2F%40elamperti%2Fpro-light-svg-icons%2F5.15.4%2F6e919cfa7db86abed85cd38884d72a9a0a0befb4"
+  dependencies:
+    "@fortawesome/fontawesome-common-types": "npm:^0.2.36"
+  checksum: 10c0/a987cd24ef4e6fa34397b498b1baa33f24f4b7398f41a9191ad7ff2826ed0ea3260e3fc49bd797f347b4272975f282f4e188d819e5a87e1195302cd19b08252a
+  languageName: node
+  linkType: hard
+
+"@elamperti/pro-regular-svg-icons@npm:5.15.4":
+  version: 5.15.4
+  resolution: "@elamperti/pro-regular-svg-icons@npm:5.15.4::__archiveUrl=https%3A%2F%2Fnpm.pkg.github.com%2Fdownload%2F%40elamperti%2Fpro-regular-svg-icons%2F5.15.4%2Fa871033174554a89763c296c2a0c0197d05f7126"
+  dependencies:
+    "@fortawesome/fontawesome-common-types": "npm:^0.2.36"
+  checksum: 10c0/07c059c155c491c070d2e461d0f1a5f9056cddfd0760149b65c124b56ee066ebf81badc7d517c02fae8666df28a7ad3f584933afbb860ac457c71cb644c593ad
+  languageName: node
+  linkType: hard
+
+"@elamperti/pro-solid-svg-icons@npm:5.15.4":
+  version: 5.15.4
+  resolution: "@elamperti/pro-solid-svg-icons@npm:5.15.4::__archiveUrl=https%3A%2F%2Fnpm.pkg.github.com%2Fdownload%2F%40elamperti%2Fpro-solid-svg-icons%2F5.15.4%2Fa48f549ee9f365950b43db1a37be887eec73b894"
+  dependencies:
+    "@fortawesome/fontawesome-common-types": "npm:^0.2.36"
+  checksum: 10c0/37af42256098f11a84e9db3aa4a9c3a4bdd0e914637e83bda9c66d21ba02ea9774451e5d086efb58d9604848f807b6fc9da7b7aa8a8e547315318bbaad6b9d7e
+  languageName: node
+  linkType: hard
+
 "@emnapi/core@npm:1.11.1":
   version: 1.11.1
   resolution: "@emnapi/core@npm:1.11.1"
@@ -2802,6 +2838,13 @@ __metadata:
   version: 6.7.2
   resolution: "@fortawesome/fontawesome-common-types@npm:6.7.2"
   checksum: 10c0/0785df560542d9c08a0ba07bb7a39902274a3cd65c018672eb2520a99efccce18bdb7f7f4b1c6089763bc5627bf0f0837c3af963a8427eaeb535bd57c820a723
+  languageName: node
+  linkType: hard
+
+"@fortawesome/fontawesome-common-types@npm:^0.2.36":
+  version: 0.2.36
+  resolution: "@fortawesome/fontawesome-common-types@npm:0.2.36"
+  checksum: 10c0/4918ede75f22bf4623c645153d1385b16b58c638b8d500ba93d198382a1619742c77a3fd1348df8a6c157baf3486dc96710d6fe38e5eb006ea85ac39d294cb24
   languageName: node
   linkType: hard
 
@@ -11608,6 +11651,10 @@ __metadata:
   resolution: "openscrobbler@workspace:."
   dependencies:
     "@daypicker/react": "npm:^10.0.1"
+    "@elamperti/pro-duotone-svg-icons": "npm:5.15.4"
+    "@elamperti/pro-light-svg-icons": "npm:5.15.4"
+    "@elamperti/pro-regular-svg-icons": "npm:5.15.4"
+    "@elamperti/pro-solid-svg-icons": "npm:5.15.4"
     "@fortawesome/fontawesome-svg-core": "npm:^6.7.2"
     "@fortawesome/free-brands-svg-icons": "npm:^6.7.2"
     "@fortawesome/free-regular-svg-icons": "npm:^6.7.2"
@@ -11703,6 +11750,15 @@ __metadata:
     vite-tsconfig-paths: "npm:^5.1.4"
     vitest: "npm:^3.2.4"
     vitest-dom: "npm:^0.1.1"
+  dependenciesMeta:
+    "@elamperti/pro-duotone-svg-icons":
+      optional: true
+    "@elamperti/pro-light-svg-icons":
+      optional: true
+    "@elamperti/pro-regular-svg-icons":
+      optional: true
+    "@elamperti/pro-solid-svg-icons":
+      optional: true
   languageName: unknown
   linkType: soft
 

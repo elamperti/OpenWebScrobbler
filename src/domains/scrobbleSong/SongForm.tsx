@@ -460,12 +460,6 @@ export function SongForm() {
               >
                 <DateTimePicker value={timestamp} onChange={setTimestamp} />
               </Suspense>
-              <div className="mt-1 text-info border-0 p-2 px-4 text-xs">
-                <FontAwesomeIcon icon={faLightbulb} />{' '}
-                <Trans i18nKey="lastfmWillRejectOldTimestamps">
-                  Last.fm will reject scrobbles older than two weeks
-                </Trans>
-              </div>
             </>
           </div>
         )}
@@ -473,9 +467,8 @@ export function SongForm() {
       <TurnstileWrapper action="scrobble-song" className="mb-2 mx-auto" />
 
       <Button
-        className="scrobble-button mt-4"
+        className="scrobble-button mt-4 btn-accent"
         tabIndex={4}
-        color="primary"
         onClick={scrobbleSong}
         data-cy="scrobble-button"
         disabled={!formIsValid || settingsLoading}

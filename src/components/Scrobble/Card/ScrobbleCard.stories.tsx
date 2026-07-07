@@ -1,13 +1,12 @@
 import { fn } from 'storybook/test';
 
 import { sampleScrobble, withScrobbleProviders } from '../storyFixtures';
-
 import { ScrobbleCard } from './ScrobbleCard';
 
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
 const meta = {
-  title: 'Scrobble/Card',
+  title: 'Components/Scrobble/Card',
   component: ScrobbleCard,
   parameters: { layout: 'padded' },
   args: {

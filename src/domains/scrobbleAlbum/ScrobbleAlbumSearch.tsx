@@ -74,13 +74,13 @@ export function ScrobbleAlbumSearch() {
     <>
       <li
         onClick={() => setProvider(PROVIDER_DISCOGS)}
-        className={dataProvider === PROVIDER_DISCOGS ? 'text-grape-500' : ''}
+        className={dataProvider === PROVIDER_DISCOGS ? 'text-accent' : ''}
       >
         <a>Discogs</a>
       </li>
       <li
         onClick={() => setProvider(PROVIDER_LASTFM)}
-        className={dataProvider === PROVIDER_LASTFM ? 'text-grape-500' : ''}
+        className={dataProvider === PROVIDER_LASTFM ? 'text-accent' : ''}
       >
         <a>Last.fm</a>
       </li>

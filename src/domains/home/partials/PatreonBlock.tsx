@@ -7,6 +7,7 @@ import { Button, Card } from 'react-daisyui';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faHandHoldingHeart } from '@fortawesome/free-solid-svg-icons';
 
+import Icon from 'components/Icon';
 import { useSettings } from 'hooks/useSettings';
 import { useUserData } from 'hooks/useUserData';
 
@@ -37,11 +38,11 @@ export function PatreonBlock() {
   };
 
   return (
-    <Card className="ows-social-support p-4 h-full bg-surface-2" data-cy="SocialNetworkBlock-support">
+    <Card className="ows-social-support p-4 h-full bg-base-300" data-cy="SocialNetworkBlock-support">
       <Card.Body>
         <div className="flex gap-4">
-          <div className="w-1/4 ows-logo flex  items-start lg:items-center mt-2">
-            <FontAwesomeIcon icon={faHandHoldingHeart} size="4x" className="block mx-auto" />
+          <div className="w-1/4 ows-logo flex  items-start lg:items-center mt-2 opacity-65">
+            <Icon icon="support" size="4x" className="block mx-auto" />
           </div>
           <div className="w-3/4">
             <h4 className="h4">
@@ -50,7 +51,7 @@ export function PatreonBlock() {
               </Trans>
             </h4>
             {!settings?.hasActiveSubscription && (
-              <p>
+              <p className="text-base-content/70">
                 <Trans i18nKey="support.copy">
                   Please consider becoming a patron to keep this site up and support development!
                 </Trans>
