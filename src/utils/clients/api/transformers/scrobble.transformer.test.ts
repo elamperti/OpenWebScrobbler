@@ -1,4 +1,4 @@
-import { prepareScrobbles } from './scrobbleTransformer';
+import { prepareScrobbles } from './scrobble.transformer';
 
 import type { Scrobble } from 'utils/types/scrobble';
 

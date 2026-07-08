@@ -5,7 +5,7 @@ import ReactGA from 'react-ga-neo';
 import { faExclamationTriangle } from '@fortawesome/free-solid-svg-icons';
 
 import { createAlert } from 'components/AlertZone/alertBridge';
-import { logOut } from 'store/actions/userActions';
+import { performLogOut } from 'utils/session';
 
 import { DEFAULT_ALERT_DURATION, OPENSCROBBLER_API_URL, PERSISTENT_ALERT_DURATION } from 'Constants';
 
@@ -26,7 +26,7 @@ interface ExtendedAxiosRequestConfig extends InternalAxiosRequestConfig {
 /*
  * For invalid (ERROR) responses
  */
-function axiosErrorHandler(payload, dispatch) {
+function axiosErrorHandler(payload) {
   const errorNumber = payload?.data?.error ?? payload?.status ?? -1;
   let newError: Partial<Alert> = {
     type: 'danger',
@@ -53,7 +53,7 @@ function axiosErrorHandler(payload, dispatch) {
       showErrorNumber = true;
 
       if (payload?.config?.params?.method !== 'user.getRecentTracks') {
-        logOut(dispatch)(newError);
+        performLogOut(newError);
       }
       break;
     case 11: // Service offline
@@ -93,7 +93,7 @@ function axiosErrorHandler(payload, dispatch) {
   }
 }
 
-export function interceptAxios(dispatch) {
+export function interceptAxios() {
   /*
    * Intercepts requests
    */
@@ -112,7 +112,7 @@ export function interceptAxios(dispatch) {
       return request;
     },
     (error) => {
-      axiosErrorHandler(error.response, dispatch);
+      axiosErrorHandler(error.response);
       return Promise.reject(error);
     }
   );
@@ -167,14 +167,14 @@ export function interceptAxios(dispatch) {
           });
         }
         if (response.data.error) {
-          axiosErrorHandler(response, dispatch);
+          axiosErrorHandler(response);
         }
       }
 
       return response;
     },
     (error) => {
-      axiosErrorHandler(error.response, dispatch);
+      axiosErrorHandler(error.response);
       return Promise.reject(error.response);
     }
   );

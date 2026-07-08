@@ -3,7 +3,6 @@ import addDays from 'date-fns/addDays';
 import addSeconds from 'date-fns/addSeconds';
 import ReactGA from 'react-ga-neo';
 import { Trans } from 'react-i18next';
-import { useDispatch } from 'react-redux';
 
 import { Button, Radio } from 'react-daisyui';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
@@ -12,8 +11,8 @@ import { faExchangeAlt, faHeart, faThumbtack, faWandMagicSparkles } from '@forta
 
 import { useAlerts } from 'components/AlertZone';
 import { useCaptcha } from 'hooks/useCaptcha';
+import { useScrobbleHistory } from 'hooks/useScrobbleHistory';
 import { useSettings } from 'hooks/useSettings';
-import { enqueueScrobble } from 'store/actions/scrobbleActions';
 
 import { ScrobbleCloneContext } from './ScrobbleSong';
 
@@ -71,8 +70,8 @@ export function SongForm() {
   const [isCustomDate, setIsCustomDate] = useState(false);
   const [albumAutoFillStatus, setalbumAutoFillStatus] = useState(AutoFillStatus.Idle);
 
-  const dispatch = useDispatch();
   const { createAlert, dismissAlert } = useAlerts();
+  const { enqueue } = useScrobbleHistory();
   const { isLoading: settingsLoading, settings } = useSettings();
   const { setCloneFn } = useContext(ScrobbleCloneContext);
   const { getCaptchaToken } = useCaptcha();
@@ -185,18 +184,18 @@ export function SongForm() {
   };
 
   const scrobbleSong = () => {
-    enqueueScrobble(
-      dispatch,
+    enqueue(
+      [
+        {
+          artist,
+          title,
+          album,
+          albumArtist,
+          timestamp: isCustomDate ? timestamp : new Date(),
+        },
+      ],
       getCaptchaToken
-    )([
-      {
-        artist,
-        title,
-        album,
-        albumArtist,
-        timestamp: isCustomDate ? timestamp : new Date(),
-      },
-    ]);
+    );
 
     ReactGA.event({
       category: 'Interactions',

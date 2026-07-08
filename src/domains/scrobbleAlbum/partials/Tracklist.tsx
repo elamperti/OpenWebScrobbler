@@ -4,7 +4,6 @@ import subSeconds from 'date-fns/subSeconds';
 import ReactGA from 'react-ga-neo';
 import { Trans, useTranslation } from 'react-i18next';
 import lazyWithPreload from 'react-lazy-with-preload';
-import { useDispatch } from 'react-redux';
 
 import { Button } from 'react-daisyui';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
@@ -14,7 +13,7 @@ import { TurnstileWrapper } from 'components/Captcha';
 import { TrackList } from 'components/Scrobble/TrackList';
 import Spinner from 'components/Spinner';
 import { useCaptcha } from 'hooks/useCaptcha';
-import { enqueueScrobble } from 'store/actions/scrobbleActions';
+import { useScrobbleHistory } from 'hooks/useScrobbleHistory';
 
 import { cleanTitleWithPattern, CleanupPatternContext } from '../CleanupContext';
 import { AlbumMetadata } from './AlbumMetadata';
@@ -39,7 +38,7 @@ export default function Tracklist({
   isLoading: boolean;
   tracks: Track[];
 }) {
-  const dispatch = useDispatch();
+  const { enqueue } = useScrobbleHistory();
   const { t } = useTranslation();
 
   const [showTimestampCopy, setShowTimestampCopy] = useState(false);
@@ -141,7 +140,7 @@ export default function Tracklist({
       }, [])
       .filter(({ title }) => title !== '');
 
-    enqueueScrobble(dispatch, getCaptchaToken)(tracksToScrobble);
+    enqueue(tracksToScrobble, getCaptchaToken);
     setCanScrobble(selectedTracks.size > 0);
     setSelectedTracks(new Set());
     setLastSelectedTrack(tracks[0].id);

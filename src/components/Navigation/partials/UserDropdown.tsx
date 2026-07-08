@@ -3,7 +3,6 @@ import { useGrowthBook } from '@growthbook/growthbook-react';
 import { useQueryClient } from '@tanstack/react-query';
 import ReactGA from 'react-ga-neo';
 import { Trans } from 'react-i18next';
-import { useDispatch } from 'react-redux';
 
 import { Dropdown } from 'react-daisyui';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
@@ -13,10 +12,9 @@ import Avatar from 'components/Avatar';
 import { SettingsModalContext } from 'domains/Settings/SettingsModalContext';
 import { useSettings } from 'hooks/useSettings';
 import { useUserData } from 'hooks/useUserData';
-import { logOut } from 'store/actions/userActions';
+import { performLogOut } from 'utils/session';
 
 export default function UserDropdow() {
-  const dispatch = useDispatch();
   const { user } = useUserData();
   const { settings } = useSettings();
   const queryClient = useQueryClient();
@@ -29,7 +27,7 @@ export default function UserDropdow() {
       action: 'Logout',
       label: 'Intent',
     });
-    logOut(dispatch)().finally(() => {
+    performLogOut().finally(() => {
       setTimeout(() => {
         queryClient.invalidateQueries({
           queryKey: ['user'],

@@ -1,9 +1,8 @@
 import ReactGA from 'react-ga-neo';
-import { useDispatch } from 'react-redux';
 
 import { cleanTitleWithPattern } from 'domains/scrobbleAlbum/CleanupContext';
 import { useCaptcha } from 'hooks/useCaptcha';
-import { enqueueScrobble } from 'store/actions/scrobbleActions';
+import { useScrobbleHistory } from 'hooks/useScrobbleHistory';
 
 import type { Scrobble } from 'utils/types/scrobble';
 
@@ -13,7 +12,7 @@ export function useScrobbleAgain(
   analyticsEvent = 'Scrobble again',
   cleanupPattern?: RegExp
 ) {
-  const dispatch = useDispatch();
+  const { enqueue } = useScrobbleHistory();
   const { getCaptchaToken } = useCaptcha();
 
   return () => {
@@ -21,15 +20,15 @@ export function useScrobbleAgain(
       category: 'Interactions',
       action: analyticsEvent,
     });
-    enqueueScrobble(
-      dispatch,
+    enqueue(
+      [
+        {
+          ...scrobble,
+          title: cleanTitleWithPattern(scrobble.title, cleanupPattern),
+          timestamp: useOriginalTimestamp ? scrobble.timestamp : new Date(),
+        },
+      ],
       getCaptchaToken
-    )([
-      {
-        ...scrobble,
-        title: cleanTitleWithPattern(scrobble.title, cleanupPattern),
-        timestamp: useOriginalTimestamp ? scrobble.timestamp : new Date(),
-      },
-    ]);
+    );
   };
 }

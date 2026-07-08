@@ -2,14 +2,13 @@ import { useEffect, useState } from 'react';
 import { addSeconds, subDays } from 'date-fns';
 import { Trans } from 'react-i18next';
 import lazyWithPreload from 'react-lazy-with-preload';
-import { useDispatch } from 'react-redux';
 
 import { Button } from 'react-daisyui';
 
 import { TurnstileWrapper } from 'components/Captcha';
 import { TrackList } from 'components/Scrobble/TrackList';
 import { useCaptcha } from 'hooks/useCaptcha';
-import { enqueueScrobble } from 'store/actions/scrobbleActions';
+import { useScrobbleHistory } from 'hooks/useScrobbleHistory';
 
 import { EmptySetlistMessage } from './EmptySetlistMessage';
 import { SetlistCard } from './SetlistCard';
@@ -22,7 +21,7 @@ import type { TrackID } from 'utils/types/track';
 const DateTimePicker = lazyWithPreload(() => import('components/DateTimePicker'));
 
 export default function SetlistViewer({ setlist }: { setlist: Setlist | null }) {
-  const dispatch = useDispatch();
+  const { enqueue } = useScrobbleHistory();
   const [selectedTracks, setSelectedTracks] = useState<Set<TrackID>>(new Set());
   const [customTimestamp, setCustomTimestamp] = useState(() => {
     const twoWeeksAgo = subDays(new Date(), 14);
@@ -68,7 +67,7 @@ export default function SetlistViewer({ setlist }: { setlist: Setlist | null }) 
         return result;
       }, []);
 
-    enqueueScrobble(dispatch, getCaptchaToken)(tracksToScrobble);
+    enqueue(tracksToScrobble, getCaptchaToken);
     setSelectedTracks(new Set());
   };
 

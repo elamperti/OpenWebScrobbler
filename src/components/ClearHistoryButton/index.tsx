@@ -1,25 +1,22 @@
 import ReactGA from 'react-ga-neo';
 import { Trans } from 'react-i18next';
-import { useDispatch, useSelector } from 'react-redux';
 
 import { Button } from 'react-daisyui';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faTrashAlt } from '@fortawesome/free-regular-svg-icons';
 
-import { clearListOfScrobbles } from 'store/actions/scrobbleActions';
-
-import type { RootState } from 'store';
+import { useScrobbleHistory } from 'hooks/useScrobbleHistory';
 
 export function ClearHistoryButton() {
-  const dispatch = useDispatch();
-  const isThereAnyHistory = useSelector((state: RootState) => state.scrobbles.list).length > 0;
+  const { scrobbles, clearHistory: clearScrobbleHistory } = useScrobbleHistory();
+  const isThereAnyHistory = scrobbles.length > 0;
 
   const clearHistory = () => {
     ReactGA.event({
       category: 'History',
       action: 'Clear',
     });
-    dispatch(clearListOfScrobbles());
+    clearScrobbleHistory();
   };
 
   return (

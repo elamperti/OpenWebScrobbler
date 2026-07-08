@@ -2,7 +2,6 @@ import { useEffect, useState } from 'react';
 import { keepPreviousData, useQuery } from '@tanstack/react-query';
 import ReactGA from 'react-ga-neo';
 import { Trans } from 'react-i18next';
-import { useSelector } from 'react-redux';
 import { useNavigate, useParams } from 'react-router-dom';
 
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
@@ -15,6 +14,7 @@ import { ScrobbleCardList } from 'components/Scrobble/CardList';
 import Spinner from 'components/Spinner';
 import { useToast } from 'components/Toast';
 import useLocalStorage from 'hooks/useLocalStorage';
+import { useScrobbleHistory } from 'hooks/useScrobbleHistory';
 import { userGetProfile } from 'utils/clients/lastfm/methods/userGetProfile';
 import { userGetRecentTracks } from 'utils/clients/lastfm/methods/userGetRecentTracks';
 
@@ -24,7 +24,6 @@ import { UserResultsHeading } from './partials/UserResultsHeading';
 import { MAX_RECENT_USERS } from 'Constants';
 
 import type { AxiosError } from 'axios';
-import type { RootState } from 'store';
 import type { RecentUser } from 'utils/types/user';
 
 type UserGetRecentTracksResult = Awaited<ReturnType<typeof userGetRecentTracks>>;
@@ -32,7 +31,7 @@ type UserGetRecentTracksResult = Awaited<ReturnType<typeof userGetRecentTracks>>
 export function ScrobbleUserResults() {
   const { username: usernameFromParams } = useParams();
   const lowercaseUsername = usernameFromParams.toLowerCase();
-  const localScrobbles = useSelector((state: RootState) => state.scrobbles.list);
+  const { scrobbles: localScrobbles } = useScrobbleHistory();
   const [currentPage, setCurrentPage] = useState(1);
   const [isQueryEnabled, setQueryEnabled] = useState(true);
   const [recentUsers, setRecentUsers] = useLocalStorage<RecentUser[]>('recentUsers', []);

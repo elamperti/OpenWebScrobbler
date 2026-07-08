@@ -2,7 +2,6 @@ import { createContext, useState } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
 import ReactGA from 'react-ga-neo';
 import { Trans } from 'react-i18next';
-import { useDispatch, useSelector } from 'react-redux';
 
 import { Badge } from 'react-daisyui';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
@@ -15,14 +14,13 @@ import EmptyScrobbleListFiller from 'components/EmptyScrobbleListFiller';
 import { ScrobbleCardList } from 'components/Scrobble/CardList';
 import { TabItem, Tabs } from 'components/Tabs';
 import TitleWithIcon from 'components/TitleWithIcon';
+import { useScrobbleHistory } from 'hooks/useScrobbleHistory';
 import { useUserData } from 'hooks/useUserData';
-import { scrobbleCounterEnabled } from 'store/actions/scrobbleActions';
 
 import { LastFmProfileHistory } from './partials/LastFmProfileHistory';
 import { SongForm } from './SongForm';
 
 import type { FC } from 'react';
-import type { RootState } from 'store';
 
 type SidebarTab = 'history' | 'userProfile';
 
@@ -34,17 +32,15 @@ export const ScrobbleCloneContext = createContext({
 export const ScrobbleSong: FC = () => {
   const [activeTab, setActiveTab] = useState<SidebarTab>('history');
   const [cloneReceiver, setCloneReceiver] = useState(undefined);
-  const localScrobbles = useSelector((state: RootState) => state.scrobbles.list);
-  const unreadScrobbles = useSelector((state: RootState) => state.scrobbles.unreadCount);
+  const { scrobbles: localScrobbles, unreadCount: unreadScrobbles, setUnreadCounting } = useScrobbleHistory();
   const { user } = useUserData();
-  const dispatch = useDispatch();
   const queryClient = useQueryClient();
 
   const hasUsername = !!user?.name;
 
   const goToHistoryTab = () => {
     if (activeTab !== 'history') {
-      dispatch(scrobbleCounterEnabled(false));
+      setUnreadCounting(false);
       setActiveTab('history');
       ReactGA.event({
         category: 'Tabs',
@@ -55,7 +51,7 @@ export const ScrobbleSong: FC = () => {
 
   const goToProfileTab = () => {
     if (activeTab !== 'userProfile') {
-      dispatch(scrobbleCounterEnabled(true));
+      setUnreadCounting(true);
       setActiveTab('userProfile');
       ReactGA.event({
         category: 'Tabs',

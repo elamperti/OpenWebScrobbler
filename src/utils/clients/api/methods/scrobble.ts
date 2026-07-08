@@ -1,6 +1,5 @@
-import { prepareScrobbles } from 'store/transformers/scrobbleTransformer';
-
 import { openscrobblerAPI } from '../apiClient';
+import { prepareScrobbles } from '../transformers/scrobble.transformer';
 
 import type { Scrobble } from 'utils/types/scrobble';
 

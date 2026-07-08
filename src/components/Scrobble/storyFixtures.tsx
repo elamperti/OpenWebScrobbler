@@ -1,7 +1,7 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { Provider } from 'react-redux';
 
-import store from 'store';
+import { AlertProvider } from 'components/AlertZone';
+import { ScrobbleHistoryProvider } from 'hooks/useScrobbleHistory';
 
 import type { FC } from 'react';
 import type { Scrobble } from 'utils/types/scrobble';
@@ -13,14 +13,16 @@ import type { Track } from 'utils/types/track';
 
 const queryClient = new QueryClient();
 
-// Most Scrobble components read settings from TanStack Query and dispatch through
-// Redux (useScrobbleAgain). The global preview provides neither.
+// Most Scrobble components read settings from TanStack Query and enqueue through
+// the scrobble history (useScrobbleAgain). The global preview provides neither.
 export const withScrobbleProviders = (Story: FC) => (
-  <Provider store={store}>
-    <QueryClientProvider client={queryClient}>
-      <Story />
-    </QueryClientProvider>
-  </Provider>
+  <AlertProvider>
+    <ScrobbleHistoryProvider>
+      <QueryClientProvider client={queryClient}>
+        <Story />
+      </QueryClientProvider>
+    </ScrobbleHistoryProvider>
+  </AlertProvider>
 );
 
 const cover = {

@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { Trans } from 'react-i18next';
-import { useSelector } from 'react-redux';
 import { useParams } from 'react-router-dom';
 
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
@@ -12,16 +11,15 @@ import EmptyScrobbleListFiller from 'components/EmptyScrobbleListFiller';
 import { ScrobbleCardList } from 'components/Scrobble/CardList';
 import Spinner from 'components/Spinner';
 import TitleWithIcon from 'components/TitleWithIcon';
+import { useScrobbleHistory } from 'hooks/useScrobbleHistory';
 import { getSetlistById } from 'utils/clients/api/methods/setlistGetById';
 
 import SetlistViewer from './partials/SetlistViewer';
 
-import type { RootState } from 'store';
-
 export function ScrobbleSetlistView() {
   const params = useParams();
   const [setlistId, setSetlistId] = useState('');
-  const scrobbles = useSelector((state: RootState) => state.scrobbles.list);
+  const { scrobbles } = useScrobbleHistory();
 
   // This extracts the search parameter from the URL
   useEffect(() => {

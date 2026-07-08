@@ -2,7 +2,6 @@ import { useEffect, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import ReactGA from 'react-ga-neo';
 import { Trans } from 'react-i18next';
-import { useSelector } from 'react-redux';
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
 
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
@@ -12,6 +11,7 @@ import { ClearHistoryButton } from 'components/ClearHistoryButton';
 import EmptyScrobbleListFiller from 'components/EmptyScrobbleListFiller';
 import { ScrobbleCardList } from 'components/Scrobble/CardList';
 import useLocalStorage from 'hooks/useLocalStorage';
+import { useScrobbleHistory } from 'hooks/useScrobbleHistory';
 import { _discogsFindBestMatch } from 'store/actions/albumActions';
 import { albumGetInfo as DiscogsAlbumGetInfo } from 'utils/clients/discogs';
 import { albumGetInfo as LastfmAlbumGetInfo } from 'utils/clients/lastfm';
@@ -22,7 +22,6 @@ import Tracklist from './partials/Tracklist';
 
 import { MAX_RECENT_ALBUMS, PROVIDER_DISCOGS, PROVIDER_LASTFM } from 'Constants';
 
-import type { RootState } from 'store';
 import type { Album, DiscogsAlbum } from 'utils/types/album';
 
 const sanitizeParam = (param: string) => {
@@ -36,7 +35,7 @@ export function ScrobbleAlbumTracklist() {
   const { state } = useLocation();
   // const [tracklistDataProvider, setTracklistDataProvider] = useState(null);
   const [triedAlternativeProvider, setTriedAlternativeProvider] = useState(false);
-  const scrobbles = useSelector((state: RootState) => state.scrobbles.list);
+  const { scrobbles } = useScrobbleHistory();
   const [recentAlbums, setRecentAlbums] = useLocalStorage<Album[]>('recentAlbums', []);
   const [cleanupPattern, setCleanupPattern] = useState<RegExp>();
 
