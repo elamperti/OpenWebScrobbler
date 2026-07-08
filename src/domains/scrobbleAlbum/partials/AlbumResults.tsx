@@ -69,13 +69,7 @@ export default function AlbumResults({
         }
       };
 
-      return (
-        <AlbumList
-          albums={albums}
-          className={useFullWidth ? '' : 'md:col-span-2'}
-          onClick={navigateToAlbum}
-        />
-      );
+      return <AlbumList albums={albums} className={useFullWidth ? '' : 'md:col-span-2'} onClick={navigateToAlbum} />;
     }
   } else {
     return <Spinner />;

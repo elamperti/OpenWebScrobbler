@@ -10,9 +10,9 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faLightbulb } from '@fortawesome/free-regular-svg-icons';
 import { faExchangeAlt, faHeart, faThumbtack, faWandMagicSparkles } from '@fortawesome/free-solid-svg-icons';
 
+import { useAlerts } from 'components/AlertZone';
 import { useCaptcha } from 'hooks/useCaptcha';
 import { useSettings } from 'hooks/useSettings';
-import { createAlert, dismissAlert } from 'store/actions/alertActions';
 import { enqueueScrobble } from 'store/actions/scrobbleActions';
 
 import { ScrobbleCloneContext } from './ScrobbleSong';
@@ -72,6 +72,7 @@ export function SongForm() {
   const [albumAutoFillStatus, setalbumAutoFillStatus] = useState(AutoFillStatus.Idle);
 
   const dispatch = useDispatch();
+  const { createAlert, dismissAlert } = useAlerts();
   const { isLoading: settingsLoading, settings } = useSettings();
   const { setCloneFn } = useContext(ScrobbleCloneContext);
   const { getCaptchaToken } = useCaptcha();
@@ -149,23 +150,21 @@ export function SongForm() {
 
       const undoPaste = () => {
         cloneDataFromScrobble(prevState);
-        dispatch(dismissAlert({ category: 'paste' }));
+        dismissAlert({ category: 'paste' });
       };
 
-      dispatch(
-        createAlert({
-          type: 'info',
-          category: 'paste',
-          rawMessage: (
-            <div>
-              <Trans i18nKey="pasteIntercepted">Paste intercepted!</Trans> ✨
-              <span onClick={undoPaste} className="ms-2 alert-link SongForm-PasteAlert">
-                <Trans i18nKey="undo">Undo</Trans>
-              </span>
-            </div>
-          ),
-        })
-      );
+      createAlert({
+        type: 'info',
+        category: 'paste',
+        rawMessage: (
+          <div>
+            <Trans i18nKey="pasteIntercepted">Paste intercepted!</Trans> ✨
+            <span onClick={undoPaste} className="ms-2 alert-link SongForm-PasteAlert">
+              <Trans i18nKey="undo">Undo</Trans>
+            </span>
+          </div>
+        ),
+      });
 
       validateForm();
 
@@ -205,11 +204,7 @@ export function SongForm() {
     });
 
     // Close paste alert if it exists
-    dispatch(
-      dismissAlert({
-        category: 'paste',
-      })
-    );
+    dismissAlert({ category: 'paste' });
 
     // Reset state
     setTitle('');

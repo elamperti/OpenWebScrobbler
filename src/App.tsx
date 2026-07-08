@@ -12,7 +12,7 @@ import { useRegisterSW } from 'virtual:pwa-register/react';
 
 import { Theme } from 'react-daisyui';
 
-import AlertZone from 'components/AlertZone';
+import AlertZone, { AlertProvider } from 'components/AlertZone';
 import AnalyticsListener from 'components/AnalyticsListener';
 import { CaptchaContext } from 'components/Captcha/CaptchaContext';
 import Footer from 'components/Footer';
@@ -100,24 +100,26 @@ function App() {
   return (
     <Suspense fallback={LoadingSpinner}>
       <Theme dataTheme="ows" className="flex flex-col gap-4 min-h-screen lg:h-screen ows-main-bg">
-        <ToastProvider>
-          <SettingsModalContext.Provider value={{ isOpen: modalIsOpen, setSettingsModalVisible: setModalIsOpen }}>
-            {isLoggedIn && <SettingsModal />}
-            <Navigation />
-          </SettingsModalContext.Provider>
-          {serviceWorker.needRefresh[0] && <UpdateToast onUpdate={serviceWorker.updateServiceWorker} />}
-          <div className="flex flex-col flex-1 min-h-0 lg:overflow-y-auto">
-            {process.env.REACT_APP_ANALYTICS_CODE && <AnalyticsListener />}
-            <AlertZone />
-            <main className="container mx-auto w-full px-4 lg:flex lg:flex-col lg:flex-1 lg:min-h-0 mb-6">
-              <CaptchaContext.Provider value={{ captchaToken, setCaptchaToken }}>
-                <Routes />
-              </CaptchaContext.Provider>
-            </main>
-          </div>
-          <Footer />
-          <ToastViewport />
-        </ToastProvider>
+        <AlertProvider>
+          <ToastProvider>
+            <SettingsModalContext.Provider value={{ isOpen: modalIsOpen, setSettingsModalVisible: setModalIsOpen }}>
+              {isLoggedIn && <SettingsModal />}
+              <Navigation />
+            </SettingsModalContext.Provider>
+            {serviceWorker.needRefresh[0] && <UpdateToast onUpdate={serviceWorker.updateServiceWorker} />}
+            <div className="flex flex-col flex-1 min-h-0 lg:overflow-y-auto">
+              {process.env.REACT_APP_ANALYTICS_CODE && <AnalyticsListener />}
+              <AlertZone />
+              <main className="container mx-auto w-full px-4 lg:flex lg:flex-col lg:flex-1 lg:min-h-0 mb-6">
+                <CaptchaContext.Provider value={{ captchaToken, setCaptchaToken }}>
+                  <Routes />
+                </CaptchaContext.Provider>
+              </main>
+            </div>
+            <Footer />
+            <ToastViewport />
+          </ToastProvider>
+        </AlertProvider>
       </Theme>
     </Suspense>
   );

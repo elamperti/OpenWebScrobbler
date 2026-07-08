@@ -28,7 +28,10 @@ export function ScrobbleCard({ scrobble, cloneScrobbleTo, analyticsEvent }: Scro
   const songFullTitle = `${properCase(scrobble.artist)} - ${properTitle}`;
 
   return (
-    <div className={`ScrobbleCard group border-3 card status-${scrobble.status} bg-neutral mb-2`} data-cy="ScrobbleItem">
+    <div
+      className={`ScrobbleCard group border-3 card status-${scrobble.status} bg-neutral mb-2`}
+      data-cy="ScrobbleItem"
+    >
       <div className="flex gap-2 flex-row p-2">
         <AlbumArt src={scrobble?.cover?.sm} alt={scrobble.album} className="" />
 

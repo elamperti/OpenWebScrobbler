@@ -1,6 +1,6 @@
-import { PROVIDER_LASTFM } from 'Constants';
-
 import { albumGetInfoTransformer } from './albumGetInfoResponse.transformer';
+
+import { PROVIDER_LASTFM } from 'Constants';
 
 describe('Last.fm transformer: album info', () => {
   it('formats the response', () => {

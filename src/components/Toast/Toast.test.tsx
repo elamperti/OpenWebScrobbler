@@ -1,4 +1,4 @@
-import { render, screen, fireEvent } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 
 import { MAX_VISIBLE_TOASTS } from './constants';
 import { ToastProvider, ToastViewport, useToast } from './index';

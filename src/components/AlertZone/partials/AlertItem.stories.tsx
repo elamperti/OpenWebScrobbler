@@ -1,20 +1,10 @@
-import { Provider } from 'react-redux';
 import { faCircleInfo } from '@fortawesome/free-solid-svg-icons';
-import { fn } from 'storybook/test';
 
+import { AlertProvider } from '../AlertContext';
 import AlertItem from './AlertItem';
 
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import type { Alert } from '../types';
-import type { Store } from 'redux';
-
-// AlertItem dispatches dismissAlert on close; a no-op store keeps the story
-// self-contained without pulling in the app's real Redux store.
-const noopStore = {
-  getState: () => ({ alerts: [] }),
-  subscribe: () => () => {},
-  dispatch: fn(),
-} as unknown as Store;
 
 // Flat, control-friendly args; the render fn assembles them into the Alert props
 // so type/title/message can be tweaked from Storybook controls.
@@ -34,12 +24,13 @@ const meta: Meta<StoryArgs> = {
     layout: 'padded',
   },
   decorators: [
+    // AlertItem dismisses itself through useAlerts on close.
     (Story) => (
-      <Provider store={noopStore}>
+      <AlertProvider>
         <div className="container">
           <Story />
         </div>
-      </Provider>
+      </AlertProvider>
     ),
   ],
   argTypes: {

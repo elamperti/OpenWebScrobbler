@@ -1,6 +1,6 @@
-import { PROVIDER_LASTFM } from 'Constants';
-
 import { topAlbumsTransformer } from './topAlbumsResponse.transformer';
+
+import { PROVIDER_LASTFM } from 'Constants';
 
 describe('Last.fm transformer: top albums', () => {
   it('formats the results', () => {

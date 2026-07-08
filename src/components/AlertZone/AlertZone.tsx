@@ -1,26 +1,21 @@
 import { useEffect } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
 import { useLocation } from 'react-router-dom';
 
-import { clearAlerts } from 'store/actions/alertActions';
-
+import { useAlerts } from './AlertContext';
 import AlertItem from './partials/AlertItem';
 
 import { MAX_SIMULTANEOUS_ALERTS } from 'Constants';
 
-import type { RootState } from 'store';
-
 export default function AlertZone() {
   const location = useLocation();
-  const dispatch = useDispatch();
-  const alerts = useSelector((state: RootState) => state.alerts);
+  const { alerts, clearAlerts } = useAlerts();
 
   useEffect(() => {
     if (alerts && alerts.length > 0 && !location.state?.keepAlerts) {
-      dispatch(clearAlerts());
+      clearAlerts();
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [location, dispatch]);
+  }, [location, clearAlerts]);
 
   if (alerts.length === 0) return null;
 

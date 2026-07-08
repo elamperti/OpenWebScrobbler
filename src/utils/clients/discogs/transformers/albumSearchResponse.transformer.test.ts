@@ -1,6 +1,6 @@
-import { PROVIDER_DISCOGS } from 'Constants';
-
 import { albumSearchTransformer } from './albumSearchResponse.transformer';
+
+import { PROVIDER_DISCOGS } from 'Constants';
 
 describe('Discogs transformer: album search', () => {
   it('formats the results', () => {

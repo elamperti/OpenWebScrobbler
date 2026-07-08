@@ -1,6 +1,6 @@
-import { PROVIDER_DISCOGS } from 'Constants';
-
 import { albumGetInfoTransformer } from './albumGetInfoResponse.transformer';
+
+import { PROVIDER_DISCOGS } from 'Constants';
 
 describe('Discogs transformer: album info', () => {
   it('returns an empty album if there was a problem retrieving it', () => {

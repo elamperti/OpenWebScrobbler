@@ -1,6 +1,6 @@
-import { PROVIDER_DISCOGS } from 'Constants';
-
 import { topAlbumsTransformer } from './topAlbumsResponse.transformer';
+
+import { PROVIDER_DISCOGS } from 'Constants';
 
 describe('Discogs transformer: top albums', () => {
   it('formats the results', () => {

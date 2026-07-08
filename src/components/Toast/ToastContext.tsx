@@ -1,14 +1,14 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import shortid from 'shortid';
 
-import { DEFAULT_ALERT_DURATION, PERSISTENT_ALERT_DURATION } from 'Constants';
-
 import { TOAST_FADE_OUT_MS } from './constants';
 import { registerToastHandler } from './toastBridge';
 
-import type { ToastInput } from './toastBridge';
+import { DEFAULT_ALERT_DURATION, PERSISTENT_ALERT_DURATION } from 'Constants';
+
 import type { PropsWithChildren } from 'react';
 import type { Alert } from 'components/AlertZone/types';
+import type { ToastInput } from './toastBridge';
 
 // An Alert plus the transient `leaving` flag that drives the fade-out animation.
 export type ManagedToast = Alert & { leaving: boolean };

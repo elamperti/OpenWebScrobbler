@@ -5,7 +5,6 @@ import { applyMiddleware, combineReducers, compose, legacy_createStore as create
 import createDebounce from 'redux-debounced';
 import promise from 'redux-promise-middleware';
 
-import alertReducer from './reducers/alertReducer';
 import scrobbleReducer from './reducers/scrobbleReducer';
 
 const middlewares = [createDebounce(), promise];
@@ -15,7 +14,6 @@ const persistedState = loadState();
 
 const store = createStore(
   combineReducers({
-    alerts: alertReducer,
     scrobbles: scrobbleReducer,
   }),
   persistedState,

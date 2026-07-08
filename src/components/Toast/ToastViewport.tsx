@@ -1,5 +1,5 @@
-import Toast from './Toast';
 import { MAX_VISIBLE_TOASTS } from './constants';
+import Toast from './Toast';
 import { useToast } from './ToastContext';
 
 // Fixed bottom-right stack. Render once near the app root, inside a ToastProvider.

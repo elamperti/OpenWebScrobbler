@@ -1,20 +1,19 @@
 import { useState } from 'react';
 import { Trans } from 'react-i18next';
-import { useDispatch } from 'react-redux';
 
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 
-import { dismissAlert } from 'store/actions/alertActions';
+import { useAlerts } from '../AlertContext';
 
 import type { Alert } from '../types';
 
 export default function AlertItem({ id: alertId, type, errorNumber, title, message, rawMessage, icon }: Alert) {
   const [isOpen, setOpenState] = useState(true);
-  const dispatch = useDispatch();
+  const { dismissAlert } = useAlerts();
 
   const onClose = () => {
     setOpenState(false);
-    setTimeout(() => dispatch(dismissAlert({ id: alertId })), 1000);
+    setTimeout(() => dismissAlert({ id: alertId }), 1000);
   };
 
   if (!isOpen) return null;

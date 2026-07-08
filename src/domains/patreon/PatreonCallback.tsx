@@ -2,12 +2,11 @@ import { useEffect, useState } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
 import qs from 'qs';
 import { Trans } from 'react-i18next';
-import { useDispatch } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router-dom';
 
+import { useAlerts } from 'components/AlertZone';
 import { ProgressItem } from 'components/ProgressItem';
 import { useSettings } from 'hooks/useSettings';
-import { createAlert } from 'store/actions/alertActions';
 import { openscrobblerAPI } from 'utils/clients/api/apiClient';
 
 export function PatreonCallback() {
@@ -17,7 +16,7 @@ export function PatreonCallback() {
   const { isReady: settingsReady } = useSettings();
   const [currentStatus, setStatus] = useState('fetching');
   const [errorData, setError] = useState(null);
-  const dispatch = useDispatch();
+  const { createAlert } = useAlerts();
 
   useEffect(() => {
     const queryString = qs.parse(location.search, { ignoreQueryPrefix: true });
@@ -55,11 +54,11 @@ export function PatreonCallback() {
   useEffect(() => {
     if (currentStatus === 'success' && settingsReady) {
       setTimeout(() => {
-        dispatch(createAlert({ type: 'success', message: 'patreonConnectionSuccess' }));
+        createAlert({ type: 'success', message: 'patreonConnectionSuccess' });
         navigate('/', { state: { keepAlerts: true } });
       }, 500); // This is just so the user sees everyting is ok
     }
-  }, [dispatch, navigate, currentStatus, settingsReady]);
+  }, [createAlert, navigate, currentStatus, settingsReady]);
 
   return (
     <div className="mt-3 mt-sm-2" data-cy="Callback-container">

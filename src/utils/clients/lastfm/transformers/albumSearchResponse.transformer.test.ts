@@ -1,6 +1,6 @@
-import { PROVIDER_LASTFM } from 'Constants';
-
 import { albumSearchTransformer } from './albumSearchResponse.transformer';
+
+import { PROVIDER_LASTFM } from 'Constants';
 
 describe('Last.fm transformer: album search', () => {
   it('formats the results', () => {

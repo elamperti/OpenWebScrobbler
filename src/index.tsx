@@ -3,19 +3,17 @@ import { unstable_HistoryRouter as HistoryRouter } from 'react-router-dom';
 
 import './index.css';
 
-import App from 'App';
-
-import ErrorPage from 'domains/error/ErrorPage';
-import history from 'utils/history';
-
 // import reportWebVitals from 'utils/reportWebVitals';
 
 import { GrowthBook, GrowthBookProvider } from '@growthbook/growthbook-react';
 import * as Sentry from '@sentry/react';
+import App from 'App';
 import ReactGA from 'react-ga-neo';
 import { Provider as ReduxProvider } from 'react-redux';
 
+import ErrorPage from 'domains/error/ErrorPage';
 import store from 'store';
+import history from 'utils/history';
 
 import 'utils/i18n';
 

@@ -1,6 +1,6 @@
-import { PROVIDER_DISCOGS } from 'Constants';
-
 import { sanitizeArtistName } from './common/sanitizeArtistName';
+
+import { PROVIDER_DISCOGS } from 'Constants';
 
 import type { Album } from 'utils/types/album';
 

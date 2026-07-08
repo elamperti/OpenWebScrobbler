@@ -4,7 +4,7 @@ import ReactGA from 'react-ga-neo';
 
 import { faExclamationTriangle } from '@fortawesome/free-solid-svg-icons';
 
-import { createAlert } from 'store/actions/alertActions';
+import { createAlert } from 'components/AlertZone/alertBridge';
 import { logOut } from 'store/actions/userActions';
 
 import { DEFAULT_ALERT_DURATION, OPENSCROBBLER_API_URL, PERSISTENT_ALERT_DURATION } from 'Constants';
@@ -86,12 +86,10 @@ function axiosErrorHandler(payload, dispatch) {
   }
 
   if (newError.message !== 'loginAgain' && newError.message !== 'userNotFound') {
-    dispatch(
-      createAlert({
-        ...newError,
-        errorNumber: showErrorNumber ? errorNumber : undefined,
-      })
-    );
+    createAlert({
+      ...newError,
+      errorNumber: showErrorNumber ? errorNumber : undefined,
+    });
   }
 }
 
