@@ -9,10 +9,8 @@ import { GrowthBook, GrowthBookProvider } from '@growthbook/growthbook-react';
 import * as Sentry from '@sentry/react';
 import App from 'App';
 import ReactGA from 'react-ga-neo';
-import { Provider as ReduxProvider } from 'react-redux';
 
 import ErrorPage from 'domains/error/ErrorPage';
-import store from 'store';
 import history from 'utils/history';
 
 import 'utils/i18n';
@@ -39,12 +37,10 @@ if (top.location !== self.location) {
 }
 
 let wrappedApp = (
-  <ReduxProvider store={store}>
-    {/* @ts-expect-error https://github.com/remix-run/react-router/issues/9630 */}
-    <HistoryRouter history={history}>
-      <App />
-    </HistoryRouter>
-  </ReduxProvider>
+  // @ts-expect-error https://github.com/remix-run/react-router/issues/9630
+  <HistoryRouter history={history}>
+    <App />
+  </HistoryRouter>
 );
 
 const sentryEnabled = !!process.env.REACT_APP_SENTRY_DSN && tweak(true, 'Sentry', 'Enabled');

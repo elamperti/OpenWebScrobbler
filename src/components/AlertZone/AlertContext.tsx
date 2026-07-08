@@ -22,9 +22,9 @@ type AlertContextValue = {
 const AlertContext = createContext<AlertContextValue | null>(null);
 
 /*
-  Redux-free store for the alerts rendered by AlertZone, following the
-  ToastContext pattern. Alerts never auto-dismiss: AlertItem closes them
-  explicitly and AlertZone clears non-persistent ones on route change.
+  Store for the alerts rendered by AlertZone, following the ToastContext
+  pattern. Alerts never auto-dismiss: AlertItem closes them explicitly and
+  AlertZone clears non-persistent ones on route change.
 */
 export function AlertProvider({ children }: PropsWithChildren) {
   const [alerts, setAlerts] = useState<Alert[]>([]);

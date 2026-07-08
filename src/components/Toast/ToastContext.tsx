@@ -23,9 +23,9 @@ type ToastContextValue = {
 const ToastContext = createContext<ToastContextValue | null>(null);
 
 /*
-  Standalone, Redux-free store for non-persistent alerts shown as toasts.
-  State lives in this provider so the toast feature can grow independently of
-  the (to be retired) Redux alert store.
+  Standalone store for non-persistent alerts shown as toasts. State lives in
+  this provider so the toast feature can grow independently of the AlertZone
+  alert store (AlertContext).
 
   Dismissal is two-phase: `dismissToast` flips the `leaving` flag (so the toast
   fades out) and only removes it from state after TOAST_FADE_OUT_MS.

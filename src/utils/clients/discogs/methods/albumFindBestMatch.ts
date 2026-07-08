@@ -1,6 +1,9 @@
 import { discogsAPI } from 'utils/clients/discogs/apiClient';
 
-export async function _discogsFindBestMatch(album) {
+import type { Album } from 'utils/types/album';
+
+/** Searches Discogs for the release matching an album, returning its best id. */
+export async function albumFindBestMatch(album: Pick<Album, 'artist' | 'name'>): Promise<string | number | undefined> {
   const { data } = await discogsAPI.get('', {
     params: {
       method: 'album.search',

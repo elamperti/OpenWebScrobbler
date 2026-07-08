@@ -38,23 +38,6 @@ export const PROVIDER_NAME = Object.freeze({
   [PROVIDER_SETLISTFM]: 'Setlist.fm',
 });
 
-// Alerts store
-export const ALERT_CREATE = 'ALERT_CREATE';
-export const ALERT_DISMISS = 'ALERT_DISMISS';
-export const ALERT_CLEAR_ALL = 'ALERT_CLEAR_ALL';
-
-// Scrobbles store
-export const ENQUEUE_NEW = 'ENQUEUE_NEW';
-export const FLUSH_QUEUE = 'FLUSH_QUEUE';
-export const SCROBBLE = 'SCROBBLE';
-export const SCROBBLE_COVER_SEARCH = 'SCROBBLE_COVER_SEARCH';
-export const CLEAR_SCROBBLES_LIST = 'CLEAR_SCROBBLES_LIST';
-export const COUNT_SCROBBLES_ENABLE = 'COUNT_SCROBBLES_ENABLE';
-export const COUNT_SCROBBLES_DISABLE = 'COUNT_SCROBBLES_DISABLE';
-
-// Users store
-export const USER_LOGGED_OUT = 'USER_LOGGED_OUT';
-
 // Referral link generation
 export const getAmznLink = (artist: string, album: string) => {
   if (artist === album) {

@@ -67,15 +67,3 @@ export function loadFromLocalStorage(key: string): string | null {
     return null;
   }
 }
-
-/* Legacy helpers for the Redux store, removed along with it. */
-
-export function loadState() {
-  const serializedState = loadFromLocalStorage(LEGACY_STATE_KEY);
-  if (serializedState === null) return undefined;
-  return JSON.parse(serializedState, reviveDates) || null;
-}
-
-export function saveState(state: unknown): void {
-  saveToLocalStorage(LEGACY_STATE_KEY, JSON.stringify(state));
-}

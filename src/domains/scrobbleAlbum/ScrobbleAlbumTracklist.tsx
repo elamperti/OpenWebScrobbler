@@ -12,8 +12,8 @@ import EmptyScrobbleListFiller from 'components/EmptyScrobbleListFiller';
 import { ScrobbleCardList } from 'components/Scrobble/CardList';
 import useLocalStorage from 'hooks/useLocalStorage';
 import { useScrobbleHistory } from 'hooks/useScrobbleHistory';
-import { _discogsFindBestMatch } from 'store/actions/albumActions';
 import { albumGetInfo as DiscogsAlbumGetInfo } from 'utils/clients/discogs';
+import { albumFindBestMatch } from 'utils/clients/discogs/methods/albumFindBestMatch';
 import { albumGetInfo as LastfmAlbumGetInfo } from 'utils/clients/lastfm';
 
 import { CleanupPatternContext } from './CleanupContext';
@@ -89,7 +89,7 @@ export function ScrobbleAlbumTracklist() {
   useEffect(() => {
     if (Array.isArray(albumInfo.data?.tracks) && albumInfo.data.tracks.length === 0) {
       if (params?.albumName && tracklistDataProvider !== PROVIDER_DISCOGS) {
-        _discogsFindBestMatch({
+        albumFindBestMatch({
           artist,
           name: albumName,
         })

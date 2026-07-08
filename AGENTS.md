@@ -27,7 +27,6 @@ This repository contains the frontend code for Open Scrobbler, a tool that allow
 │  |  └─ ../           # Some domain (scrobbleAlbum, scrobbleSong, etc.)
 │  |     └─ partials/  # Partial or-reused components
 │  ├─ hooks/           # Custom React hooks (useX.ts)
-│  ├─ store/           # Redux store, reducers, actions. (deprecated)
 │  ├─ stories/         # Shared Storybook stories (e.g. DesignSystem/ reference)
 │  └─ utils/           # Utilities, helpers and types
 │     └─ clients/      # API clients for backend and different services
@@ -76,7 +75,7 @@ Agents **must not** write to `public/` and **must refrain** from touching `.gith
 - Components and domains have their own directories, where there's an `index.ts` file that re-exports all the relevant components.
 - If a view or component becomes too large, it should be split into smaller components or files.
   Store big parts not intended for reuse outside the view/component in a `partials/` subdirectory.
-- **State**: prefer React Context or TanStack Query; avoid Redux unless justified.
+- **State**: TanStack Query for server data; React Context for client state. Client-state providers live in `hooks/` (e.g. `useScrobbleHistory`) or next to their component (e.g. `AlertContext`, `ToastContext`).
 - Side effects inside `useEffect` with clear dependency arrays. Avoid useEffect if possible.
 
 ### 3.5 Dependencies
