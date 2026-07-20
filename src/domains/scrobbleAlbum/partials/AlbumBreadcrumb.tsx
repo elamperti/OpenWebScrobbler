@@ -18,7 +18,7 @@ function generateBreadcrumbItem(targetPath: string, caption: string, state = {},
   return (
     <Breadcrumbs.Item className="ows-AlbumBreadcrumb-item" key={targetPath}>
       <Link to={targetPath} state={state}>
-        {icon && <FontAwesomeIcon icon={icon} className="me-2 mt-1" />}
+        {icon && <FontAwesomeIcon icon={icon} />}
         {caption}
       </Link>
     </Breadcrumbs.Item>
@@ -98,7 +98,6 @@ export default function AlbumBreadcrumb({
   }
 
   const hideDataSource = dataProvider && album?.source === dataProvider;
-  console.log('DATA PROVIDER IS', dataProvider, 'ALBUM SOURCE IS', album?.source, 'HIDE DATASOURCE?', hideDataSource);
 
   return (
     <div className="flex items-center my-3 bg-base-200/35 px-4 rounded-md">

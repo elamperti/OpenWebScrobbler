@@ -12,6 +12,7 @@ import ReactGA from 'react-ga-neo';
 
 import ErrorPage from 'domains/error/ErrorPage';
 import history from 'utils/history';
+import { resolveSentryEnvironment } from 'utils/sentry';
 
 import 'utils/i18n';
 
@@ -49,7 +50,7 @@ if (sentryEnabled) {
     dsn: process.env.REACT_APP_SENTRY_DSN,
     debug: tweak(false, 'Sentry', 'Debug'),
     release: process.env.REACT_APP_VERSION,
-    environment: process.env.NODE_ENV,
+    environment: resolveSentryEnvironment(process.env.REACT_APP_SENTRY_ENVIRONMENT, process.env.NODE_ENV),
     // @ts-expect-error (sanitizeKeys is a valid property)
     sanitizeKeys: [/token/],
     ignoreErrors: ['ResizeObserver'],
@@ -72,7 +73,7 @@ if (sentryEnabled) {
   wrappedApp = <Sentry.ErrorBoundary fallback={ErrorPage}>{wrappedApp}</Sentry.ErrorBoundary>;
 }
 
-if (process.env.REACT_APP_ANALYTICS_CODE) {
+if (process.env.REACT_APP_ANALYTICS_MEASUREMENT_ID) {
   const appVersion = process.env.REACT_APP_VERSION;
   let userId;
   let clientId;

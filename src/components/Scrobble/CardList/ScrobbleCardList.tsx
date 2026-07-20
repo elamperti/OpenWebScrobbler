@@ -38,7 +38,7 @@ export function ScrobbleCardList({
             scrobble={scrobble}
             analyticsEvent={analyticsEventForScrobbles}
             cloneScrobbleTo={setCloneFn ? cloneFn : undefined}
-            key={scrobble.scrobbleUUID || scrobble.id || i}
+            key={scrobble.id || i}
           />
         ))}
       </div>

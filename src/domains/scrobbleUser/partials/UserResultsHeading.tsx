@@ -2,10 +2,10 @@ import { useQueryClient } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 
-import { Button } from 'react-daisyui';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faChevronLeft, faUserFriends } from '@fortawesome/free-solid-svg-icons';
+import { faUserFriends } from '@fortawesome/free-solid-svg-icons';
 
+import Button from 'components/Button';
+import Icon from 'components/Icon';
 import SearchForm from 'components/SearchForm';
 import TitleWithIcon from 'components/TitleWithIcon';
 import { usernameIsValid } from 'utils/common';
@@ -23,8 +23,14 @@ export function UserResultsHeading({ isLoading, userToSearch }: { isLoading: boo
   return (
     <div className="flex flex-col md:flex-row mb-3 gap-4">
       <div className="md:w-2/3 flex items-center">
-        <Button onClick={() => navigate('/scrobble/user', { state: { userToSearch } })} size="sm" className="me-3">
-          <FontAwesomeIcon icon={faChevronLeft} />
+        <Button
+          color="ghost"
+          variant="round"
+          onClick={() => navigate('/scrobble/user', { state: { userToSearch } })}
+          size="sm"
+          className="me-3"
+        >
+          <Icon icon="chevronLeft" />
         </Button>
         <TitleWithIcon icon={faUserFriends} i18nKey="scrobbleFromOtherUser" className="w-full m-0 inline" />
       </div>

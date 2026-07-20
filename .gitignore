@@ -16,6 +16,7 @@
 # production
 deploy.sh
 /build
+.wrangler/
 /public/reset.html
 
 # storybook

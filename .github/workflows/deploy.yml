@@ -1,0 +1,80 @@
+# Decides which release channel to deploy; deploy-channel.yml does the work.
+#
+#   beta        every push to main, once the Tests workflow has passed on it. It builds the exact
+#               commit that was tested, so nothing untested can ship.
+#   production  publishing a GitHub release (not a pre-release), or running this workflow by hand from
+#               a tag. The tag must be `v` + the package.json version, and its commit must have passed
+#               Tests on main. Add required reviewers to the `production` environment for a manual gate.
+name: Deploy
+
+on:
+  workflow_run:
+    workflows: [Tests]
+    types: [completed]
+    branches: [main]
+  # `released` fires on a full release and when a pre-release is promoted, never for pre-releases.
+  release:
+    types: [released]
+  workflow_dispatch:
+    inputs:
+      channel:
+        description: 'Channel to deploy. beta runs from main; production runs from a release tag.'
+        required: true
+        type: choice
+        options: [beta, production]
+
+jobs:
+  beta:
+    # Pull request runs of Tests also trigger workflow_run, and may come from forks: skip them.
+    if: >-
+      (github.event_name == 'workflow_dispatch' && inputs.channel == 'beta' && github.ref == 'refs/heads/main') ||
+      (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push')
+    uses: ./.github/workflows/deploy-channel.yml
+    with:
+      environment: beta
+      wrangler-env: beta
+      url: https://beta.openscrobbler.com
+      ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+    secrets: inherit
+
+  verify-release:
+    if: >-
+      github.event_name == 'release' ||
+      (github.event_name == 'workflow_dispatch' && inputs.channel == 'production' && github.ref_type == 'tag')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - name: Checkout release
+        uses: actions/checkout@v4
+
+      - name: Tag matches package.json version
+        run: |
+          expected="v$(node -p "require('./package.json').version")"
+          if [[ "$GITHUB_REF_NAME" != "$expected" ]]; then
+            echo "::error::Tag $GITHUB_REF_NAME does not match package.json ($expected)"
+            exit 1
+          fi
+
+      # Tests only runs on pushes to main (and PRs), so a successful push run also proves the
+      # commit landed on main.
+      - name: Commit passed Tests on main
+        run: |
+          passed=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/test.yml/runs?head_sha=$GITHUB_SHA&event=push&status=success" --jq '.total_count')
+          if [[ "$passed" -eq 0 ]]; then
+            echo "::error::$GITHUB_SHA has no successful Tests run on main"
+            exit 1
+          fi
+        env:
+          GH_TOKEN: ${{ github.token }}
+
+  production:
+    needs: verify-release
+    uses: ./.github/workflows/deploy-channel.yml
+    with:
+      environment: production
+      # Swap to https://openscrobbler.com together with the route in wrangler.jsonc when v2 is retired.
+      url: https://next.openscrobbler.com
+      ref: ${{ github.sha }}
+    secrets: inherit

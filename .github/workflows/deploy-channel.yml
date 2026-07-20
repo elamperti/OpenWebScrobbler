@@ -1,0 +1,143 @@
+# Builds and deploys one release channel of the frontend to Cloudflare (wrangler.jsonc).
+# Called by deploy.yml, which decides what goes where; not meant to be triggered on its own.
+#
+# Each channel needs its own build: REACT_APP_HOST is baked into the bundle and src/index.tsx
+# redirects any other host to it. Values come from the GitHub environment named by `environment`.
+#
+#   secrets  CLOUDFLARE_API_TOKEN   Workers Scripts: Edit (+ Workers Routes: Edit on the zone for the custom domain)
+#            CLOUDFLARE_ACCOUNT_ID
+#            SENTRY_AUTH_TOKEN      org:read, project:read, project:releases
+#            PRO_ICONS_READ_PAT     read:packages, for the @elamperti/pro-* icon packages
+#   vars     every REACT_APP_* listed in the build step, plus SENTRY_ORG and SENTRY_PROJECT.
+#            None of them are secret: they are baked into the public bundle.
+#            REACT_APP_SENTRY_ENVIRONMENT is optional and defaults to NODE_ENV (set it to `beta` in beta).
+name: Deploy channel
+
+on:
+  workflow_call:
+    inputs:
+      environment:
+        description: GitHub environment holding the channel's vars and secrets
+        required: true
+        type: string
+      wrangler-env:
+        description: Wrangler environment from wrangler.jsonc; empty for the top level (production)
+        required: false
+        type: string
+        default: ''
+      url:
+        description: Public URL of the channel, used for the environment link and the smoke test
+        required: true
+        type: string
+      ref:
+        description: Commit to build
+        required: true
+        type: string
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    environment:
+      name: ${{ inputs.environment }}
+      url: ${{ inputs.url }}
+    # Never cancel a deploy halfway; queue the next one for the same channel instead.
+    concurrency:
+      group: deploy-${{ inputs.environment }}
+      cancel-in-progress: false
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.ref }}
+
+      - name: Enable Corepack
+        run: corepack enable
+
+      - name: Use Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version-file: 'package.json'
+          cache: yarn
+
+      # The pro icon packages live on GitHub Packages. Without this the install skips them and
+      # the build falls back to the free icons (src/utils/proIconsStub.ts). The `:-` default keeps
+      # later yarn commands, which run without the token, from failing on an unset variable.
+      - name: Configure GitHub Packages
+        run: |
+          cat >> ~/.yarnrc.yml <<'EOF'
+          npmScopes:
+            elamperti:
+              npmRegistryServer: 'https://npm.pkg.github.com'
+              npmAuthToken: '${PRO_ICONS_READ_PAT:-}'
+          EOF
+
+      - name: Install dependencies
+        run: yarn install --immutable
+        env:
+          CI: 1
+          PRO_ICONS_READ_PAT: ${{ secrets.PRO_ICONS_READ_PAT }}
+
+      - name: Read version
+        id: version
+        run: echo "version=$(node -p "require('./package.json').version")" >> "$GITHUB_OUTPUT"
+
+      # The committed .env holds development values (REACT_APP_HOST=localhost:3000), and a
+      # missing variable here would silently fall back to them.
+      - name: Check required build variables
+        run: |
+          for name in REACT_APP_HOST REACT_APP_API_URL REACT_APP_LASTFM_API_KEY; do
+            if [[ -z "${!name}" ]]; then
+              echo "::error::$name is not set in the ${{ inputs.environment }} environment"
+              exit 1
+            fi
+          done
+          # src/index.tsx redirects to REACT_APP_HOST, so a mismatch would bounce every visitor elsewhere
+          if [[ "https://$REACT_APP_HOST" != "$CHANNEL_URL" ]]; then
+            echo "::error::REACT_APP_HOST ($REACT_APP_HOST) does not match the channel URL ($CHANNEL_URL)"
+            exit 1
+          fi
+        env:
+          CHANNEL_URL: ${{ inputs.url }}
+          REACT_APP_HOST: ${{ vars.REACT_APP_HOST }}
+          REACT_APP_API_URL: ${{ vars.REACT_APP_API_URL }}
+          REACT_APP_LASTFM_API_KEY: ${{ vars.REACT_APP_LASTFM_API_KEY }}
+
+      # NODE_ENV=production enables sentryVitePlugin, which uploads the source maps during the
+      # build. SENTRY_RELEASE must match REACT_APP_VERSION, the release Sentry.init reports.
+      - name: Build
+        run: yarn build
+        env:
+          NODE_ENV: production
+          REACT_APP_HOST: ${{ vars.REACT_APP_HOST }}
+          REACT_APP_API_URL: ${{ vars.REACT_APP_API_URL }}
+          REACT_APP_LASTFM_API_KEY: ${{ vars.REACT_APP_LASTFM_API_KEY }}
+          REACT_APP_ANALYTICS_MEASUREMENT_ID: ${{ vars.REACT_APP_ANALYTICS_MEASUREMENT_ID }}
+          REACT_APP_GROWTHBOOK_API_KEY: ${{ vars.REACT_APP_GROWTHBOOK_API_KEY }}
+          REACT_APP_SENTRY_DSN: ${{ vars.REACT_APP_SENTRY_DSN }}
+          REACT_APP_SENTRY_ENVIRONMENT: ${{ vars.REACT_APP_SENTRY_ENVIRONMENT }}
+          REACT_APP_PATREON_CLIENT_ID: ${{ vars.REACT_APP_PATREON_CLIENT_ID }}
+          REACT_APP_CF_TURNSTILE_SITE_KEY: ${{ vars.REACT_APP_CF_TURNSTILE_SITE_KEY }}
+          SENTRY_AUTH_TOKEN: ${{ secrets.SENTRY_AUTH_TOKEN }}
+          SENTRY_ORG: ${{ vars.SENTRY_ORG }}
+          SENTRY_PROJECT: ${{ vars.SENTRY_PROJECT }}
+          SENTRY_RELEASE: ${{ steps.version.outputs.version }}
+
+      # Maps are already in Sentry; whatever is left in ./build becomes public.
+      - name: Remove source maps
+        run: find build -name '*.map' -delete
+
+      # An empty --env targets the top level of wrangler.jsonc (production).
+      - name: Deploy to Cloudflare
+        run: >-
+          npx --yes wrangler@4.152.0 deploy --env "$WRANGLER_ENV" --tag "v${{ steps.version.outputs.version }}" --message "${{ inputs.environment }} ${{ inputs.ref }}"
+
+        env:
+          WRANGLER_ENV: ${{ inputs.wrangler-env }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          WRANGLER_SEND_METRICS: false
+
+      - name: Smoke test
+        run: curl -fsS --retry 3 --retry-delay 5 -o /dev/null "${{ inputs.url }}/"

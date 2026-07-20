@@ -9,6 +9,7 @@ import * as proDuotone from '@elamperti/pro-duotone-svg-icons';
 import { faPlayCircle } from '@fortawesome/free-regular-svg-icons';
 import {
   faCheck,
+  faChevronLeft,
   faCompactDisc,
   faGlobe,
   faHandHoldingHeart,
@@ -22,12 +23,14 @@ import {
 
 import type { IconProp } from '@fortawesome/fontawesome-svg-core';
 
+// Sorted alphabetically
 export const icons = {
   album: proDuotone.faAlbumCollection ?? faCompactDisc,
-  check: faCheck, // no meaningful variant
-  globe: faGlobe, // no meaningful variant
+  check: faCheck,
+  chevronLeft: faChevronLeft,
+  globe: faGlobe,
   headphones: faHeadphonesAlt, // logo
-  lightbulb: proDuotone.faLightbulbOn ?? faLightbulb,
+  lightbulb: faLightbulb,
   logIn: proDuotone.faSignIn ?? faSignInAlt,
   otherUser: proDuotone.faUserFriends ?? faUserFriends,
   setlist: proDuotone.faUsersClass ?? faList,

@@ -43,7 +43,7 @@ export default function FriendScrobbles({
 
   return (
     <>
-      <div className="UserCard-container rect flex flex-wrap mx-0 pb-3">
+      <div className="UserCard-container rect flex flex-wrap mx-0 pb-3 lg:shrink-0">
         <div className="w-full sm:w-2/3 flex items-center">
           {friendProfileQuery.isSuccess && (
             <UserCard user={friendProfileQuery.data} name={username} isHeading withLinkToProfile />
@@ -68,7 +68,7 @@ export default function FriendScrobbles({
         )}
       </div>
       <div
-        className={`ScrobbleList-container with-gradient${loading ? ' opacity-50' : ''}`}
+        className={`ScrobbleList-container with-gradient lg:grow lg:min-h-0 lg:overflow-y-auto lg:mask-b-from-90% lg:mask-b-to-95% lg:pb-8 lg:pe-3${loading ? ' opacity-50' : ''}`}
         data-cy="FriendScrobbles-ScrobbleList"
       >
         <TurnstileWrapper action="scrobble-user" className="mb-2" />

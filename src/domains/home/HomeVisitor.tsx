@@ -36,7 +36,7 @@ export default function Home() {
         </div>
         <div className="lg:col-span-5 xl:col-span-4">
           <div data-cy="HomeVisitor-about" className="jumbotron rounded px-3 sm:px-4 py-3 sm:py-5 ows-Home-about">
-            <h4>
+            <h4 className="h3">
               <Trans t={t} i18nKey="about.title">
                 What is this?
               </Trans>

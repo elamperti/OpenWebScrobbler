@@ -1,0 +1,18 @@
+# Cloudflare static assets headers (see wrangler.jsonc). Not served, and not used outside Cloudflare.
+
+# Content-hashed filenames: a new build means a new URL.
+/static/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Fixed URLs that must revalidate, or PWA updates can stall on a stale copy.
+/
+  Cache-Control: no-cache
+
+/index.html
+  Cache-Control: no-cache
+
+/service-worker.js
+  Cache-Control: no-cache
+
+/sw.js
+  Cache-Control: no-cache

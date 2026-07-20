@@ -2,7 +2,7 @@ import type { ComponentPropsWithRef } from 'react';
 
 type ButtonColor = 'neutral' | 'primary' | 'secondary' | 'accent' | 'ghost' | 'info' | 'success' | 'warning' | 'error';
 type ButtonSize = 'xs' | 'sm' | 'md' | 'lg';
-type ButtonVariant = 'outline' | 'link';
+type ButtonVariant = 'outline' | 'link' | 'round';
 
 export type ButtonProps = Omit<ComponentPropsWithRef<'button'>, 'color'> & {
   color?: ButtonColor;
@@ -35,6 +35,7 @@ const sizeClasses: Record<ButtonSize, string> = {
 const variantClasses: Record<ButtonVariant, string> = {
   outline: 'btn-outline',
   link: 'btn-link',
+  round: 'btn-circle',
 };
 
 export default function Button({ color, size, variant, active, fullWidth, className, children, ...rest }: ButtonProps) {

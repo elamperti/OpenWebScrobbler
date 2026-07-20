@@ -120,14 +120,14 @@ export function ScrobbleUserResults() {
   }, [isError]);
 
   return (
-    <div className="flex-lg-grow-1">
+    <div className="lg:flex lg:flex-col lg:flex-1 lg:min-h-0">
       {/* Heading */}
       <UserResultsHeading isLoading={isLoading} userToSearch={usernameFromParams} />
 
       {/* Main blocks */}
-      <div className="grid grid-cols-1 md:grid-cols-12 gap-4">
+      <div className="grid grid-cols-1 md:grid-cols-12 gap-4 lg:flex-1 lg:min-h-0 lg:grid-rows-[minmax(0,1fr)]">
         {/* Friend user data and scrobbles */}
-        <div className="md:col-span-7 mb-4">
+        <div className="md:col-span-7 mb-4 lg:mb-0 lg:flex lg:flex-col lg:min-h-0">
           {isLoading && <Spinner />}
           {data && (
             <>
@@ -145,14 +145,14 @@ export function ScrobbleUserResults() {
         </div>
 
         {/* Own profile history (sidebar) */}
-        <div className="md:col-span-5">
-          <div className="flex flex-row justify-between mb-2">
+        <div className="md:col-span-5 lg:flex lg:flex-col lg:min-h-0">
+          <div className="flex flex-row justify-between mb-2 lg:shrink-0">
             <h4>
               <FontAwesomeIcon icon={faHistory} /> <Trans i18nKey="yourHistory">Your history</Trans>
             </h4>
             <ClearHistoryButton />
           </div>
-          <div className="ScrobbleList-container">
+          <div className="ScrobbleList-container lg:grow lg:min-h-0 lg:overflow-y-auto lg:mask-b-from-90% lg:mask-b-to-95% lg:pb-8 lg:pe-3">
             <ScrobbleCardList scrobbles={localScrobbles}>
               <EmptyScrobbleListFiller />
             </ScrobbleCardList>

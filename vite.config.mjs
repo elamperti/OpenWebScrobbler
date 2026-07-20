@@ -133,6 +133,7 @@ const viteConfig = ({ mode }) =>
         minify: false, // Applies to manifest
         workbox: {
           navigateFallbackDenylist: [/^\/api/],
+          sourcemap: false,
         },
       }),
       sentryVitePlugin({
@@ -146,7 +147,7 @@ const viteConfig = ({ mode }) =>
     build: {
       outDir: 'build',
       assetsDir: 'static',
-      sourcemap: true,
+      sourcemap: 'hidden',
       minify: 'terser',
       rollupOptions: {
         plugins: [
