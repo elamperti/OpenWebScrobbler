@@ -28,11 +28,12 @@ To join the translators team, follow the link at the bottom of the language sele
 
 * Clone the repository
 * Copy `.env` to `.env.development.local`, then set at least the required variables
-  * You'll need a [Last.fm API account](https://www.last.fm/api/account/create) to be able to interact with Open Scrobbler (it's used for authentication and queries). Once you have your keys, fill in `REACT_APP_LASTFM_API_KEY` and `LASTFM_API_KEY` (same value in both) and `LASTFM_SECRET`
-  * Optional: to interact with Discogs, create a [Discogs application](https://www.discogs.com/settings/developers) to get API keys and fill in `DISCOGS_API_KEY` and `DISCOGS_SECRET`
-  * Optional: to interact with Setlist.fm, [create an application](https://www.setlist.fm/settings/apps) and set `SETLISTFM_API_KEY` with the corresponding API key
+  * You'll need a [Last.fm API account](https://www.last.fm/api/account/create) to be able to interact with Open Scrobbler (it's used for authentication and queries). Once you have your keys, fill in `REACT_APP_LASTFM_API_KEY`
+  * `REACT_APP_API_URL` points at the Open Scrobbler API, which is a separate service. Leave it as `/api` to reach a locally running API through the dev server proxy, or set it to a full URL
 * Run `yarn` to download the required libraries.
-* Run `yarn start` to initialize the docker container and run the application.
+* Run `yarn start` to run the application.
+
+The API keys for Discogs, Setlist.fm and Last.fm scrobbling live in the API, not here. Album search and scrobbling need it running; everything else works without it.
 
 ## Testing
 
@@ -42,7 +43,7 @@ To check test coverage run `yarn test:coverage`
 
 ## Running the application
 
-Just start it with `yarn start` (it will launch both the API server and the React application).
+Just start it with `yarn start` (it will launch the application and Storybook). Use `yarn start:server` for the application alone.
 
 ## Building
 

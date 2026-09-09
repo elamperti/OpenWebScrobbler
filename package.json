@@ -108,10 +108,8 @@
   "scripts": {
     "prepare": "is-ci || husky install",
     "dev": "yarn start",
-    "start": "concurrently -r 'yarn start:dev' 'yarn storybook'",
-    "start:dev": "concurrently -r --kill-others 'yarn start:server' 'yarn start:services'",
+    "start": "concurrently -r 'yarn start:server' 'yarn storybook'",
     "start:server": "vite --port 3000",
-    "start:services": "docker-compose up",
     "storybook": "storybook dev -p 6006 --no-open",
     "build-storybook": "storybook build",
     "build": "yarn typecheck && vite build",
