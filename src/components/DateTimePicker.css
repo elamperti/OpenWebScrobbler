@@ -43,6 +43,10 @@
   input:focus {
     box-shadow: none;
   }
+
+  input[type='time']::-webkit-calendar-picker-indicator {
+    display: none;
+  }
 }
 
 /* The native-popover surface that wraps the TimeKeeper clock. */

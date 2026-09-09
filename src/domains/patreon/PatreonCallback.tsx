@@ -50,13 +50,13 @@ export function PatreonCallback() {
   }, [createAlert, navigate, currentStatus, settingsReady]);
 
   return (
-    <div className="mt-3 mt-sm-2 max-w-120 mx-auto" data-cy="PatreonCallback-container">
+    <div className="mt-3 mt-sm-2 w-full max-w-120 mx-auto" data-cy="PatreonCallback-container">
       <h3 className="h2 mb-3 text-center">
         <Trans i18nKey="connectingToPatreon">Connecting to Patreon...</Trans>
       </h3>
 
-      <div className="row px-4 bg-base-200">
-        <div className="block jumbotron rounded  px-3 px-sm-4 py-3 py-sm-5 py-md-4 col-12 offset-0 col-md-8 offset-md-2 col-lg-6 offset-lg-3">
+      <div className="row px-4 pb-2 rounded bg-base-200">
+        <div className="block px-3 px-sm-4 py-3 py-sm-5 py-md-4 col-12 offset-0 col-md-8 offset-md-2 col-lg-6 offset-lg-3">
           {/* Token verification */}
           <ProgressItem
             isLoading={currentStatus === 'verifying'}

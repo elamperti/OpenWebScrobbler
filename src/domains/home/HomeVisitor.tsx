@@ -21,7 +21,7 @@ export default function Home() {
     <>
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-4" data-cy="HomeVisitor">
         <div className="lg:col-span-7 xl:col-span-8">
-          <div className="jumbotron rounded px-3 sm:px-4 py-3 sm:py-5">
+          <div className="rounded px-3 sm:px-4 py-3 sm:py-5">
             <WelcomeBlock />
             <p className="text-center">{t('authNeeded')}</p>
             <p className="mt-1 text-lg text-center">
@@ -35,7 +35,7 @@ export default function Home() {
           </div>
         </div>
         <div className="lg:col-span-5 xl:col-span-4">
-          <div data-cy="HomeVisitor-about" className="jumbotron rounded px-3 sm:px-4 py-3 sm:py-5 ows-Home-about">
+          <div data-cy="HomeVisitor-about" className="rounded px-3 sm:px-4 py-3 sm:py-5 ows-Home-about">
             <h4 className="h3">
               <Trans t={t} i18nKey="about.title">
                 What is this?

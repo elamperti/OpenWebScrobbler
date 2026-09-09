@@ -46,31 +46,27 @@ export function CallbackView({
   const hasError = !!validationError || showGenericError;
 
   return (
-    <div className="mt-3 mt-sm-2 max-w-120 mx-auto" data-cy="Callback-container">
+    <div className="mt-3 mt-sm-2 w-full max-w-120 mx-auto" data-cy="Callback-container">
       <h3 className="h2 mb-3 text-center">
         <Trans i18nKey="startingSession">Logging you in...</Trans>
       </h3>
 
-      <div className="row px-4 bg-base-200">
-        <div className="block jumbotron rounded px-3 px-sm-4 py-3 py-sm-5 py-md-4 col-12 offset-0 col-md-8 offset-md-2 col-lg-6 offset-lg-3">
+      <div className="row px-4 pb-2 rounded bg-base-200">
+        <div className="block px-3 px-sm-4 py-3 py-sm-5 py-md-4 col-12 offset-0 col-md-8 offset-md-2 col-lg-6 offset-lg-3">
           {showTurnstileStep && (
             <ProgressItem {...turnstileStep}>
               <Trans i18nKey="verifyingHuman">Are we human? Or are we dancer 🕺🏻</Trans>
             </ProgressItem>
           )}
-
           <ProgressItem {...authStep}>
             <Trans i18nKey="finishingValidation">Validating token with Last.fm</Trans>
           </ProgressItem>
-
           <ProgressItem {...userStep}>
             <Trans i18nKey="gettingLastfmUser">Getting Last.fm user details</Trans>
           </ProgressItem>
-
           <ProgressItem {...settingsStep}>
             <Trans i18nKey="fetchingUserSettings">Retrieving your preferences</Trans>
           </ProgressItem>
-
           {hasError && (
             <div className="mt-3" data-cy="Callback-issues-block">
               <div className="border border-secondary rounded px-3 py-2 mb-3">
