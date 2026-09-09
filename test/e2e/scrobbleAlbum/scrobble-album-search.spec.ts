@@ -1,18 +1,19 @@
-import { discogsApi, expect, fulfillWithFixture, mockApi, mockLastfm, test } from '../support/test';
+import { expect, fulfillWithFixture, loginAs, mockApi, mockLastfm, openscrobblerApi, test } from '../support/test';
 
 test.describe('Scrobble album (search)', () => {
   test.beforeEach(async ({ page }) => {
-    await mockApi(page, 'user.php', 'api/v2/user/authenticated.json');
-    await mockApi(page, 'settings.php', 'api/v2/settings/authenticated.json');
+    await loginAs(page);
+    await mockApi(page, 'user', 'api/v4/user/authenticated.json');
+    await mockApi(page, 'settings', 'api/v4/settings/authenticated.json');
 
     await mockLastfm(page, 'artist.search', 'lastfm/artist/search.meteora.json');
     await mockLastfm(page, 'album.search', 'lastfm/album/search.meteora.json');
 
-    await page.route(discogsApi('artist.search'), (route) =>
-      fulfillWithFixture(route, 'api/v2/discogs/artist.search.meteora.json')
+    await page.route(openscrobblerApi('discogs/search', { type: 'artist' }), (route) =>
+      fulfillWithFixture(route, 'api/v4/discogs/search.artists.meteora.json')
     );
-    await page.route(discogsApi('album.search'), (route) =>
-      fulfillWithFixture(route, 'api/v2/discogs/album.search.meteora.json')
+    await page.route(openscrobblerApi('discogs/search', { type: 'master' }), (route) =>
+      fulfillWithFixture(route, 'api/v4/discogs/search.albums.meteora.json')
     );
 
     await page.goto('/scrobble/album');
@@ -55,9 +56,7 @@ test.describe('Scrobble album (search)', () => {
     await expect(page.getByTestId('SearchForm-submit')).toBeEnabled();
 
     await page.getByTestId('SearchForm-submit').click();
-    await expect
-      .poll(() => new URL(page.url()).pathname)
-      .toBe('/scrobble/album/search/Abbey%20Road');
+    await expect.poll(() => new URL(page.url()).pathname).toBe('/scrobble/album/search/Abbey%20Road');
   });
 
   test.describe('using Discogs', () => {

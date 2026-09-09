@@ -22,9 +22,8 @@ function logoutAndTryAgain(e) {
     category: 'Lastfm Login',
     action: 'Retry',
   });
-  logout().finally(() => {
-    window.location.href = LASTFM_AUTH_URL;
-  });
+  logout();
+  window.location.href = LASTFM_AUTH_URL;
 }
 
 export function Callback() {

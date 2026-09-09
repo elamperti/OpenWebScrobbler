@@ -1,4 +1,13 @@
-import { expect, expectPathname, fulfillWithFixture, gate, mockApi, test } from '../support/test';
+import {
+  expect,
+  expectPathname,
+  fulfillWithFixture,
+  gate,
+  loginAs,
+  mockApi,
+  openscrobblerApi,
+  test,
+} from '../support/test';
 
 import type { Page } from '@playwright/test';
 
@@ -13,28 +22,22 @@ function progressItem(page: Page, text: string) {
 
 test.describe('Authentication', () => {
   test.describe('Visitor (happy path)', () => {
+    // A visitor holds no token, so the profile is only ever requested once the
+    // login call has returned one.
     test.beforeEach(async ({ page }) => {
-      let userCallsCounter = 0;
-      let callbackCallsCounter = 0;
-
-      await page.route('**/api/v2/user.php', async (route) => {
+      await page.route(openscrobblerApi('auth/login'), async (route) => {
         await delay(requestDelay);
-        const fixture = userCallsCounter === 0 ? 'api/v2/user/visitor.json' : 'api/v2/user/authenticated.json';
-        userCallsCounter++;
-        await fulfillWithFixture(route, fixture);
+        await fulfillWithFixture(route, 'api/v4/auth/login-success.json');
       });
 
-      await page.route('**/api/v2/callback.php', async (route) => {
+      await page.route(openscrobblerApi('user'), async (route) => {
         await delay(requestDelay);
-        const fixture =
-          callbackCallsCounter === 0 ? 'api/v2/callback/success.json' : 'api/v2/callback/already-logged-in.json';
-        callbackCallsCounter++;
-        await fulfillWithFixture(route, fixture);
+        await fulfillWithFixture(route, 'api/v4/user/authenticated.json');
       });
 
-      await page.route('**/api/v2/settings.php', async (route) => {
+      await page.route(openscrobblerApi('settings'), async (route) => {
         await delay(requestDelay);
-        await fulfillWithFixture(route, 'api/v2/settings/authenticated.json');
+        await fulfillWithFixture(route, 'api/v4/settings/authenticated.json');
       });
     });
 
@@ -45,10 +48,17 @@ test.describe('Authentication', () => {
     });
 
     test('authenticates the user correctly', async ({ page }) => {
-      const callback = page.waitForResponse((response) => response.url().includes('/api/v2/callback.php'));
+      const login = page.waitForResponse((response) => response.url().includes('/api/auth/login'));
       await page.goto(CALLBACK_URL);
-      await callback;
+      await login;
       await expectPathname(page, '/');
+    });
+
+    test('stores the session token', async ({ page }) => {
+      await page.goto(CALLBACK_URL);
+      await expectPathname(page, '/');
+
+      await expect.poll(() => page.evaluate(() => window.localStorage.getItem('token'))).toBe('e2e.session.token');
     });
 
     test('handles tokens received in the home page in the callback view', async ({ page }) => {
@@ -69,25 +79,21 @@ test.describe('Authentication', () => {
     test('shows the correct steps and status', async ({ page }) => {
       // Gated routes (registered after the ones in beforeEach, so they take
       // precedence) let each step be asserted deterministically.
-      const callbackGate = gate();
-      const secondUserGate = gate();
+      const loginGate = gate();
+      const userGate = gate();
       const settingsGate = gate();
 
-      let userCallsCounter = 0;
-      await page.route('**/api/v2/user.php', async (route) => {
-        if (userCallsCounter++ === 0) {
-          return fulfillWithFixture(route, 'api/v2/user/visitor.json');
-        }
-        await secondUserGate.released;
-        await fulfillWithFixture(route, 'api/v2/user/authenticated.json');
+      await page.route(openscrobblerApi('auth/login'), async (route) => {
+        await loginGate.released;
+        await fulfillWithFixture(route, 'api/v4/auth/login-success.json');
       });
-      await page.route('**/api/v2/callback.php', async (route) => {
-        await callbackGate.released;
-        await fulfillWithFixture(route, 'api/v2/callback/success.json');
+      await page.route(openscrobblerApi('user'), async (route) => {
+        await userGate.released;
+        await fulfillWithFixture(route, 'api/v4/user/authenticated.json');
       });
-      await page.route('**/api/v2/settings.php', async (route) => {
+      await page.route(openscrobblerApi('settings'), async (route) => {
         await settingsGate.released;
-        await fulfillWithFixture(route, 'api/v2/settings/authenticated.json');
+        await fulfillWithFixture(route, 'api/v4/settings/authenticated.json');
       });
 
       await page.goto(CALLBACK_URL);
@@ -99,13 +105,13 @@ test.describe('Authentication', () => {
       await expect(progressItem(page, 'preferences')).toHaveAttribute('data-status', 'waiting');
 
       // Step 2: Fetching user details
-      callbackGate.open();
+      loginGate.open();
       await expect(progressItem(page, 'Validating token')).toHaveAttribute('data-status', 'done');
       await expect(progressItem(page, 'user details')).toHaveAttribute('data-status', 'loading');
       await expect(progressItem(page, 'preferences')).toHaveAttribute('data-status', 'waiting');
 
       // Step 3: Reload settings
-      secondUserGate.open();
+      userGate.open();
       await expect(progressItem(page, 'Validating token')).toHaveAttribute('data-status', 'done');
       await expect(progressItem(page, 'user details')).toHaveAttribute('data-status', 'done');
       await expect(progressItem(page, 'preferences')).toHaveAttribute('data-status', 'loading');
@@ -121,24 +127,21 @@ test.describe('Authentication', () => {
 
   test.describe('Visitor (unhappy path)', () => {
     test.beforeEach(async ({ page }) => {
-      let userCallsCounter = 0;
-      await page.route('**/api/v2/user.php', async (route) => {
+      await page.route(openscrobblerApi('user'), async (route) => {
         await delay(requestDelay);
-        const fixture = userCallsCounter === 0 ? 'api/v2/user/visitor.json' : 'api/v2/user/authenticated.json';
-        userCallsCounter++;
-        await fulfillWithFixture(route, fixture);
+        await fulfillWithFixture(route, 'api/v4/user/authenticated.json');
       });
 
-      await mockApi(page, 'settings.php', 'api/v2/settings/authenticated.json');
-      await mockApi(page, 'callback.php', 'api/v2/callback/success.json', { method: 'POST' });
+      await mockApi(page, 'settings', 'api/v4/settings/authenticated.json');
+      await mockApi(page, 'auth/login', 'api/v4/auth/login-success.json', { method: 'POST' });
     });
 
     test('shows an error if the token is invalid', async ({ page }) => {
-      await mockApi(page, 'callback.php', 'api/v2/callback/failure.json', { method: 'POST', status: 503 });
+      await mockApi(page, 'auth/login', 'api/v4/auth/login-failure.json', { method: 'POST', status: 502 });
 
-      const callback = page.waitForResponse((response) => response.url().includes('/api/v2/callback.php'));
+      const login = page.waitForResponse((response) => response.url().includes('/api/auth/login'));
       await page.goto(CALLBACK_URL);
-      await callback;
+      await login;
 
       await expect(progressItem(page, 'Validating token')).toHaveAttribute('data-status', 'error');
       await expect(progressItem(page, 'user details')).toHaveAttribute('data-status', 'waiting');
@@ -155,9 +158,8 @@ test.describe('Authentication', () => {
       // third party site we don't want to rely on it for testing.
     });
 
-    test('shows an error if the user endpoint returns invalid data', async ({ page }) => {
-      // The user endpoint keeps replying with visitor data after a successful callback
-      await mockApi(page, 'user.php', 'api/v2/user/visitor.json');
+    test('shows an error if the user endpoint returns no user', async ({ page }) => {
+      await page.route(openscrobblerApi('user'), (route) => route.fulfill({ json: { success: true, user: {} } }));
 
       await page.goto(CALLBACK_URL);
 
@@ -166,14 +168,9 @@ test.describe('Authentication', () => {
     });
 
     test('shows an error if Last.fm user endpoint is not available', async ({ page }) => {
-      let userCallsCounter = 0;
-      await page.route('**/api/v2/user.php', async (route) => {
-        if (userCallsCounter++ === 0) {
-          await fulfillWithFixture(route, 'api/v2/user/visitor.json');
-        } else {
-          await fulfillWithFixture(route, 'api/v2/user/lastfm-unavailable.json', 503);
-        }
-      });
+      await page.route(openscrobblerApi('user'), (route) =>
+        fulfillWithFixture(route, 'api/v4/user/lastfm-unavailable.json', 502)
+      );
 
       await page.goto(CALLBACK_URL);
 
@@ -182,9 +179,11 @@ test.describe('Authentication', () => {
     });
 
     test('resolves settings even if they fail and move onto the song view', async ({ page }) => {
-      await mockApi(page, 'settings.php', 'api/v2/settings/visitor.json', { status: 401 });
+      await page.route(openscrobblerApi('settings'), (route) =>
+        route.fulfill({ status: 500, json: { success: false, error: { statusCode: 500, message: 'nope' } } })
+      );
 
-      const settings = page.waitForResponse((response) => response.url().includes('/api/v2/settings.php'));
+      const settings = page.waitForResponse((response) => response.url().includes('/api/settings'));
       await page.goto(CALLBACK_URL);
       await settings;
 
@@ -207,8 +206,9 @@ test.describe('Authentication', () => {
 
   test.describe('Turnstile', () => {
     test.beforeEach(async ({ page }) => {
-      await mockApi(page, 'user.php', 'api/v2/user/visitor.json');
-      await mockApi(page, 'callback.php', 'api/v2/callback/success.json', { method: 'POST' });
+      await mockApi(page, 'auth/login', 'api/v4/auth/login-success.json', { method: 'POST' });
+      await mockApi(page, 'user', 'api/v4/user/authenticated.json');
+      await mockApi(page, 'settings', 'api/v4/settings/authenticated.json');
     });
 
     test('skips the turnstile if not configured', async ({ page }) => {
@@ -231,14 +231,15 @@ test.describe('Authentication', () => {
   });
 
   test.describe('Already logged in user', () => {
-    let callbackCalls: string[];
+    let loginCalls: string[];
 
     test.beforeEach(async ({ page }) => {
-      callbackCalls = [];
-      await mockApi(page, 'user.php', 'api/v2/user/authenticated.json');
-      await mockApi(page, 'settings.php', 'api/v2/settings/authenticated.json');
-      await page.route('**/api/v2/callback.php', async (route) => {
-        callbackCalls.push(route.request().url());
+      loginCalls = [];
+      await loginAs(page);
+      await mockApi(page, 'user', 'api/v4/user/authenticated.json');
+      await mockApi(page, 'settings', 'api/v4/settings/authenticated.json');
+      await page.route(openscrobblerApi('auth/login'), async (route) => {
+        loginCalls.push(route.request().url());
         await route.fulfill({ json: {} });
       });
     });
@@ -246,21 +247,21 @@ test.describe('Authentication', () => {
     test('redirects to the home page with token', async ({ page }) => {
       await page.goto(CALLBACK_URL);
       await expectPathname(page, '/');
-      expect(callbackCalls).toEqual([]);
+      expect(loginCalls).toEqual([]);
     });
 
     test('redirects to the home page without token', async ({ page }) => {
       await page.goto('/lastfm/callback/');
       await expectPathname(page, '/');
-      expect(callbackCalls).toEqual([]);
+      expect(loginCalls).toEqual([]);
     });
 
     test('shows only a spinner while doing the redirection', async ({ page }) => {
       // Hold back user data to allow a realistic rendering of the spinner
       const userGate = gate();
-      await page.route('**/api/v2/user.php', async (route) => {
+      await page.route(openscrobblerApi('user'), async (route) => {
         await userGate.released;
-        await fulfillWithFixture(route, 'api/v2/user/authenticated.json');
+        await fulfillWithFixture(route, 'api/v4/user/authenticated.json');
       });
 
       await page.goto(CALLBACK_URL);

@@ -1,0 +1,7 @@
+{
+  "success": false,
+  "error": {
+    "statusCode": 502,
+    "message": "Upstream provider error"
+  }
+}

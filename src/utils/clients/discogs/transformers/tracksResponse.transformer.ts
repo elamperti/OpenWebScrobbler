@@ -35,14 +35,14 @@ export function _parsePosition(position: string): { disc?: string; trackNumber: 
 }
 
 export function tracksTransformer(
-  response: any,
+  albumData: any,
   options?: {
     album: string;
     artist: string;
     cover?: { sm: string; lg: string };
   }
 ): Track[] {
-  if (!Array.isArray(response?.data.tracklist) || response?.data.tracklist.length === 0) {
+  if (!Array.isArray(albumData?.tracks) || albumData.tracks.length === 0) {
     return [];
   }
 
@@ -53,7 +53,7 @@ export function tracksTransformer(
   // Keep the latest heading so it can label every track until a new one appears.
   let currentHeading = '';
 
-  for (const track of response.data.tracklist) {
+  for (const track of albumData.tracks) {
     const trackType = track.type_;
 
     if (trackType === 'heading') {

@@ -12,7 +12,7 @@ import type { Settings } from 'utils/types/settings';
 
 export type UseSettingsResult = {
   settings: Settings;
-  updateSettings: UseMutateFunction<Settings, Error, Partial<Settings>, unknown>;
+  updateSettings: UseMutateFunction<Partial<Settings>, Error, Partial<Settings>, unknown>;
   isLoading: boolean;
   isError: boolean;
   isFetching: boolean;
@@ -45,9 +45,11 @@ export const useSettings: UseSettingsHook = () => {
 
   const saveSettings = useMutation({
     mutationFn: (newSettings: Partial<Settings>) => settingsUpdate(newSettings),
-    onSuccess: (newData) => {
-      queryClient.setQueryData(['user', 'settings'], newData);
-      updateLang(newData?.lang);
+    onSuccess: (savedSettings) => {
+      // The API echoes nothing back, so the patch is merged rather than replacing
+      // the cached object and dropping the server-managed fields.
+      queryClient.setQueryData(['user', 'settings'], (current: Settings) => ({ ...current, ...savedSettings }));
+      updateLang(savedSettings?.lang);
     },
   });
 

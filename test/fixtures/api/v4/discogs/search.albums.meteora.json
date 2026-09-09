@@ -1,0 +1,497 @@
+{
+  "success": true,
+  "page": 1,
+  "totalPages": 2,
+  "results": [
+    {
+      "id": 74533,
+      "type": "master",
+      "title": "Linkin Park - Meteora",
+      "year": "2003",
+      "master_id": 74533,
+      "thumb": "https://i.discogs.com/fU9GK9XP1BHI6VgJ6D7D5LsjedZcO8oP51iEL2vkv8A/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTU2NzY2/NS0xNjk5ODA5NjQ1/LTc3NzguanBlZw.jpeg",
+      "cover_image": "https://i.discogs.com/Kizriibou3KfYgtHsW8sKpjUlT8ARKNLvpX9o1dSB_I/rs:fit/g:sm/q:90/h:533/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTU2NzY2/NS0xNjk5ODA5NjQ1/LTc3NzguanBlZw.jpeg",
+      "uri": "/master/74533-Linkin-Park-Meteora"
+    },
+    {
+      "id": 2101273,
+      "type": "master",
+      "title": "Ssiege - Meteora",
+      "year": "2021",
+      "master_id": 2101273,
+      "thumb": "https://i.discogs.com/9Cv-AeJ-aeOqk7qXRkxb3MovFVh2fcfS9ZJp2-s88A0/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE3NjQy/ODUxLTE2MTQ2MTI1/MTAtMTUzOC5qcGVn.jpeg",
+      "cover_image": "https://i.discogs.com/bizrAg4lcbruYKaunGnExyz73rTbbh2dzwUG8kVxkyw/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE3NjQy/ODUxLTE2MTQ2MTI1/MTAtMTUzOC5qcGVn.jpeg",
+      "uri": "/master/2101273-Ssiege-Meteora"
+    },
+    {
+      "id": 2396881,
+      "type": "master",
+      "title": "Savage Republic - Meteora",
+      "year": "2021",
+      "master_id": 2396881,
+      "thumb": "https://i.discogs.com/9V1KVv9nvMF6toVohtaicp_lRnWkYSphv-Or-2-nGNk/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTIwODc3/NjMxLTE2MzYyMzAw/ODAtOTY5OS5qcGVn.jpeg",
+      "cover_image": "https://i.discogs.com/gV-dw6VQFGib_Qu5kEZZM9MubXlXhVZk11QVrUCKK74/rs:fit/g:sm/q:90/h:543/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTIwODc3/NjMxLTE2MzYyMzAw/ODAtOTY5OS5qcGVn.jpeg",
+      "uri": "/master/2396881-Savage-Republic-Meteora"
+    },
+    {
+      "id": 725021,
+      "type": "master",
+      "title": "Merciful Nuns - Meteora VII",
+      "year": "2014",
+      "master_id": 725021,
+      "thumb": "https://i.discogs.com/hyjfcL64x-G0K5qgz_VDrS1qqfyy9kfn2OjHvrQIn4s/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTYwMTMy/ODMtMTQwODgxOTI3/Ni0yMjE0LmpwZWc.jpeg",
+      "cover_image": "https://i.discogs.com/GWs0p3YM_dD405u4l73JseXt7baR6eYF2m02OTK0lGs/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTYwMTMy/ODMtMTQwODgxOTI3/Ni0yMjE0LmpwZWc.jpeg",
+      "uri": "/Merciful-Nuns-Meteora-VII/master/725021"
+    },
+    {
+      "id": 1022865,
+      "type": "master",
+      "title": "Linkin Park - The Making Of Meteora",
+      "year": "2003",
+      "master_id": 1022865,
+      "thumb": "https://i.discogs.com/yfosQrYLDohk3oAUjAlXqmv6VlOo9pEa1UQStyhTtqw/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTg3MjAz/MjUtMTQ2NzMwNjY3/OS05MjEyLmpwZWc.jpeg",
+      "cover_image": "https://i.discogs.com/EL0JoqpqqY_7HfgDQpEQ5nT1Lm75khwrEnl0ju8-qJ0/rs:fit/g:sm/q:90/h:533/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTg3MjAz/MjUtMTQ2NzMwNjY3/OS05MjEyLmpwZWc.jpeg",
+      "uri": "/Linkin-Park-The-Making-Of-Meteora/master/1022865"
+    },
+    {
+      "id": 979701,
+      "type": "master",
+      "title": "Linkin Park - Meteora+Erection",
+      "year": "2005",
+      "master_id": 979701,
+      "thumb": "https://i.discogs.com/54FjeEatvPruBEsgM9qrnVGihj0MqgXkPuP-GpJLZbw/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTgyODI3/MDYtMTQ1ODU4MzQ3/Mi0yMTMzLmpwZWc.jpeg",
+      "cover_image": "https://i.discogs.com/nrdhr2McCCGhOtIKU4Rqg7NuTZNxErmVvFvPiIv5XO0/rs:fit/g:sm/q:90/h:587/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTgyODI3/MDYtMTQ1ODU4MzQ3/Mi0yMTMzLmpwZWc.jpeg",
+      "uri": "/master/979701-Linkin-Park-MeteoraErection"
+    },
+    {
+      "id": 949226,
+      "type": "master",
+      "title": "The Noble Six - Meteora",
+      "year": "2016",
+      "master_id": 949226,
+      "thumb": "https://i.discogs.com/U1hlmiI9gusflIn4ayX2Nlzj0cyxbVd0-KTOTzKbtyg/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTgwMjg2/MzEtMTQ1Mzc1NTA0/My04MjU2LnBuZw.jpeg",
+      "cover_image": "https://i.discogs.com/981CV7n3A0Tm8TovPG7e47ZGNN1cPCpBIKFojoU_jKQ/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTgwMjg2/MzEtMTQ1Mzc1NTA0/My04MjU2LnBuZw.jpeg",
+      "uri": "/The-Noble-Six-Meteora/master/949226"
+    },
+    {
+      "id": 2412382,
+      "type": "master",
+      "title": "Various - Meteora Compilation",
+      "year": "1997",
+      "master_id": 2412382,
+      "thumb": "https://i.discogs.com/SUzoBnVAQTaVNtRjD2-w7QQu1N5R0-40mI1-bI37Pwo/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTEwOTAz/MjY0LTE1MDYyNTQ2/NTgtODE5Ni5qcGVn.jpeg",
+      "cover_image": "https://i.discogs.com/iSlOtfSBtPC4zzkbj7UmvLipUnPIKlrSFEQmCQ6paTk/rs:fit/g:sm/q:90/h:515/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTEwOTAz/MjY0LTE1MDYyNTQ2/NTgtODE5Ni5qcGVn.jpeg",
+      "uri": "/master/2412382-Various-Meteora-Compilation"
+    },
+    {
+      "id": 3352456,
+      "type": "master",
+      "title": "Makiko Hirabayashi Trio - Meteora",
+      "year": "2023",
+      "master_id": 3352456,
+      "thumb": "https://i.discogs.com/2Xrbx3EuWvja63cG9QAyTk5nN3a2BDj5QVVB2CUYuBk/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTI4Mzg4/MzY4LTE2OTY2NzE2/MDQtMzg1MS5qcGVn.jpeg",
+      "cover_image": "https://i.discogs.com/k6Om_X4fQZulamdfHHH8qyhzIP8JQJ6swISdOkXDaGE/rs:fit/g:sm/q:90/h:538/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTI4Mzg4/MzY4LTE2OTY2NzE2/MDQtMzg1MS5qcGVn.jpeg",
+      "uri": "/master/3352456-Makiko-Hirabayashi-Trio-Meteora"
+    },
+    {
+      "id": 1501765,
+      "type": "master",
+      "title": "Heatbeat (2) - Meteora",
+      "year": "2017",
+      "master_id": 1501765,
+      "thumb": "https://i.discogs.com/gCxRtrRJa9zAU3supUPqQtcPXQLZfTIDOMZPlCzfXwo/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTExNzc4/ODA0LTE1MjIyMzY2/MTktNjE4Ni5qcGVn.jpeg",
+      "cover_image": "https://i.discogs.com/yP5EnU3ErRk31DTEeFG7iJjAisCl_t_AbejvP1d1ecM/rs:fit/g:sm/q:90/h:500/w:500/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTExNzc4/ODA0LTE1MjIyMzY2/MTktNjE4Ni5qcGVn.jpeg",
+      "uri": "/Heatbeat-Meteora/master/1501765"
+    },
+    {
+      "id": 3320794,
+      "type": "master",
+      "title": "Gino Pavan - Meteora",
+      "year": "2023",
+      "master_id": 3320794,
+      "thumb": "https://i.discogs.com/yAHlO4tAH8_aeH1PL5jvnFOcK6FW1ZjTqXMOK8DqLc0/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTI4OTk5/MjQ5LTE3MDA3NjA1/ODctMzAyMS5qcGVn.jpeg",
+      "cover_image": "https://i.discogs.com/Rqhsa4Mp70pChebW_SQR2NhCAaA-Eoxxt3HcE1v6HHY/rs:fit/g:sm/q:90/h:442/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTI4OTk5/MjQ5LTE3MDA3NjA1/ODctMzAyMS5qcGVn.jpeg",
+      "uri": "/master/3320794-Gino-Pavan-Meteora"
+    },
+    {
+      "id": 1094076,
+      "type": "master",
+      "title": "The Choir of Chanters “The Maistores of the Psaltic Art”* - Meteora Sacra",
+      "year": null,
+      "master_id": 1094076,
+      "thumb": "https://i.discogs.com/2vErA4604E5gO4edAU3gEUNfpNE0TWbklSLVNElzpUM/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTkzOTQx/MjUtMTUwOTI2NzM0/OS0yNzY5LmpwZWc.jpeg",
+      "cover_image": "https://i.discogs.com/np7ZqzkHYmJyWNhmj9HFkp_LQXM_kP58_asYjcNumMg/rs:fit/g:sm/q:90/h:609/w:598/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTkzOTQx/MjUtMTUwOTI2NzM0/OS0yNzY5LmpwZWc.jpeg",
+      "uri": "/The-Choir-of-Chanters-The-Maistores-of-the-Psaltic-Art-Meteora-Sacra/master/1094076"
+    },
+    {
+      "id": 3316291,
+      "type": "master",
+      "title": "Linkin Park - Lost Demos",
+      "year": "2023",
+      "master_id": 3316291,
+      "thumb": "https://i.discogs.com/pMw-wuwn8R9hmRb1b2PEqoSA7mGsKysX7EIA0olUXRI/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTI5MDA0/MjExLTE3MDA4MTg1/MTAtNzI4Ny5qcGVn.jpeg",
+      "cover_image": "https://i.discogs.com/7tmaUd2A1lGcPTSPUUyoPl-NLVe6UHzBwB5u0TCNf4A/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTI5MDA0/MjExLTE3MDA4MTg1/MTAtNzI4Ny5qcGVn.jpeg",
+      "uri": "/master/3316291-Linkin-Park-Lost-Demos"
+    },
+    {
+      "id": 442306,
+      "type": "master",
+      "title": "Linkin Park - Underground Eleven",
+      "year": "2011",
+      "master_id": 442306,
+      "thumb": "https://i.discogs.com/CHPx7CVNPfSHzcZOfGo_VbpZKIuDoJ1LsA0EFIux6UI/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM0Njcy/NTctMTMzMTUwNjQx/OS5qcGVn.jpeg",
+      "cover_image": "https://i.discogs.com/poiMdbW6Fuympj-vERJ9CJ0GVG39y07XSPtxdIVBxpw/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM0Njcy/NTctMTMzMTUwNjQx/OS5qcGVn.jpeg",
+      "uri": "/master/442306-Linkin-Park-Underground-Eleven"
+    },
+    {
+      "id": 1959997,
+      "type": "master",
+      "title": "The Choir of Chanters The Maistores of the Psaltic Art - Meteora Sacra - Service Of The Transfiguration Of Our Saviour",
+      "year": null,
+      "master_id": 1959997,
+      "thumb": "https://i.discogs.com/z_AvVsYkb8HH_sHZymce6lufRa2r_ZirrFbngTqxrhA/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE3MjY5/MDA5LTE2MTI2MTMw/ODQtMzQ1OS5qcGVn.jpeg",
+      "cover_image": "https://i.discogs.com/27DPzKbyhNVwtbSKBRJMSCmvDeNAxbZWsxNxvI8Aoqo/rs:fit/g:sm/q:90/h:480/w:542/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE3MjY5/MDA5LTE2MTI2MTMw/ODQtMzQ1OS5qcGVn.jpeg",
+      "uri": "/master/1959997-The-Choir-of-Chanters-The-Maistores-of-the-Psaltic-Art-Meteora-Sacra-Service-Of-The-Transfiguration-"
+    },
+    {
+      "id": 1780614,
+      "type": "master",
+      "title": "Crisrail* - The Game Of Music",
+      "year": "1984",
+      "master_id": 1780614,
+      "thumb": "https://i.discogs.com/t4_kyO4msy2DL7gFFmoRNqCP5YH3fVG0wufK4m9fx7I/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTI3OTU1/NDgtMTM1NDUzMjQ1/NC04NDI2LmpwZWc.jpeg",
+      "cover_image": "https://i.discogs.com/aK22-Vf4N0f9UzUBPwmpDfN8hopI9QUz7qLRQwirv8g/rs:fit/g:sm/q:90/h:595/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTI3OTU1/NDgtMTM1NDUzMjQ1/NC04NDI2LmpwZWc.jpeg",
+      "uri": "/Crisrail-The-Game-Of-Music/master/1780614"
+    },
+    {
+      "id": 37446,
+      "type": "master",
+      "title": "Neil Ardley / Ian Carr / Don Rendell - Greek Variations & Other Aegean Exercises",
+      "year": "1970",
+      "master_id": 37446,
+      "thumb": "https://i.discogs.com/M5BukATezY5_yjwF1eFmjvAAXozSeaovPJ-PcGar1Nw/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTc0NjU1/NS0xNDYyNjMzOTE4/LTUzMDEuanBlZw.jpeg",
+      "cover_image": "https://i.discogs.com/zyepox65g7T2dodPjqRVhlhMm76Rn83VkAZVZQihufE/rs:fit/g:sm/q:90/h:569/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTc0NjU1/NS0xNDYyNjMzOTE4/LTUzMDEuanBlZw.jpeg",
+      "uri": "/Neil-Ardley-Ian-Carr-Don-Rendell-Greek-Variations-Other-Aegean-Exercises/master/37446"
+    },
+    {
+      "id": 3034034,
+      "type": "master",
+      "title": "Yves Tumor - Praise A Lord Who Chews But Which Does Not Consume; (Or Simply, Hot Between Worlds) ",
+      "year": "2023",
+      "master_id": 3034034,
+      "thumb": "https://i.discogs.com/DJnqhozdWnaR11i3u9m0Zgzp5y4ptOV58qYSijZ9ptY/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTI2NDc4/ODM5LTE2NzkyNzgx/NTctMzc2NC5qcGVn.jpeg",
+      "cover_image": "https://i.discogs.com/gTnbDYwiJ4Xen1PZhVqVj6lrvGbOfpw3UYHG76W7FMM/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTI2NDc4/ODM5LTE2NzkyNzgx/NTctMzc2NC5qcGVn.jpeg",
+      "uri": "/master/3034034-Yves-Tumor-Praise-A-Lord-Who-Chews-But-Which-Does-Not-Consume-Or-Simply-Hot-Between-Worlds-"
+    },
+    {
+      "id": 717983,
+      "type": "master",
+      "title": "Rettore - Estasi Clamorosa",
+      "year": "1981",
+      "master_id": 717983,
+      "thumb": "https://i.discogs.com/8-EjoD9Rh_RK2TerxnaPT9nt3NsxsVVLYfkYxIkbZgU/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTEyNzc1/MDItMTUyMDQ1NTg3/Mi0yNzA0LmpwZWc.jpeg",
+      "cover_image": "https://i.discogs.com/1hky-b2vxLcjakW-fUl7Cnq9jV8aOPuy0PQLcM-B8zw/rs:fit/g:sm/q:90/h:603/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTEyNzc1/MDItMTUyMDQ1NTg3/Mi0yNzA0LmpwZWc.jpeg",
+      "uri": "/master/717983-Rettore-Estasi-Clamorosa"
+    },
+    {
+      "id": 2432746,
+      "type": "master",
+      "title": "Meteora (2) - Our Paradise",
+      "year": "2017",
+      "master_id": 2432746,
+      "thumb": "https://i.discogs.com/x5o39rj8RNXfRfAu3_1WQcqbQ3obNlb5qA1Kmx3Gfi0/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTEwODI3/ODMzLTE1MDQ5Njky/ODEtNTI3OS5qcGVn.jpeg",
+      "cover_image": "https://i.discogs.com/lXKhP8cNcXJjB7cbgjsvMU4nkPeUjKqb_ImShkjHtkE/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTEwODI3/ODMzLTE1MDQ5Njky/ODEtNTI3OS5qcGVn.jpeg",
+      "uri": "/master/2432746-Meteora-Our-Paradise"
+    },
+    {
+      "id": 333614,
+      "type": "master",
+      "title": "Zodiac Free Arts Club - Floating World",
+      "year": "2011",
+      "master_id": 333614,
+      "thumb": "https://i.discogs.com/VP2jIhPzuPfeXUx7l49JQhj_jbTKmEi2hRgPKNP1XQ0/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTI4NjI0/NTAtMTMwNDUwMDU0/NS5qcGVn.jpeg",
+      "cover_image": "https://i.discogs.com/5q7ysp42poNkXk91impzwXsx_9ZDVki-8ewMB6h146Y/rs:fit/g:sm/q:90/h:545/w:550/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTI4NjI0/NTAtMTMwNDUwMDU0/NS5qcGVn.jpeg",
+      "uri": "/master/333614-Zodiac-Free-Arts-Club-Floating-World"
+    },
+    {
+      "id": 3145017,
+      "type": "master",
+      "title": "Linkin Park (2) - Meteora",
+      "year": "2023",
+      "master_id": 3145017,
+      "thumb": "https://i.discogs.com/qS16pvabOV3Kvxyl5LSOxhPOs80YbY3Z5dHWIAgj3F0/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTI3NDgy/NjA0LTE2ODc2MzE4/MDktOTI3Ny5wbmc.jpeg",
+      "cover_image": "https://i.discogs.com/I4mKUe0WmCbPTF8VO_tnc6i9EvKYFu7NnMYOAl2NcVc/rs:fit/g:sm/q:90/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTI3NDgy/NjA0LTE2ODc2MzE4/MDktOTI3Ny5wbmc.jpeg",
+      "uri": "/master/3145017-Linkin-Park-Meteora"
+    },
+    {
+      "id": 1043478,
+      "type": "master",
+      "title": "Aura (20) - Back To Mozart",
+      "year": "1988",
+      "master_id": 1043478,
+      "thumb": "https://i.discogs.com/LXQvS-m_sihlmR9Nj6wvxzzkcSouVINz8Y1GUzbNrUY/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTI2Mzkw/MDItMTMyODEyODM3/MC5qcGVn.jpeg",
+      "cover_image": "https://i.discogs.com/X_LTorpZiF0afqcq3vPMkhUs6KPTU-Krg5qxhtu661k/rs:fit/g:sm/q:90/h:453/w:450/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTI2Mzkw/MDItMTMyODEyODM3/MC5qcGVn.jpeg",
+      "uri": "/master/1043478-Aura-Back-To-Mozart"
+    },
+    {
+      "id": 1953001,
+      "type": "master",
+      "title": "Aria (48) - Meteora",
+      "year": "2020",
+      "master_id": 1953001,
+      "thumb": "https://i.discogs.com/-aaVsNlMBCGqhftjIEy20EeGnlsz8g7K0cPVAfolg5Y/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE3MjA1/MTI3LTE2MTIxNTY2/MTYtMTI2OS5qcGVn.jpeg",
+      "cover_image": "https://i.discogs.com/wAehCeDBBRO-c-bfC3VsjhgHOLf6kdkabNcHkIrNUFU/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE3MjA1/MTI3LTE2MTIxNTY2/MTYtMTI2OS5qcGVn.jpeg",
+      "uri": "/Aria-Meteora/master/1953001"
+    },
+    {
+      "id": 816511,
+      "type": "master",
+      "title": "Trou Noir - Nova",
+      "year": "2015",
+      "master_id": 816511,
+      "thumb": "https://i.discogs.com/83Kn1qYtoSoN9mfRLQVDS_SyQ53Wz73ItIwPduZB59M/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTY4Mzc3/OTYtMTQzNDMxNjYz/Ny01MzA4LmpwZWc.jpeg",
+      "cover_image": "https://i.discogs.com/E4zIbpN0hbxFG6FiKdefdvvXCZZmT8klPMBzRH6Q86w/rs:fit/g:sm/q:90/h:300/w:300/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTY4Mzc3/OTYtMTQzNDMxNjYz/Ny01MzA4LmpwZWc.jpeg",
+      "uri": "/Trou-Noir-Nova/master/816511"
+    },
+    {
+      "id": 1241033,
+      "type": "master",
+      "title": "Linkin Park - Meteora",
+      "year": "2003",
+      "master_id": 1241033,
+      "thumb": "https://i.discogs.com/n4hdpcPl0A6SChkRMUELFMyAd8Ed4aa5RmA1T2bEuPM/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTEwODky/OTczLTE1MDYwODEx/MjYtOTA1OS5qcGVn.jpeg",
+      "cover_image": "https://i.discogs.com/p-sVPYs09hqjexTdfAev8BlAuqai6cgXwFVTvftdG1U/rs:fit/g:sm/q:90/h:576/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTEwODky/OTczLTE1MDYwODEx/MjYtOTA1OS5qcGVn.jpeg",
+      "uri": "/Linkin-Park-Meteora/master/1241033"
+    },
+    {
+      "id": 1568541,
+      "type": "master",
+      "title": "Time Lock - 10 Seconds Away...",
+      "year": "2004",
+      "master_id": 1568541,
+      "thumb": "https://i.discogs.com/47wCzo05bHsapSpfAeyCf-UTmlznLQks_FMjUvXjXgM/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM5NDk4/MC0xMjAzMzcwNjc3/LmpwZWc.jpeg",
+      "cover_image": "https://i.discogs.com/fZ7CQuqWT8_KChyBT5YXAyX1-XOW_GVCFbygvrUWb2M/rs:fit/g:sm/q:90/h:596/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM5NDk4/MC0xMjAzMzcwNjc3/LmpwZWc.jpeg",
+      "uri": "/Time-Lock-10-Seconds-Away/master/1568541"
+    },
+    {
+      "id": 2645147,
+      "type": "master",
+      "title": "Torozebu - Torozebu",
+      "year": "2022",
+      "master_id": 2645147,
+      "thumb": "https://i.discogs.com/lKaU7p5lSfIxJbZ_dXegAHmUSiGptHQSOpzv6P4yZ7w/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTIyMzQ0/MzY0LTE2NDY1MTMz/MzQtNTQxMC5qcGVn.jpeg",
+      "cover_image": "https://i.discogs.com/26IW20LKoSk-7_z4DkHy1L4hi4Fb78jQ-uuUc7XXN3s/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTIyMzQ0/MzY0LTE2NDY1MTMz/MzQtNTQxMC5qcGVn.jpeg",
+      "uri": "/master/2645147-Torozebu-Torozebu"
+    },
+    {
+      "id": 715752,
+      "type": "master",
+      "title": "The Kilaueas!* - Wiki Waki Woooo",
+      "year": "2014",
+      "master_id": 715752,
+      "thumb": "https://i.discogs.com/OttgjOx7H-Uj-Ii09E8ISxb0vyqTpuJjIXoaH8zPizk/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTU5NDA2/NzQtMTQwNjg5ODM4/NC03NDYwLmpwZWc.jpeg",
+      "cover_image": "https://i.discogs.com/X2j3YdrIzu99wus7FKVIlv-rg3rHXy8Bnn-ywaNp3G4/rs:fit/g:sm/q:90/h:500/w:500/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTU5NDA2/NzQtMTQwNjg5ODM4/NC03NDYwLmpwZWc.jpeg",
+      "uri": "/Kilaueas-The-Wiki-Waki-Woooo/master/715752"
+    },
+    {
+      "id": 636850,
+      "type": "master",
+      "title": "Pegasus (6) - Emphasis",
+      "year": "1992",
+      "master_id": 636850,
+      "thumb": "https://i.discogs.com/iIIk0wP0uXxuie_6Ck3q4Mm2CqLIfdkwproJdruJ1JY/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE1MDc2/MzEtMTIzODI0NzMw/Ni5qcGVn.jpeg",
+      "cover_image": "https://i.discogs.com/_oOVv7hKymM9NER-RcMcg_TG3U70BtLYPD7sxmGAncE/rs:fit/g:sm/q:90/h:597/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE1MDc2/MzEtMTIzODI0NzMw/Ni5qcGVn.jpeg",
+      "uri": "/Pegasus-Emphasis/master/636850"
+    },
+    {
+      "id": 773633,
+      "type": "master",
+      "title": "Quadro Nuevo - Grand Voyage",
+      "year": "2010",
+      "master_id": 773633,
+      "thumb": "https://i.discogs.com/3PVMUVqzPYwRAA6kzLGx6FrpRwjmMDdsWvjzxcVdN-Q/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTYyOTA5/OTYtMTQxNTc4NDgx/MS0xOTA3LmpwZWc.jpeg",
+      "cover_image": "https://i.discogs.com/a643NTxnmCB1Cz3Rf7HAB-T7mRnkEXtQNsVtcexJbqg/rs:fit/g:sm/q:90/h:598/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTYyOTA5/OTYtMTQxNTc4NDgx/MS0xOTA3LmpwZWc.jpeg",
+      "uri": "/master/773633-Quadro-Nuevo-Grand-Voyage"
+    },
+    {
+      "id": 2071489,
+      "type": "master",
+      "title": "Telenights - 木漏れ日",
+      "year": "2021",
+      "master_id": 2071489,
+      "thumb": "https://i.discogs.com/QdNPlfHWfQlMRmadaNQlKclyyK3DFUfafnJgaAlJCL4/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE4MTM2/MDkzLTE2MTc0NjIy/MzctOTIxMS5qcGVn.jpeg",
+      "cover_image": "https://i.discogs.com/wDFeNCQVqzI3QePIXge6YE-QKFG_jzhRN7M5LId4bz4/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE4MTM2/MDkzLTE2MTc0NjIy/MzctOTIxMS5qcGVn.jpeg",
+      "uri": "/Telenights-%E6%9C%A8%E6%BC%8F%E3%82%8C%E6%97%A5/master/2071489"
+    },
+    {
+      "id": 1584913,
+      "type": "master",
+      "title": "Georges Hatzinassios* - On A Volé La Cuisse De Jupiter",
+      "year": "1981",
+      "master_id": 1584913,
+      "thumb": "https://i.discogs.com/FNiBQSIsghtl1ezeHKakZv98VYbLjEBN0hCVzb7Ra0s/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTg2Mzgy/MTktMTQ2NTY2NzYx/Ni0zMDM5LmpwZWc.jpeg",
+      "cover_image": "https://i.discogs.com/ESaMtTVej1YW4MDnNGscQkNSRv86TjtC-hpBesQc-5E/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTg2Mzgy/MTktMTQ2NTY2NzYx/Ni0zMDM5LmpwZWc.jpeg",
+      "uri": "/Georges-Hatzinassios-On-A-Vol%C3%A9-La-Cuisse-De-Jupiter/master/1584913"
+    },
+    {
+      "id": 2824256,
+      "type": "master",
+      "title": "Meteora (2) - ...Of Shades And Colours",
+      "year": "2022",
+      "master_id": 2824256,
+      "thumb": "https://i.discogs.com/-tMXtaR5y5JPOK82Tp5B21yWKx0oyrjjPOEYBQklxME/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTI0ODI4/MTM0LTE2NjU4MTI1/NjEtMjE1Ni5qcGVn.jpeg",
+      "cover_image": "https://i.discogs.com/4TR3vENalhdp9E4xfYDMvWqMV9ZoCj1rutnoP3zDpQg/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTI0ODI4/MTM0LTE2NjU4MTI1/NjEtMjE1Ni5qcGVn.jpeg",
+      "uri": "/master/2824256-Meteora-Of-Shades-And-Colours"
+    },
+    {
+      "id": 1575141,
+      "type": "master",
+      "title": "Federico Romanzi - Dream",
+      "year": "2019",
+      "master_id": 1575141,
+      "thumb": "https://i.discogs.com/Wyc0w8R5x5FnHJBEv71KhxycbtaWj4Ac9yFY3mrg-ec/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTEzOTIz/ODQwLTE1NjQxNjQw/OTktNzQ0Ny5qcGVn.jpeg",
+      "cover_image": "https://i.discogs.com/eljLqavZe1405i-8yveqXGj43SWXY9_nq2XRIdSQfe4/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTEzOTIz/ODQwLTE1NjQxNjQw/OTktNzQ0Ny5qcGVn.jpeg",
+      "uri": "/Federico-Romanzi-Dream/master/1575141"
+    },
+    {
+      "id": 2849773,
+      "type": "master",
+      "title": "Alpha & Omega (7) - Transcendental",
+      "year": "2016",
+      "master_id": 2849773,
+      "thumb": "https://i.discogs.com/k7FNAP_qOBJCeSkBNPXceb_FV0XRZMP3XhmUvA5JjCA/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTg3NDMw/ODQtMTQ2NzgwNzAx/OS01MzI3LmpwZWc.jpeg",
+      "cover_image": "https://i.discogs.com/oPMK6vvABbFwg28rBnFXWJpnyx6kWHKwFGZVcTxx7ug/rs:fit/g:sm/q:90/h:512/w:512/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTg3NDMw/ODQtMTQ2NzgwNzAx/OS01MzI3LmpwZWc.jpeg",
+      "uri": "/master/2849773-Alpha-Omega-Transcendental"
+    },
+    {
+      "id": 74529,
+      "type": "master",
+      "title": "Linkin Park - Faint",
+      "year": "2003",
+      "master_id": 74529,
+      "thumb": "https://i.discogs.com/A1VTnqSA0rKE27J7rOVXYgRK2KQxB_35tWmYnGtWT4k/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTEyNzUw/MjYtMTY5OTgwNDA4/OS05MzgwLmpwZWc.jpeg",
+      "cover_image": "https://i.discogs.com/XwLjb8dOvoUYcr6faN8pWRNAwthMfcjXSjZYsZAGK2Q/rs:fit/g:sm/q:90/h:524/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTEyNzUw/MjYtMTY5OTgwNDA4/OS05MzgwLmpwZWc.jpeg",
+      "uri": "/master/74529-Linkin-Park-Faint"
+    },
+    {
+      "id": 1493828,
+      "type": "master",
+      "title": "South Pole - Keep Your Heart LP",
+      "year": "2017",
+      "master_id": 1493828,
+      "thumb": "https://i.discogs.com/8ZomVwq4zVcdN1zyJiX_Uh2VdrySPxpv_kPDvyWMurg/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTk2ODcy/MDAtMTQ4NDc2OTQ3/Ny0yMzQ5LmpwZWc.jpeg",
+      "cover_image": "https://i.discogs.com/hp1FkfxuJqH63jOJxUmJ8Rro87ylLUGJsgVeGteAaJs/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTk2ODcy/MDAtMTQ4NDc2OTQ3/Ny0yMzQ5LmpwZWc.jpeg",
+      "uri": "/master/1493828-South-Pole-Keep-Your-Heart-LP"
+    },
+    {
+      "id": 2446723,
+      "type": "master",
+      "title": "Various - Crevice Of Darkness",
+      "year": "2014",
+      "master_id": 2446723,
+      "thumb": "https://i.discogs.com/6pTpBzvdLIkBc-dko8-MQwk7Of5Z-MlPc1JrP7GQA5k/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTY1MjAw/NTItMTQyMTEwMjQ3/OS00Mjk3LmpwZWc.jpeg",
+      "cover_image": "https://i.discogs.com/WKEBHTLoStZ85cVpnccumx5EuOx3Is13lWKDx3Y4uOg/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTY1MjAw/NTItMTQyMTEwMjQ3/OS00Mjk3LmpwZWc.jpeg",
+      "uri": "/master/2446723-Various-Crevice-Of-Darkness"
+    },
+    {
+      "id": 1380904,
+      "type": "master",
+      "title": "Stone Oak Cosmonaut - The Last Machine",
+      "year": "2018",
+      "master_id": 1380904,
+      "thumb": "https://i.discogs.com/_Sd_Shey4A1YUbp8Z6mEeM1jEtjEuJEsOFtvfqQI5HE/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTExNDg2/MTI2LTE1MTcxNzEw/ODYtNjE2OC5qcGVn.jpeg",
+      "cover_image": "https://i.discogs.com/UpW1Rw0Nt1B6z_6FstcAjv7vqvI2S6aQOn-W7fe96ks/rs:fit/g:sm/q:90/h:537/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTExNDg2/MTI2LTE1MTcxNzEw/ODYtNjE2OC5qcGVn.jpeg",
+      "uri": "/Stone-Oak-Cosmonaut-The-Last-Machine/master/1380904"
+    },
+    {
+      "id": 74535,
+      "type": "master",
+      "title": "Linkin Park - Numb",
+      "year": "2003",
+      "master_id": 74535,
+      "thumb": "https://i.discogs.com/ooY1hxL0ZI__aL2uodAIRsti1FIT0gANG3g85SjCYxA/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTg0OTA5/MS0xMzQ1NjE2ODE2/LTMwMTUuanBlZw.jpeg",
+      "cover_image": "https://i.discogs.com/cq9c0iABTDa6Ih6D5cJsNx4OANtKVFgUONoK4-cR8nw/rs:fit/g:sm/q:90/h:601/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTg0OTA5/MS0xMzQ1NjE2ODE2/LTMwMTUuanBlZw.jpeg",
+      "uri": "/master/74535-Linkin-Park-Numb"
+    },
+    {
+      "id": 1492922,
+      "type": "master",
+      "title": "烙印之日* - Ashes of the Dawn 曙光之燼",
+      "year": "2013",
+      "master_id": 1492922,
+      "thumb": "https://i.discogs.com/-3uvrlY6rOFPxrM-kkwVSb0ub_l4Zs0RzQAJQ2ekkT4/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTc0MTc2/NTYtMTQ0MTEwOTQw/My04MTcwLmpwZWc.jpeg",
+      "cover_image": "https://i.discogs.com/6koiSQoDySWicGVnC83b5ma1YyyPvxfuwCDuq98QcA4/rs:fit/g:sm/q:90/h:450/w:450/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTc0MTc2/NTYtMTQ0MTEwOTQw/My04MTcwLmpwZWc.jpeg",
+      "uri": "/%E7%83%99%E5%8D%B0%E4%B9%8B%E6%97%A5-Ashes-of-the-Dawn-%E6%9B%99%E5%85%89%E4%B9%8B%E7%87%BC/master/1492922"
+    },
+    {
+      "id": 74537,
+      "type": "master",
+      "title": "Linkin Park - From The Inside",
+      "year": "2003",
+      "master_id": 74537,
+      "thumb": "https://i.discogs.com/x2NDGr2OfyG3Sa2Fj1wLdsst-lVnoFMn-XkzeYOTbdQ/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTEyNDMy/ODUtMTI2Nzk4NDE2/Ni5qcGVn.jpeg",
+      "cover_image": "https://i.discogs.com/ewNJEvm9EFmHsgw5Yawb1kFpJKfBXVhAgMVS14On8pI/rs:fit/g:sm/q:90/h:465/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTEyNDMy/ODUtMTI2Nzk4NDE2/Ni5qcGVn.jpeg",
+      "uri": "/Linkin-Park-From-The-Inside/master/74537"
+    },
+    {
+      "id": 174908,
+      "type": "master",
+      "title": "Linkin Park - Frat Party At The Pankake Festival",
+      "year": "2001",
+      "master_id": 174908,
+      "thumb": "https://i.discogs.com/QbTutaAY8i9zPGr5Gcs2R1IcxocstobRdIIxKrExaRY/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTQ1OTEy/MS0xNDMyNTAwOTE4/LTg0MTQuanBlZw.jpeg",
+      "cover_image": "https://i.discogs.com/VSFxHrKDBXBMyCFX_AZZtN1UbGyNkRzojeNWxR4AMCY/rs:fit/g:sm/q:90/h:862/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTQ1OTEy/MS0xNDMyNTAwOTE4/LTg0MTQuanBlZw.jpeg",
+      "uri": "/master/174908-Linkin-Park-Frat-Party-At-The-Pankake-Festival"
+    },
+    {
+      "id": 1198834,
+      "type": "master",
+      "title": "Various - A Thousand Tones",
+      "year": "2017",
+      "master_id": 1198834,
+      "thumb": "https://i.discogs.com/UxqxZLxhMKqwRlox_nQNmvYWf7kIx--mfNWv6Hkp5pQ/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTEwNDY3/OTkyLTE0OTgwNDg4/NjMtNzIzNy5qcGVn.jpeg",
+      "cover_image": "https://i.discogs.com/LOcnpAjKOFBidecA8ECcS8dV1PmkeZnJXQb7e07wOzQ/rs:fit/g:sm/q:90/h:942/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTEwNDY3/OTkyLTE0OTgwNDg4/NjMtNzIzNy5qcGVn.jpeg",
+      "uri": "/Various-A-Thousand-Tones/master/1198834"
+    },
+    {
+      "id": 74538,
+      "type": "master",
+      "title": "Linkin Park - Breaking The Habit",
+      "year": "2004",
+      "master_id": 74538,
+      "thumb": "https://i.discogs.com/tOlPbfWXvDfxWZSQE1NhqqBO4FRdmi7VUsTOqLafKiQ/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTEyNDMz/MDktMTI2Nzk4MzUz/Mi5qcGVn.jpeg",
+      "cover_image": "https://i.discogs.com/c2nkX96gcrRsz_UH1f2B2BaHNfaGSYolTtJ-X-7yqrk/rs:fit/g:sm/q:90/h:461/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTEyNDMz/MDktMTI2Nzk4MzUz/Mi5qcGVn.jpeg",
+      "uri": "/master/74538-Linkin-Park-Breaking-The-Habit"
+    },
+    {
+      "id": 1748308,
+      "type": "master",
+      "title": "Der Heine & Mindwalker - Asteroids",
+      "year": "2020",
+      "master_id": 1748308,
+      "thumb": "https://i.discogs.com/BZCQPub7k6ImXGTRNvcyizZ46jFC06HhNssAKC9srwo/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE1NDAz/MjI2LTE1OTA5NTcx/ODItNjI2OS5qcGVn.jpeg",
+      "cover_image": "https://i.discogs.com/l_x5Yhp83dB5p0aulYU2oY6xY8y4MZKFqO_ncbWJbnI/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE1NDAz/MjI2LTE1OTA5NTcx/ODItNjI2OS5qcGVn.jpeg",
+      "uri": "/Der-Heine-Mindwalker-Asteroids/master/1748308"
+    },
+    {
+      "id": 1768730,
+      "type": "master",
+      "title": "Fernanda Arrau - Cook",
+      "year": "2019",
+      "master_id": 1768730,
+      "thumb": "https://i.discogs.com/pgKQUV5NS0GR1k18SAKLhZfX-D-C-cOf8MNRY2VfeWw/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE0ODg1/MjYxLTE1ODQ5NDIw/ODYtMTIzMC5wbmc.jpeg",
+      "cover_image": "https://i.discogs.com/a3DwoNYb5-UAYnjsthg_CAVQFZdCMkAYLWsI5GejdNc/rs:fit/g:sm/q:90/h:599/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE0ODg1/MjYxLTE1ODQ5NDIw/ODYtMTIzMC5wbmc.jpeg",
+      "uri": "/Fernanda-Arrau-Cook/master/1768730"
+    },
+    {
+      "id": 1155234,
+      "type": "master",
+      "title": "Deepspace (3) - The Empty Atoms",
+      "year": "2016",
+      "master_id": 1155234,
+      "thumb": "https://i.discogs.com/tSdXSUBVdBjF7hKgLQ85ReC0GmiowFWhDYEbbdJZx9U/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTEwMDMz/MTU3LTE0OTA0NTg3/NzQtMzM3OS5qcGVn.jpeg",
+      "cover_image": "https://i.discogs.com/OFT63XGl5I7pO17F_z1XxINd_2GnFJVn7A9XMEm7h9g/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTEwMDMz/MTU3LTE0OTA0NTg3/NzQtMzM3OS5qcGVn.jpeg",
+      "uri": "/Deepspace-The-Empty-Atoms/master/1155234"
+    }
+  ]
+}

@@ -1,9 +1,10 @@
-import { expect, mockApi, test } from '../support/test';
+import { expect, loginAs, mockApi, test } from '../support/test';
 
 test.describe('Navigation (authenticated user)', () => {
   test.beforeEach(async ({ page }) => {
-    await mockApi(page, 'user.php', 'api/v2/user/authenticated.json');
-    await mockApi(page, 'settings.php', 'api/v2/settings/authenticated.json');
+    await loginAs(page);
+    await mockApi(page, 'user', 'api/v4/user/authenticated.json');
+    await mockApi(page, 'settings', 'api/v4/settings/authenticated.json');
     await page.goto('/');
   });
 
@@ -42,16 +43,18 @@ test.describe('Navigation (authenticated user)', () => {
       await expect(page.getByTestId('SettingsModal')).toBeVisible();
     });
 
+    // Logging out is entirely local now, so there is no response to wait on:
+    // what matters is that nothing about the session is left behind.
     test('triggers logout successfuly', async ({ page }) => {
-      await mockApi(page, 'user.php', 'api/v2/user/visitor.json');
-      await mockApi(page, 'settings.php', 'api/v2/settings/visitor.json', { status: 401 });
-      await mockApi(page, 'logout.php', 'api/v2/logout/success.json', { method: 'POST' });
-
-      const logout = page.waitForResponse((response) => response.url().includes('/api/v2/logout.php'));
       await page.getByTestId('UserDropdown-logout').click();
-      await logout;
 
       await expect(page.getByTestId('UserDropdown-username')).not.toBeAttached();
+      await expect(page.getByTestId('NavigationItem-logIn')).toBeVisible();
+
+      const leftovers = await page.evaluate(() =>
+        ['token', 'user', 'userProfile', 'hashedUID'].filter((key) => window.localStorage.getItem(key) !== null)
+      );
+      expect(leftovers).toEqual([]);
     });
   });
 });

@@ -1,6 +1,5 @@
 import { useContext } from 'react';
 import { useGrowthBook } from '@growthbook/growthbook-react';
-import { useQueryClient } from '@tanstack/react-query';
 import ReactGA from 'react-ga-neo';
 import { Trans } from 'react-i18next';
 
@@ -17,7 +16,6 @@ import { performLogOut } from 'utils/session';
 export default function UserDropdow() {
   const { user } = useUserData();
   const { settings } = useSettings();
-  const queryClient = useQueryClient();
   const growthbook = useGrowthBook();
   const { setSettingsModalVisible } = useContext(SettingsModalContext);
 
@@ -27,20 +25,14 @@ export default function UserDropdow() {
       action: 'Logout',
       label: 'Intent',
     });
-    performLogOut().finally(() => {
-      setTimeout(() => {
-        queryClient.invalidateQueries({
-          queryKey: ['user'],
-        });
-      }, 1000);
+    performLogOut();
 
-      if (growthbook?.ready) {
-        const newGBAttributes = growthbook.getAttributes();
-        delete newGBAttributes.id;
-        newGBAttributes.loggedIn = false;
-        growthbook.setAttributes(newGBAttributes);
-      }
-    });
+    if (growthbook?.ready) {
+      const newGBAttributes = growthbook.getAttributes();
+      delete newGBAttributes.id;
+      newGBAttributes.loggedIn = false;
+      growthbook.setAttributes(newGBAttributes);
+    }
   };
 
   if (!user) return null;

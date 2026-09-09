@@ -1,10 +1,11 @@
-import { expect, expectPathname, mockApi, mockLastfm, test } from '../support/test';
+import { expect, expectPathname, loginAs, mockApi, mockLastfm, test } from '../support/test';
 
 test.describe('Scrobble user (search)', () => {
   test.beforeEach(async ({ page }) => {
     await mockLastfm(page, 'user.getRecentTracks', 'lastfm/user/getRecentTracks.chairmandore.json');
-    await mockApi(page, 'user.php', 'api/v2/user/authenticated.json');
-    await mockApi(page, 'settings.php', 'api/v2/settings/authenticated.json');
+    await loginAs(page);
+    await mockApi(page, 'user', 'api/v4/user/authenticated.json');
+    await mockApi(page, 'settings', 'api/v4/settings/authenticated.json');
 
     await page.goto('/scrobble/user');
     await expect(page.getByTestId('SearchForm-input')).toBeVisible();

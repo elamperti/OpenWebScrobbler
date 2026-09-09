@@ -1,15 +1,17 @@
-import { discogsAPI } from '../apiClient';
+import { openscrobblerAPI } from 'utils/clients/api/apiClient';
+
 import { albumSearch } from './albumSearch';
 
-vi.mock('../apiClient');
+vi.mock('utils/clients/api/apiClient', () => ({
+  openscrobblerAPI: { get: vi.fn().mockResolvedValue({ data: { results: [] } }) },
+}));
 
 describe('Discogs client: `albumSearch` method', () => {
   it('calls the API with the given search term', async () => {
     await albumSearch('search-term');
 
-    expect(discogsAPI.get).toHaveBeenCalledWith('', {
+    expect(openscrobblerAPI.get).toHaveBeenCalledWith('/discogs/search', {
       params: {
-        method: 'album.search',
         q: 'search-term',
         type: 'master',
       },
@@ -19,19 +21,20 @@ describe('Discogs client: `albumSearch` method', () => {
   it('ignores the case of the search term', async () => {
     await albumSearch('SEARCH-term');
 
-    expect(discogsAPI.get).toHaveBeenCalledWith('', {
+    expect(openscrobblerAPI.get).toHaveBeenCalledWith('/discogs/search', {
       params: expect.objectContaining({
         q: 'search-term',
       }),
     });
   });
 
-  it('sets the type of the search to release', async () => {
+  // Masters return one row per album; the toggle asks for one row per pressing.
+  it('searches individual pressings when releases are included', async () => {
     await albumSearch('SEARCH-term', true);
 
-    expect(discogsAPI.get).toHaveBeenCalledWith('', {
+    expect(openscrobblerAPI.get).toHaveBeenCalledWith('/discogs/search', {
       params: expect.objectContaining({
-        type: 'release',
+        type: 'album',
       }),
     });
   });

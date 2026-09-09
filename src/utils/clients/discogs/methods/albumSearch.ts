@@ -1,14 +1,15 @@
-import { discogsAPI } from '../apiClient';
+import { openscrobblerAPI } from 'utils/clients/api/apiClient';
+
 import { albumSearchTransformer } from '../transformers/albumSearchResponse.transformer';
 
 export async function albumSearch(album: string, includeReleases?: boolean) {
-  const response = await discogsAPI.get('', {
+  // `master` returns one row per album, `album` one per pressing.
+  const { data } = await openscrobblerAPI.get('/discogs/search', {
     params: {
-      method: 'album.search',
-      type: includeReleases ? 'release' : 'master',
+      type: includeReleases ? 'album' : 'master',
       q: album.toLowerCase(), // dedupes case-sensitive cached queries
     },
   });
 
-  return albumSearchTransformer(response);
+  return albumSearchTransformer(data?.results);
 }

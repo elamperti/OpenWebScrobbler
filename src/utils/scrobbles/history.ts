@@ -15,13 +15,13 @@ export type ScrobbleHistoryState = {
   they compose with functional setState updates and stay trivially testable.
 */
 
-// A last.fm scrobble entry as it comes in the API response for a submission.
-type LastFmScrobbleResult = {
-  timestamp: number;
-  artist: { '#text': string };
-  track: { '#text': string };
-  album: { '#text': string };
-  ignoredMessage: { code: string; '#text': string };
+// A scrobble entry as it comes in the API response for a submission.
+type ScrobbleResult = {
+  timestamp: number; // unix seconds
+  artist: string;
+  track: string;
+  accepted: boolean;
+  ignoredReason?: string;
 };
 
 export function emptyHistory(): ScrobbleHistoryState {
@@ -80,7 +80,7 @@ export function markBatchPending(
 export function applyScrobbleResponse(
   state: ScrobbleHistoryState,
   scrobbleUUID: string,
-  scrobbles: LastFmScrobbleResult[]
+  scrobbles: ScrobbleResult[]
 ): ScrobbleHistoryState {
   if (!scrobbleUUID || !scrobbles) return state;
   const scrobblesToModify = state.list.filter((item) => item.scrobbleUUID === scrobbleUUID);
@@ -99,17 +99,16 @@ export function applyScrobbleResponse(
       return;
     }
 
-    const scrobbleWasRejected = parseInt(scrobble.ignoredMessage.code) !== 0;
-    const errorDescription = scrobbleWasRejected ? scrobble.ignoredMessage['#text'] || 'errors.lastfmRejected' : '';
+    const scrobbleWasRejected = !scrobble.accepted;
+    const errorDescription = scrobbleWasRejected ? scrobble.ignoredReason || 'errors.lastfmRejected' : '';
 
     scrobblesToModify[j] = {
       ...scrobblesToModify[j],
       status: scrobbleWasRejected ? 'error' : 'success',
       errorDescription,
       timestamp: new Date(scrobble.timestamp * 1000),
-      artist: scrobble.artist['#text'],
-      track: scrobble.track['#text'],
-      album: scrobble.album['#text'],
+      artist: scrobble.artist,
+      title: scrobble.track,
     } as Scrobble;
   });
 

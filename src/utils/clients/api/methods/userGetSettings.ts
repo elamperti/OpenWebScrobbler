@@ -3,5 +3,5 @@ import { settingsTransformer } from '../transformers/settings.transformer';
 
 export function userGetSettings() {
   // ToDo: debounce
-  return openscrobblerAPI.get('/settings.php').then(({ data }) => settingsTransformer(data));
+  return openscrobblerAPI.get('/settings').then(({ data }) => settingsTransformer(data?.settings));
 }

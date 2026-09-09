@@ -83,9 +83,11 @@ const viteConfig = ({ mode }) =>
       strictPort: true,
       clearScreen: false,
       proxy: {
+        // The API mounts its routes at the root, so /api is only a same-origin prefix here.
         '/api': {
-          target: 'http://localhost:3274/',
+          target: 'http://localhost:8787/',
           changeOrigin: true,
+          rewrite: (path) => path.replace(/^\/api/, ''),
         },
       },
     },

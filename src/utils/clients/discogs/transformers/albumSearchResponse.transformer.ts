@@ -1,13 +1,13 @@
+import { formatDiscogsAlbumId } from '../discogsId';
+
 import { PROVIDER_DISCOGS } from 'Constants';
 
-export function albumSearchTransformer(response: any) {
-  const results = response?.data?.results || [];
-
-  return results
+export function albumSearchTransformer(results: any) {
+  return (results ?? [])
     .map((album) => {
       return {
         artist: '', // It's part of the name, impossible to tell
-        discogsId: album.type === 'master' ? album.master_id.toString() : `release-${album.id}`,
+        discogsId: formatDiscogsAlbumId(album),
         name: album.title,
         source: PROVIDER_DISCOGS,
         url: `https://www.discogs.com/${album.type}/${album.id}`,

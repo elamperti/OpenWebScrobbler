@@ -1,5 +1,8 @@
 import axios from 'axios';
 
+import { attachResponseHandler } from './apiErrorHandler';
+import { getSessionToken } from './sessionToken';
+
 import { OPENSCROBBLER_API_URL } from 'Constants';
 
 export const openscrobblerAPI = axios.create({
@@ -7,19 +10,14 @@ export const openscrobblerAPI = axios.create({
   headers: {
     'OWS-Version': process.env.REACT_APP_VERSION || '',
   },
-  validateStatus: (statusCode: number) => {
-    if (statusCode === 503) return true;
-    return statusCode >= 200 && statusCode < 300;
-  },
 });
 
-openscrobblerAPI.interceptors.request.use(
-  (config) => {
-    const token = localStorage.getItem('token');
-    if (token) {
-      config.headers.Authorization = `Bearer ${token}`;
-    }
-    return config;
-  },
-  (error) => Promise.reject(error)
-);
+openscrobblerAPI.interceptors.request.use((config) => {
+  const token = getSessionToken();
+  if (token) {
+    config.headers.Authorization = `Bearer ${token}`;
+  }
+  return config;
+});
+
+attachResponseHandler(openscrobblerAPI);

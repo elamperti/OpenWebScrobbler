@@ -1,4 +1,4 @@
-import { expect, mockApi, mockLastfm, test } from '../support/test';
+import { expect, loginAs, mockApi, mockLastfm, test } from '../support/test';
 
 import type { Page } from '@playwright/test';
 
@@ -8,9 +8,10 @@ function friendScrobbles(page: Page) {
 
 test.describe('Scrobble user (results)', () => {
   test.beforeEach(async ({ page }) => {
-    await mockApi(page, 'user.php', 'api/v2/user/authenticated.json');
-    await mockApi(page, 'settings.php', 'api/v2/settings/authenticated.json');
-    await mockApi(page, 'scrobble.php', 'api/v2/scrobble/success.json', { method: 'POST' });
+    await loginAs(page);
+    await mockApi(page, 'user', 'api/v4/user/authenticated.json');
+    await mockApi(page, 'settings', 'api/v4/settings/authenticated.json');
+    await mockApi(page, 'lastfm/scrobble', 'api/v4/lastfm/scrobble-success.json', { method: 'POST' });
   });
 
   test.describe('Private user', () => {
@@ -51,7 +52,7 @@ test.describe('Scrobble user (results)', () => {
     test('resets scrobble button in list after changing pages', async ({ page }) => {
       await expect(friendScrobbles(page).first().locator('[data-cy="ScrobbleButton"]')).toContainText('Scrobble');
 
-      const scrobble = page.waitForResponse((response) => response.url().includes('/api/v2/scrobble.php'));
+      const scrobble = page.waitForResponse((response) => response.url().includes('/api/lastfm/scrobble'));
       await friendScrobbles(page).first().locator('[data-cy="ScrobbleButton"]').click();
       await scrobble;
       await expect(friendScrobbles(page).first().locator('[data-cy="ScrobbleButton"] svg')).toBeAttached();
@@ -66,7 +67,7 @@ test.describe('Scrobble user (results)', () => {
     test('should disable scrobbling for a song after clicking the scrobble button', async ({ page }) => {
       await expect(friendScrobbles(page).first().locator('[data-cy="ScrobbleButton"]')).toContainText('Scrobble');
 
-      const scrobble = page.waitForResponse((response) => response.url().includes('/api/v2/scrobble.php'));
+      const scrobble = page.waitForResponse((response) => response.url().includes('/api/lastfm/scrobble'));
       await friendScrobbles(page).first().locator('[data-cy="ScrobbleButton"]').click();
       await scrobble;
 
@@ -83,8 +84,11 @@ test.describe('Scrobble user (results)', () => {
       const items = friendScrobbles(page);
       const count = await items.count();
 
-      const scrobble = page.waitForResponse((response) => response.url().includes('/api/v2/scrobble.php'));
-      await items.nth(count - 2).locator('[data-cy="ScrobbleButton"]').click();
+      const scrobble = page.waitForResponse((response) => response.url().includes('/api/lastfm/scrobble'));
+      await items
+        .nth(count - 2)
+        .locator('[data-cy="ScrobbleButton"]')
+        .click();
       await scrobble;
 
       // The updated fixture prepends two newer tracks, so the scrobbled song

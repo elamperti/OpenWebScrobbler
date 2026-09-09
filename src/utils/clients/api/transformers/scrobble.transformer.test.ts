@@ -16,18 +16,18 @@ describe('prepareScrobbles', () => {
       },
     ];
 
-    const result = prepareScrobbles(input);
-
-    expect(result).toEqual({
-      artist: ['Olivia Rodrigo'],
-      track: ['good 4 u'],
-      album: ['SOUR'],
-      albumArtist: ['Hayley Williams'],
-      timestamp: [mockDate.toISOString()],
-    });
+    expect(prepareScrobbles(input)).toEqual([
+      {
+        artist: 'Olivia Rodrigo',
+        track: 'good 4 u',
+        album: 'SOUR',
+        albumArtist: 'Hayley Williams',
+        timestamp: mockDate.toISOString(),
+      },
+    ]);
   });
 
-  it('transforms multiple scrobbles correctly', () => {
+  it('keeps the submitted order', () => {
     const input: Partial<Scrobble>[] = [
       {
         artist: 'Taylor Swift',
@@ -45,34 +45,32 @@ describe('prepareScrobbles', () => {
       },
     ];
 
-    const result = prepareScrobbles(input);
-
-    expect(result).toEqual({
-      artist: ['Taylor Swift', 'Mitski'],
-      track: ['I Know Places', 'Francis Forever'],
-      album: ['1989', 'Bury Me at Makeout Creek'],
-      albumArtist: ['Taylor Swift', 'Mitski'],
-      timestamp: ['2025-05-17T12:00:00.000Z', '2025-05-17T12:00:01.000Z'],
-    });
+    expect(prepareScrobbles(input).map(({ track, timestamp }) => [track, timestamp])).toEqual([
+      ['I Know Places', '2025-05-17T12:00:00.000Z'],
+      ['Francis Forever', '2025-05-17T12:00:01.000Z'],
+    ]);
   });
 
-  it('handles missing optional fields', () => {
+  // The API rejects an empty `album`, so an album-less scrobble must not carry the key at all.
+  it('omits the optional fields instead of sending them empty', () => {
     const input: Partial<Scrobble>[] = [
       {
         artist: 'Olivia Rodrigo',
         title: 'good 4 u',
+        album: '',
+        albumArtist: '',
         timestamp: mockDate,
       },
     ];
 
-    const result = prepareScrobbles(input);
+    const [result] = prepareScrobbles(input);
 
+    expect(result).not.toHaveProperty('album');
+    expect(result).not.toHaveProperty('albumArtist');
     expect(result).toEqual({
-      artist: ['Olivia Rodrigo'],
-      track: ['good 4 u'],
-      album: [''],
-      albumArtist: [''],
-      timestamp: [mockDate.toISOString()],
+      artist: 'Olivia Rodrigo',
+      track: 'good 4 u',
+      timestamp: mockDate.toISOString(),
     });
   });
 });

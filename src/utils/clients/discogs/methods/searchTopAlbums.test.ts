@@ -1,17 +1,15 @@
-import { discogsAPI } from '../apiClient';
+import { openscrobblerAPI } from 'utils/clients/api/apiClient';
+
 import { searchTopAlbums } from './searchTopAlbums';
 
-vi.mock('../apiClient');
+vi.mock('utils/clients/api/apiClient', () => ({
+  openscrobblerAPI: { get: vi.fn().mockResolvedValue({ data: { releases: [] } }) },
+}));
 
 describe('Discogs client: `searchTopAlbums` method', () => {
   it('calls the API with the given Discogs id', async () => {
     await searchTopAlbums('1');
 
-    expect(discogsAPI.get).toHaveBeenCalledWith('', {
-      params: {
-        method: 'artist.getTopAlbums',
-        artist_id: '1',
-      },
-    });
+    expect(openscrobblerAPI.get).toHaveBeenCalledWith('/discogs/artist/1/albums');
   });
 });

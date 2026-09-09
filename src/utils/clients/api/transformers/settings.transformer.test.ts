@@ -15,17 +15,19 @@ describe('settingsTransformer', () => {
 
   it('transforms provided settings correctly', () => {
     const raw = {
-      lang: 'es',
+      lang: 'pt-BR',
       use12Hours: true,
       catchPaste: false,
       showTrackNumbers: true,
-      activeSubscription: true,
+      hasActiveSubscription: true,
       keepOriginalTimestamp: false,
       patreonId: '12345',
+      dataProvider: 'discogs',
+      beta: false,
     };
 
     expect(settingsTransformer(raw)).toEqual({
-      lang: 'es',
+      lang: 'pt-BR',
       use12Hours: true,
       catchPaste: false,
       showTrackNumbers: true,
@@ -33,5 +35,9 @@ describe('settingsTransformer', () => {
       keepOriginalTimestamp: false,
       patreonId: '12345',
     });
+  });
+
+  it('reads an unlinked Patreon account as an empty id', () => {
+    expect(settingsTransformer({ patreonId: null }).patreonId).toBe('');
   });
 });

@@ -1,14 +1,14 @@
-import { discogsAPI } from '../apiClient';
+import { openscrobblerAPI } from 'utils/clients/api/apiClient';
+
 import { artistsSearchTransformer } from '../transformers/artistsSearchResponse.transformer';
 
 export async function searchArtists(artistName: string) {
-  const response = await discogsAPI.get('', {
+  const { data } = await openscrobblerAPI.get('/discogs/search', {
     params: {
-      method: 'artist.search',
       type: 'artist',
       q: artistName.toLowerCase(),
     },
   });
 
-  return artistsSearchTransformer(response);
+  return artistsSearchTransformer(data?.results);
 }

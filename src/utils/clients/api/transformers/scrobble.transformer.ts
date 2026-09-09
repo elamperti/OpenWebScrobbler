@@ -1,22 +1,32 @@
 import type { Scrobble } from 'utils/types/scrobble';
 
-export function prepareScrobbles(scrobbles: Partial<Scrobble>[]) {
-  const output = {
-    artist: [],
-    track: [],
-    album: [],
-    albumArtist: [],
-    timestamp: [],
-  };
+export type ScrobbleRequestTrack = {
+  artist: string;
+  track: string;
+  album?: string;
+  albumArtist?: string;
+  timestamp: string;
+};
 
-  // Transform content for OWS API
-  for (const scrobble of scrobbles) {
-    output.timestamp.push(new Date(scrobble.timestamp).toISOString());
-    output.artist.push(scrobble.artist);
-    output.track.push(scrobble.title);
-    output.album.push(scrobble.album || '');
-    output.albumArtist.push(scrobble.albumArtist || '');
-  }
+/*
+  Builds the request payload. Optional fields are omitted when empty rather than
+  sent as empty strings, which the API rejects outright.
+ */
+export function prepareScrobbles(scrobbles: Partial<Scrobble>[]): ScrobbleRequestTrack[] {
+  return scrobbles.map((scrobble) => {
+    const track: ScrobbleRequestTrack = {
+      artist: scrobble.artist,
+      track: scrobble.title,
+      timestamp: new Date(scrobble.timestamp).toISOString(),
+    };
 
-  return output;
+    if (scrobble.album) {
+      track.album = scrobble.album;
+    }
+    if (scrobble.albumArtist) {
+      track.albumArtist = scrobble.albumArtist;
+    }
+
+    return track;
+  });
 }

@@ -1,0 +1,14 @@
+{
+  "success": true,
+  "settings": {
+    "catchPaste": true,
+    "use12Hours": false,
+    "keepOriginalTimestamp": true,
+    "showTrackNumbers": false,
+    "lang": "auto",
+    "dataProvider": "lastfm",
+    "hasActiveSubscription": false,
+    "patreonId": null,
+    "beta": false
+  }
+}

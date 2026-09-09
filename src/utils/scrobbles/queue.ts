@@ -2,7 +2,6 @@ import { debounce } from 'lodash-es';
 import shortid from 'shortid';
 
 import { scrobble as submitScrobbles } from 'utils/clients/api/methods/scrobble';
-import { castArray } from 'utils/common';
 
 import { applyScrobbleResponse, markBatchError, markBatchPending, selectBatch } from './history';
 
@@ -50,26 +49,30 @@ export function createScrobbleQueue({
     const ids = batch.map(({ id }) => id);
     update((state) => markBatchPending(state, ids, scrobbleUUID));
 
-    submit(batch, scrobbleUUID, getCaptchaToken())
+    submit(batch, getCaptchaToken())
       .then((response) => {
-        const scrobbles = response?.data?.scrobbles;
-        if (scrobbles?.['@attr']) {
-          update((state) => applyScrobbleResponse(state, scrobbleUUID, castArray(scrobbles.scrobble)));
+        const data = response?.data;
+        // Scrobbling is the one call a wrong answer cannot be recovered from, so
+        // results are only applied on an explicit success.
+        if (data?.success === true && Array.isArray(data.tracks)) {
+          update((state) => applyScrobbleResponse(state, scrobbleUUID, data.tracks));
         } else {
           if (process.env.NODE_ENV === 'development') {
             // eslint-disable-next-line no-console
-            console.error('Unexpected scrobble response', response?.data);
+            console.error('Unexpected scrobble response', data);
           }
           update((state) =>
             markBatchError(state, scrobbleUUID, {
               status: 'error',
-              errorMessage: response?.data?.message,
+              errorMessage: data?.error?.message,
               errorDescription: 'errors.unexpectedResponse',
             })
           );
         }
       })
       .catch(() => {
+        // Never retried: a timeout means the API stopped waiting, not that the
+        // scrobble did not happen, and resending it would duplicate the play.
         update((state) =>
           markBatchError(state, scrobbleUUID, {
             status: 'error',

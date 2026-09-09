@@ -4,21 +4,18 @@ import { PROVIDER_DISCOGS } from 'Constants';
 
 describe('Discogs transformer: album search', () => {
   it('formats the results', () => {
-    const results = albumSearchTransformer({
-      data: {
-        results: [
-          {
-            type: 'master',
-            id: 1,
-            master_id: 2,
-            title: 'title',
-            year: 2022,
-            thumb: 'https://example.com/thumb',
-            cover_image: 'https://example.com/cover',
-          },
-        ],
+    const results = albumSearchTransformer([
+      {
+        type: 'master',
+        id: 1,
+        master_id: 2,
+        title: 'title',
+        year: '2022',
+        thumb: 'https://example.com/thumb',
+        cover_image: 'https://example.com/cover',
+        uri: '/title/master/1',
       },
-    });
+    ]);
 
     expect(results).toEqual([
       {
@@ -33,29 +30,26 @@ describe('Discogs transformer: album search', () => {
         },
         discogsId: '2',
         name: 'title',
-        releasedate: 2022,
+        releasedate: '2022',
         url: 'https://www.discogs.com/master/1',
         source: PROVIDER_DISCOGS,
       },
     ]);
   });
 
+  // The identifier is a route parameter, so both forms have to keep resolving.
   it('composes a `discogsId` based on the album type', () => {
-    const results = albumSearchTransformer({
-      data: {
-        results: [
-          {
-            type: 'release',
-            id: 1,
-            master_id: 2,
-            title: 'title',
-            year: 2022,
-            thumb: 'https://example.com/thumb',
-            cover_image: 'https://example.com/cover',
-          },
-        ],
+    const results = albumSearchTransformer([
+      {
+        type: 'release',
+        id: 1,
+        master_id: 2,
+        title: 'title',
+        year: '2022',
+        thumb: 'https://example.com/thumb',
+        cover_image: 'https://example.com/cover',
       },
-    });
+    ]);
 
     expect(results).toEqual([
       expect.objectContaining({
@@ -65,37 +59,30 @@ describe('Discogs transformer: album search', () => {
   });
 
   it('filters out releases with no artist or Discogs id', () => {
-    const results = albumSearchTransformer({
-      data: {
-        results: [
-          {
-            type: 'master',
-            master_id: '',
-            title: 'title',
-            year: 2022,
-          },
-        ],
+    const results = albumSearchTransformer([
+      {
+        type: 'master',
+        master_id: '',
+        title: 'title',
+        year: '2022',
       },
-    });
+    ]);
 
     expect(results.length).toBe(0);
   });
 
   it('only returns a valid release year', () => {
-    const results = albumSearchTransformer({
-      data: {
-        results: [
-          {
-            type: 'master',
-            master_id: 2,
-            title: 'title',
-            year: 0,
-            thumb: 'https://example.com/thumb',
-            cover_image: 'https://example.com/cover',
-          },
-        ],
+    const results = albumSearchTransformer([
+      {
+        type: 'master',
+        id: 1,
+        master_id: 2,
+        title: 'title',
+        year: null,
+        thumb: 'https://example.com/thumb',
+        cover_image: 'https://example.com/cover',
       },
-    });
+    ]);
 
     expect(results[0].releasedate).toBeUndefined();
   });

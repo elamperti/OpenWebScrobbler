@@ -100,10 +100,9 @@ describe('markBatchPending', () => {
 describe('applyScrobbleResponse', () => {
   const accepted = {
     timestamp: 1751725920,
-    artist: { '#text': 'Fleetwood Mac' },
-    track: { '#text': 'Dreams' },
-    album: { '#text': 'Rumours' },
-    ignoredMessage: { code: '0', '#text': '' },
+    artist: 'Fleetwood Mac',
+    track: 'Dreams',
+    accepted: true,
   };
 
   it('marks accepted scrobbles as success', () => {
@@ -115,6 +114,14 @@ describe('applyScrobbleResponse', () => {
     expect(state.list[0].timestamp).toEqual(new Date(1751725920 * 1000));
   });
 
+  it('applies the title last.fm corrected', () => {
+    const list = [buildScrobble({ id: 'a', title: 'dreams', status: 'pending', scrobbleUUID: 'uuid-1', setIndex: 0 })];
+
+    const state = applyScrobbleResponse(stateWith(list), 'uuid-1', [accepted]);
+
+    expect(state.list[0].title).toBe('Dreams');
+  });
+
   it('flags scrobbles rejected by last.fm per track', () => {
     const list = [
       buildScrobble({ id: 'a', status: 'pending', scrobbleUUID: 'uuid-1', setIndex: 0 }),
@@ -123,12 +130,34 @@ describe('applyScrobbleResponse', () => {
 
     const state = applyScrobbleResponse(stateWith(list), 'uuid-1', [
       accepted,
-      { ...accepted, ignoredMessage: { code: '1', '#text': 'Artist was ignored' } },
+      { ...accepted, accepted: false, ignoredReason: 'Artist was ignored' },
     ]);
 
     expect(state.list[0].status).toBe('success');
     expect(state.list[1].status).toBe('error');
     expect(state.list[1].errorDescription).toBe('Artist was ignored');
+  });
+
+  it('falls back to a generic reason when none was given', () => {
+    const list = [buildScrobble({ id: 'a', status: 'pending', scrobbleUUID: 'uuid-1', setIndex: 0 })];
+
+    const state = applyScrobbleResponse(stateWith(list), 'uuid-1', [{ ...accepted, accepted: false }]);
+
+    expect(state.list[0].errorDescription).toBe('errors.lastfmRejected');
+  });
+
+  // Nothing is echoed back to match on, so the batch key plus the position within
+  // it is the only pairing available while several batches are in flight.
+  it('only touches the batch it was given', () => {
+    const list = [
+      buildScrobble({ id: 'a', status: 'pending', scrobbleUUID: 'uuid-1', setIndex: 0 }),
+      buildScrobble({ id: 'b', status: 'pending', scrobbleUUID: 'uuid-2', setIndex: 0 }),
+    ];
+
+    const state = applyScrobbleResponse(stateWith(list), 'uuid-2', [{ ...accepted, accepted: false }]);
+
+    expect(state.list[0].status).toBe('pending');
+    expect(state.list[1].status).toBe('error');
   });
 });
 

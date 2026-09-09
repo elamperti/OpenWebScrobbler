@@ -4,7 +4,7 @@ import { PROVIDER_DISCOGS } from 'Constants';
 
 describe('Discogs transformer: album info', () => {
   it('returns an empty album if there was a problem retrieving it', () => {
-    const results = albumGetInfoTransformer({ data: { message: 'Error ' } });
+    const results = albumGetInfoTransformer(undefined);
 
     expect(results).toEqual({
       artist: '',
@@ -23,16 +23,14 @@ describe('Discogs transformer: album info', () => {
   describe('Image formatting', () => {
     it('uses the primary image if exists', () => {
       const results = albumGetInfoTransformer({
-        data: {
-          images: [
-            {
-              type: 'primary',
-              width: 200,
-              uri150: 'https://example.com/thumb',
-              resource_url: 'https://example.com/cover',
-            },
-          ],
-        },
+        images: [
+          {
+            type: 'primary',
+            width: 200,
+            uri150: 'https://example.com/thumb',
+            resource_url: 'https://example.com/cover',
+          },
+        ],
       });
 
       expect(results).toEqual(
@@ -51,16 +49,14 @@ describe('Discogs transformer: album info', () => {
 
     it('uses the secondary image in absence of the primary', () => {
       const results = albumGetInfoTransformer({
-        data: {
-          images: [
-            {
-              type: 'secondary',
-              width: 200,
-              uri150: 'https://example.com/thumb',
-              resource_url: 'https://example.com/cover',
-            },
-          ],
-        },
+        images: [
+          {
+            type: 'secondary',
+            width: 200,
+            uri150: 'https://example.com/thumb',
+            resource_url: 'https://example.com/cover',
+          },
+        ],
       });
 
       expect(results).toEqual(
@@ -79,9 +75,7 @@ describe('Discogs transformer: album info', () => {
 
     it('returns null in case of no images', () => {
       const results = albumGetInfoTransformer({
-        data: {
-          images: [],
-        },
+        images: [],
       });
 
       expect(results).toEqual(
@@ -95,15 +89,13 @@ describe('Discogs transformer: album info', () => {
 
   it('formats the album info', () => {
     const results = albumGetInfoTransformer({
-      data: {
-        title: 'title',
-        artists: [
-          {
-            name: 'artist',
-          },
-        ],
-        year: '2021',
-      },
+      title: 'title',
+      artists: [
+        {
+          name: 'artist',
+        },
+      ],
+      year: '2021',
     });
 
     expect(results).toEqual({
@@ -122,15 +114,13 @@ describe('Discogs transformer: album info', () => {
 
   it('sanitizes the artist name', () => {
     const results = albumGetInfoTransformer({
-      data: {
-        title: 'title',
-        artists: [
-          {
-            name: 'artist (123)',
-          },
-        ],
-        year: '2021',
-      },
+      title: 'title',
+      artists: [
+        {
+          name: 'artist (123)',
+        },
+      ],
+      year: '2021',
     });
 
     expect(results).toEqual(
@@ -142,15 +132,13 @@ describe('Discogs transformer: album info', () => {
 
   it("replaces artist 'Various' with 'Various artists'", () => {
     const results = albumGetInfoTransformer({
-      data: {
-        title: 'title',
-        artists: [
-          {
-            name: 'Various (123)',
-          },
-        ],
-        year: '2021',
-      },
+      title: 'title',
+      artists: [
+        {
+          name: 'Various (123)',
+        },
+      ],
+      year: '2021',
     });
 
     expect(results).toEqual(
@@ -162,15 +150,13 @@ describe('Discogs transformer: album info', () => {
 
   it('only returns a valid release year', () => {
     const results = albumGetInfoTransformer({
-      data: {
-        title: 'title',
-        artists: [
-          {
-            name: 'artist',
-          },
-        ],
-        year: '0',
-      },
+      title: 'title',
+      artists: [
+        {
+          name: 'artist',
+        },
+      ],
+      year: '0',
     });
 
     expect(results.releasedate).toBeUndefined();

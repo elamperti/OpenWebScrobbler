@@ -1,0 +1,8 @@
+{
+  "success": false,
+  "error": {
+    "statusCode": 401,
+    "code": "TOKEN_EXPIRED",
+    "message": "Session expired, please log in again"
+  }
+}

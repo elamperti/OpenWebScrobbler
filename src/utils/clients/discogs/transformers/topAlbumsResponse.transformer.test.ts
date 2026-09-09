@@ -4,22 +4,19 @@ import { PROVIDER_DISCOGS } from 'Constants';
 
 describe('Discogs transformer: top albums', () => {
   it('formats the results', () => {
-    const results = topAlbumsTransformer({
-      data: {
-        releases: [
-          {
-            master_id: '1',
-            artist: 'artist',
-            type: 'master',
-            title: 'title',
-            year: '2022',
-            resource_url: 'https://example.com/resource',
-            thumb: 'https://example.com/thumb',
-            cover_image: 'https://example.com/cover',
-          },
-        ],
+    const results = topAlbumsTransformer([
+      {
+        id: '1',
+        master_id: '1',
+        artist: 'artist',
+        type: 'master',
+        title: 'title',
+        year: '2022',
+        resource_url: 'https://example.com/resource',
+        thumb: 'https://example.com/thumb',
+        cover_image: 'https://example.com/cover',
       },
-    });
+    ]);
 
     expect(results).toEqual([
       {
@@ -42,22 +39,18 @@ describe('Discogs transformer: top albums', () => {
   });
 
   it('sanitizes artist name', () => {
-    const results = topAlbumsTransformer({
-      data: {
-        releases: [
-          {
-            master_id: '1',
-            artist: 'artist (9999)',
-            type: 'master',
-            title: 'title',
-            year: '2022',
-            resource_url: 'https://example.com/resource',
-            thumb: 'https://example.com/thumb',
-            cover_image: 'https://example.com/cover',
-          },
-        ],
+    const results = topAlbumsTransformer([
+      {
+        master_id: '1',
+        artist: 'artist (9999)',
+        type: 'master',
+        title: 'title',
+        year: '2022',
+        resource_url: 'https://example.com/resource',
+        thumb: 'https://example.com/thumb',
+        cover_image: 'https://example.com/cover',
       },
-    });
+    ]);
 
     expect(results).toEqual([
       expect.objectContaining({
@@ -67,22 +60,18 @@ describe('Discogs transformer: top albums', () => {
   });
 
   it('uses the album id in absence of master_id', () => {
-    const results = topAlbumsTransformer({
-      data: {
-        releases: [
-          {
-            id: '2',
-            artist: 'artist',
-            type: 'master',
-            title: 'title',
-            year: '2022',
-            resource_url: 'https://example.com/resource',
-            thumb: 'https://example.com/thumb',
-            cover_image: 'https://example.com/cover',
-          },
-        ],
+    const results = topAlbumsTransformer([
+      {
+        id: '2',
+        artist: 'artist',
+        type: 'master',
+        title: 'title',
+        year: '2022',
+        resource_url: 'https://example.com/resource',
+        thumb: 'https://example.com/thumb',
+        cover_image: 'https://example.com/cover',
       },
-    });
+    ]);
 
     expect(results).toEqual([
       expect.objectContaining({
@@ -91,23 +80,21 @@ describe('Discogs transformer: top albums', () => {
     ]);
   });
 
+  // A release on this endpoint has no master to point at, so it keeps its own id.
   it('sets `discogsId` based on the album type', () => {
-    const results = topAlbumsTransformer({
-      data: {
-        releases: [
-          {
-            master_id: '1',
-            artist: 'artist',
-            type: 'release',
-            title: 'title',
-            year: '2022',
-            resource_url: 'https://example.com/resource',
-            thumb: 'https://example.com/thumb',
-            cover_image: 'https://example.com/cover',
-          },
-        ],
+    const results = topAlbumsTransformer([
+      {
+        id: '1',
+        master_id: null,
+        artist: 'artist',
+        type: 'release',
+        title: 'title',
+        year: '2022',
+        resource_url: 'https://example.com/resource',
+        thumb: 'https://example.com/thumb',
+        cover_image: 'https://example.com/cover',
       },
-    });
+    ]);
 
     expect(results).toEqual([
       expect.objectContaining({
@@ -116,21 +103,32 @@ describe('Discogs transformer: top albums', () => {
     ]);
   });
 
-  it.skip('filters out releases with no artist or discogsId', () => {
-    // FIXME: Bug: in this case the discogsId becomes 'undefined' (string)
-    const results = topAlbumsTransformer({
-      data: {
-        releases: [
-          {
-            master_id: '',
-            artist: '',
-            type: 'master',
-            title: 'title',
-            year: '2022',
-          },
-        ],
+  it('keeps the small cover when there is no large one', () => {
+    const results = topAlbumsTransformer([
+      {
+        id: '1',
+        master_id: '1',
+        artist: 'artist',
+        type: 'master',
+        title: 'title',
+        thumb: 'https://example.com/thumb',
+        cover_image: null,
       },
-    });
+    ]);
+
+    expect(results[0].cover).toEqual({ sm: 'https://example.com/thumb', lg: '' });
+  });
+
+  it('filters out releases with no artist or discogsId', () => {
+    const results = topAlbumsTransformer([
+      {
+        master_id: '',
+        artist: '',
+        type: 'master',
+        title: 'title',
+        year: '2022',
+      },
+    ]);
 
     expect(results.length).toBe(0);
   });

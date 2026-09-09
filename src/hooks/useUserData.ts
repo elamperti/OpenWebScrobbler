@@ -26,19 +26,28 @@ export type UseUserDataResult = {
 export type UseUserDataHook = () => UseUserDataResult;
 
 export const useUserData: UseUserDataHook = () => {
-  const [storedUserData, updateStoredUserData] = useLocalStorage('user', emptyUser);
+  const [storedUserData, updateStoredUserData, clearStoredUserData] = useLocalStorage('userProfile', emptyUser);
   const growthbook = useGrowthBook();
   const { data, isLoading, isFetching, isSuccess, isStale, isError } = useQuery({
     queryKey: ['user', 'self'],
     queryFn: () =>
       userGetProfile().then((data) => {
-        updateStoredUserData(data);
+        // There is nothing worth keeping about a visitor, and storing it would
+        // put the profile back right after a logout cleared it.
+        if (data.isLoggedIn) {
+          updateStoredUserData(data);
+        } else {
+          clearStoredUserData();
+        }
         return data;
       }),
-    staleTime: 1000 * 60 * 2, // minutes
-    refetchOnWindowFocus: true,
+    // Every read is a live Last.fm call, uncached and uncoalesced, so this stays low-traffic.
+    staleTime: 1000 * 60 * 15, // minutes
     placeholderData: storedUserData,
   });
+  // placeholderData only covers the pending state: once the query errors the data
+  // is gone, and consumers reading `user.name` would crash on a failing API.
+  const profile = data ?? storedUserData ?? emptyUser;
   const [hashedUserId, setHashedUserId] = useState(null);
 
   useEffect(() => {
@@ -50,11 +59,6 @@ export const useUserData: UseUserDataHook = () => {
         });
         saveToLocalStorage('hashedUID', hash);
       });
-    }
-
-    // JWT
-    if (isSuccess && data?.token) {
-      saveToLocalStorage('token', data.token);
     }
   }, [isSuccess, data]);
 
@@ -70,8 +74,8 @@ export const useUserData: UseUserDataHook = () => {
   }, [growthbook?.ready, hashedUserId]);
 
   return {
-    user: data?.user,
-    isLoggedIn: isLoading ? false : data?.isLoggedIn,
+    user: profile.user,
+    isLoggedIn: isLoading ? false : profile.isLoggedIn,
     isLoading,
     isError,
     isFetching,

@@ -1,0 +1,17 @@
+{
+  "success": true,
+  "user": {
+    "name": "cypress",
+    "playcount": "721",
+    "registered": "2015-02-27T01:41:05.000Z",
+    "url": "https://www.last.fm/user/cypress",
+    "image": [
+      "https://lastfm.freetls.fastly.net/i/u/34s/3f5ce28d50075b4692e9ae5aa98182cd.png",
+      "https://lastfm.freetls.fastly.net/i/u/64s/3f5ce28d50075b4692e9ae5aa98182cd.png",
+      "https://lastfm.freetls.fastly.net/i/u/174s/3f5ce28d50075b4692e9ae5aa98182cd.png",
+      "https://lastfm.freetls.fastly.net/i/u/300x300/3f5ce28d50075b4692e9ae5aa98182cd.png"
+    ],
+    "uuid": "0f6fbb0e-9e8a-4d0c-9a15-3f8b1d6c7e21",
+    "hasActiveSubscription": false
+  }
+}

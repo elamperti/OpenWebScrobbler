@@ -1,10 +1,20 @@
-import { expect, fulfillWithFixture, gate, mockApi, mockLastfm, test } from '../support/test';
+import {
+  expect,
+  fulfillWithFixture,
+  gate,
+  loginAs,
+  mockApi,
+  mockLastfm,
+  openscrobblerApi,
+  test,
+} from '../support/test';
 
 test.describe('Scrobble song (form)', () => {
   test.beforeEach(async ({ page }) => {
-    await mockApi(page, 'user.php', 'api/v2/user/authenticated.json');
-    await mockApi(page, 'settings.php', 'api/v2/settings/authenticated.json');
-    await mockApi(page, 'scrobble.php', 'api/v2/scrobble/success.json', { method: 'POST' });
+    await loginAs(page);
+    await mockApi(page, 'user', 'api/v4/user/authenticated.json');
+    await mockApi(page, 'settings', 'api/v4/settings/authenticated.json');
+    await mockApi(page, 'lastfm/scrobble', 'api/v4/lastfm/scrobble-success.json', { method: 'POST' });
     await mockLastfm(page, 'user.getRecentTracks', 'lastfm/user/getRecentTracks.chairmandore.json');
 
     await page.goto('/scrobble/song');
@@ -24,9 +34,9 @@ test.describe('Scrobble song (form)', () => {
   // re-enable once the loading gate is restored.
   test.fixme('hides the song form while user data is loading', async ({ page }) => {
     const userGate = gate();
-    await page.route('**/api/v2/user.php', async (route) => {
+    await page.route(openscrobblerApi('user'), async (route) => {
       await userGate.released;
-      await fulfillWithFixture(route, 'api/v2/user/authenticated.json');
+      await fulfillWithFixture(route, 'api/v4/user/authenticated.json');
     });
     await page.goto('/scrobble/song'); // Reload the page to trigger the gated route
 
@@ -83,7 +93,7 @@ test.describe('Scrobble song (form)', () => {
     });
 
     test('clears the form after submission', async ({ page }) => {
-      const scrobble = page.waitForResponse((response) => response.url().includes('/api/v2/scrobble.php'));
+      const scrobble = page.waitForResponse((response) => response.url().includes('/api/lastfm/scrobble'));
       await page.getByTestId('scrobble-button').click();
       await scrobble;
 
@@ -99,7 +109,7 @@ test.describe('Scrobble song (form)', () => {
       // Indirectly wait for activation
       await expect(page.getByTestId('SongForm-artist-lock').locator('svg')).toHaveClass(/active/);
 
-      const scrobble = page.waitForResponse((response) => response.url().includes('/api/v2/scrobble.php'));
+      const scrobble = page.waitForResponse((response) => response.url().includes('/api/lastfm/scrobble'));
       await page.getByTestId('scrobble-button').click();
       await scrobble;
 
@@ -113,7 +123,7 @@ test.describe('Scrobble song (form)', () => {
       // Indirectly wait for activation
       await expect(page.getByTestId('SongForm-album-lock').locator('svg')).toHaveClass(/active/);
 
-      const scrobble = page.waitForResponse((response) => response.url().includes('/api/v2/scrobble.php'));
+      const scrobble = page.waitForResponse((response) => response.url().includes('/api/lastfm/scrobble'));
       await page.getByTestId('scrobble-button').click();
       await scrobble;
 
@@ -130,7 +140,7 @@ test.describe('Scrobble song (form)', () => {
       await page.getByTestId('SongForm-album').fill('AM');
       await page.getByTestId('SongForm-albumArtist').fill('Other');
 
-      const scrobble = page.waitForResponse((response) => response.url().includes('/api/v2/scrobble.php'));
+      const scrobble = page.waitForResponse((response) => response.url().includes('/api/lastfm/scrobble'));
       await page.getByTestId('scrobble-button').click();
       await scrobble;
 

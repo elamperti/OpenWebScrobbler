@@ -2,10 +2,8 @@ import { sanitizeArtistName } from './common/sanitizeArtistName';
 
 import type { Artist } from 'utils/types/artist';
 
-export function artistsSearchTransformer(raw: any): Artist[] {
-  const results = raw?.data?.results || [];
-
-  return results.map((artist: any) => ({
+export function artistsSearchTransformer(results: any): Artist[] {
+  return (results ?? []).map((artist: any) => ({
     name: sanitizeArtistName(artist.title),
     discogsId: artist.id,
     url: artist.uri ? `https://www.discogs.com${artist.uri}` : null,

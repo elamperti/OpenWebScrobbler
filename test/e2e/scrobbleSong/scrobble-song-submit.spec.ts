@@ -1,6 +1,4 @@
-import qs from 'qs';
-
-import { expect, mockApi, test } from '../support/test';
+import { expect, lastfmApi, loginAs, mockApi, test } from '../support/test';
 
 import type { Page } from '@playwright/test';
 
@@ -8,18 +6,19 @@ const scrobblingBaseDate = Date.UTC(2023, 5, 30, 23, 59, 4, 123);
 
 async function submitAndParseScrobble(page: Page) {
   const scrobbleRequest = page.waitForRequest(
-    (request) => request.url().includes('/api/v2/scrobble.php') && request.method() === 'POST'
+    (request) => request.url().includes('/api/lastfm/scrobble') && request.method() === 'POST'
   );
   await page.getByTestId('scrobble-button').click();
   const request = await scrobbleRequest;
-  return qs.parse(request.postData() ?? '');
+  return request.postDataJSON();
 }
 
 test.describe('Scrobble song (scrobbling)', () => {
   test.beforeEach(async ({ page }) => {
-    await mockApi(page, 'user.php', 'api/v2/user/authenticated.json');
-    await mockApi(page, 'settings.php', 'api/v2/settings/authenticated.json');
-    await mockApi(page, 'scrobble.php', 'api/v2/scrobble/success.json', { method: 'POST' });
+    await loginAs(page);
+    await mockApi(page, 'user', 'api/v4/user/authenticated.json');
+    await mockApi(page, 'settings', 'api/v4/settings/authenticated.json');
+    await mockApi(page, 'lastfm/scrobble', 'api/v4/lastfm/scrobble-success.json', { method: 'POST' });
 
     await page.clock.setFixedTime(new Date(scrobblingBaseDate));
 
@@ -35,13 +34,34 @@ test.describe('Scrobble song (scrobbling)', () => {
   test('submits the expected data', async ({ page }) => {
     const body = await submitAndParseScrobble(page);
 
-    expect(body).toMatchObject({
-      artist: ['Arctic Monkeys'],
-      track: ['Arabella'],
-      album: ['AM'],
-      albumArtist: ['Other'],
-      timestamp: ['2023-06-30T23:59:04.123Z'],
-    });
+    expect(body.tracks).toEqual([
+      {
+        artist: 'Arctic Monkeys',
+        track: 'Arabella',
+        album: 'AM',
+        albumArtist: 'Other',
+        timestamp: '2023-06-30T23:59:04.123Z',
+      },
+    ]);
+  });
+
+  // An empty album is rejected outright, so the key has to be left out instead.
+  test('leaves out the album fields when they are empty', async ({ page }) => {
+    // Without an album the cover is looked up from the track instead
+    await page.route(lastfmApi('track.getInfo'), (route) => route.fulfill({ json: {} }));
+
+    await page.getByTestId('SongForm-album').clear();
+    await page.getByTestId('SongForm-albumArtist').clear();
+
+    const body = await submitAndParseScrobble(page);
+
+    expect(body.tracks).toEqual([
+      {
+        artist: 'Arctic Monkeys',
+        track: 'Arabella',
+        timestamp: '2023-06-30T23:59:04.123Z',
+      },
+    ]);
   });
 
   test('submits a different time when the user changes it', async ({ page }) => {
@@ -50,7 +70,7 @@ test.describe('Scrobble song (scrobbling)', () => {
 
     const body = await submitAndParseScrobble(page);
 
-    expect(body).toMatchObject({ timestamp: ['2023-07-01T07:20:45.000Z'] });
+    expect(body.tracks[0]).toMatchObject({ timestamp: '2023-07-01T07:20:45.000Z' });
   });
 
   test('submits a different date when the user changes it', async ({ page }) => {
@@ -66,6 +86,6 @@ test.describe('Scrobble song (scrobbling)', () => {
 
     const body = await submitAndParseScrobble(page);
 
-    expect(body).toMatchObject({ timestamp: ['2023-06-28T07:20:45.000Z'] });
+    expect(body.tracks[0]).toMatchObject({ timestamp: '2023-06-28T07:20:45.000Z' });
   });
 });

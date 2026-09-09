@@ -20,7 +20,7 @@ export type CallbackViewProps = {
   userStep: StepState;
   settingsStep: StepState;
   // Present only when Last.fm rejected the token; renders the code/details block.
-  validationError?: { code?: number; message?: string };
+  validationError?: { code?: string | number; message?: string };
   // Set for the generic "unexpected error" case (user or settings fetch failed).
   showGenericError?: boolean;
   showTryAgain?: boolean;

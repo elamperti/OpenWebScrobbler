@@ -1,17 +1,22 @@
-import { discogsApi, expect, fulfillWithFixture, mockApi, mockLastfm, test } from '../support/test';
+import { expect, fulfillWithFixture, loginAs, mockApi, mockLastfm, openscrobblerApi, test } from '../support/test';
 
 test.describe('Scrobble album data source (SRP)', () => {
   test.beforeEach(async ({ page }) => {
-    await mockApi(page, 'user.php', 'api/v2/user/authenticated.json');
-    await mockApi(page, 'settings.php', 'api/v2/settings/authenticated.json');
+    await loginAs(page);
+    await mockApi(page, 'user', 'api/v4/user/authenticated.json');
+    await mockApi(page, 'settings', 'api/v4/settings/authenticated.json');
 
     // set up both searches to test switching
 
-    await page.route(discogsApi('artist.search', { type: 'artist' }), (route) =>
-      fulfillWithFixture(route, 'api/v2/discogs/artist.search.meteora.json')
+    await page.route(openscrobblerApi('discogs/search', { type: 'artist' }), (route) =>
+      fulfillWithFixture(route, 'api/v4/discogs/search.artists.meteora.json')
     );
-    await page.route(discogsApi('album.search', { type: 'master' }), (route) =>
-      fulfillWithFixture(route, 'api/v2/discogs/album.search.meteora.json')
+    await page.route(openscrobblerApi('discogs/search', { type: 'master' }), (route) =>
+      fulfillWithFixture(route, 'api/v4/discogs/search.albums.meteora.json')
+    );
+    await page.route(
+      (url) => url.pathname.startsWith('/api/discogs/album/'),
+      (route) => fulfillWithFixture(route, 'api/v4/discogs/album.meteora.json')
     );
 
     await mockLastfm(page, 'artist.search', 'lastfm/artist/search.meteora.json');

@@ -6,7 +6,7 @@ export function settingsTransformer(settings: any = {}): Settings {
     use12Hours: !!(settings?.use12Hours ?? false),
     catchPaste: !!(settings?.catchPaste ?? true),
     showTrackNumbers: !!(settings?.showTrackNumbers ?? false),
-    hasActiveSubscription: !!(settings?.activeSubscription ?? false),
+    hasActiveSubscription: !!(settings?.hasActiveSubscription ?? false),
     keepOriginalTimestamp: !!(settings?.keepOriginalTimestamp ?? true),
     patreonId: settings?.patreonId ?? '',
   };

@@ -18,6 +18,8 @@ import './DateTimePicker.css';
 
 import Icon from './Icon';
 
+import type { PropsWithChildren } from 'react';
+
 interface DateTimePickerProps {
   className?: string;
   onChange: (timestamp: Date) => void;
@@ -116,7 +118,7 @@ export default function DateTimePicker({ className = '', onChange, value }: Date
           disabled={{ before: minDate, after: maxDate }}
           footer={t('lastfmWillRejectOldTimestamps')}
           components={{
-            Footer: ({ children }) => (
+            Footer: ({ children }: PropsWithChildren) => (
               <div className="text-info bg-info/10 rounded-md w-0 min-w-full mt-2 p-2 px-4 text-xs flex items-start gap-2">
                 <Icon icon="lightbulb" className="mt-0.5 shrink-0" />
                 <span>{children}</span>

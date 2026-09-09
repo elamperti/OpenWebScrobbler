@@ -1,0 +1,13 @@
+{
+  "success": true,
+  "accepted": 1,
+  "ignored": 0,
+  "tracks": [
+    {
+      "artist": "Arctic Monkeys",
+      "track": "Arabella",
+      "timestamp": 1688169544,
+      "accepted": true
+    }
+  ]
+}

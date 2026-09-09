@@ -23,7 +23,6 @@ import { SettingsModalContext } from 'domains/Settings/SettingsModalContext';
 import { useLanguage } from 'hooks/useLanguage';
 import { ScrobbleHistoryProvider } from 'hooks/useScrobbleHistory';
 import { useUserData } from 'hooks/useUserData';
-import { interceptAxios } from 'utils/axios';
 import { fallbackLng, languageList } from 'utils/i18n';
 
 const SettingsModal = lazyWithPreload(() => import('domains/Settings'));
@@ -47,11 +46,6 @@ function App() {
       growthbook.loadFeatures();
     }
   }, [growthbook]);
-
-  useEffect(() => {
-    // Things break if this interceptor is applied more than once!
-    interceptAxios();
-  }, []);
 
   useEffect(() => {
     const queryString = qs.parse(location.search, { ignoreQueryPrefix: true });

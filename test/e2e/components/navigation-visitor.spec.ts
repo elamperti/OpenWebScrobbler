@@ -1,10 +1,7 @@
-import { expect, mockApi, test } from '../support/test';
+import { expect, test } from '../support/test';
 
 test.describe('Navigation (visitor)', () => {
   test.beforeEach(async ({ page }) => {
-    await mockApi(page, 'user.php', 'api/v2/user/visitor.json');
-    await mockApi(page, 'settings.php', 'api/v2/settings/visitor.json', { status: 401 });
-
     await page.goto('/');
   });
 

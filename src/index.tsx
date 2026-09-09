@@ -16,9 +16,10 @@ import { resolveSentryEnvironment } from 'utils/sentry';
 
 import 'utils/i18n';
 
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { QueryClientProvider } from '@tanstack/react-query';
 import { ReactQueryDevtools } from '@tanstack/react-query-devtools';
 
+import { queryClient } from 'utils/queryClient';
 import { tweak } from 'utils/tweaks/Tweaks';
 
 const isDevEnvironment = process.env.NODE_ENV === 'development';
@@ -76,7 +77,6 @@ if (sentryEnabled) {
 if (process.env.REACT_APP_ANALYTICS_MEASUREMENT_ID) {
   const appVersion = process.env.REACT_APP_VERSION;
   let userId;
-  let clientId;
 
   try {
     userId = localStorage.getItem('hashedUID');
@@ -84,15 +84,11 @@ if (process.env.REACT_APP_ANALYTICS_MEASUREMENT_ID) {
     // pass
   }
 
-  if (document?.cookie) {
-    const match = document.cookie.match(/PHPSESSID=([^;]*)/);
-    clientId = match ? match[1] : undefined;
-  }
-
   ReactGA.initialize(process.env.REACT_APP_ANALYTICS_MEASUREMENT_ID, {
     // debug: tweak(false, 'Analytics', 'Debug'),
     gaOptions: {
-      clientId,
+      // The API identifies the same user by this hash, so both datasets line up.
+      clientId: userId,
       userId,
     },
     testMode: isTestEnvironment,
@@ -105,15 +101,6 @@ if (process.env.REACT_APP_ANALYTICS_MEASUREMENT_ID) {
   });
 }
 
-const queryClient = new QueryClient({
-  defaultOptions: {
-    queries: {
-      refetchOnWindowFocus: false,
-      retry: false,
-      staleTime: 1000 * 60 * 5, // minutes
-    },
-  },
-});
 wrappedApp = (
   <QueryClientProvider client={queryClient}>
     <>

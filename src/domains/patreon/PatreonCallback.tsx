@@ -25,27 +25,16 @@ export function PatreonCallback() {
       const code = queryString.code as string;
       setStatus('verifying');
 
-      const params = new URLSearchParams();
-      params.append('method', 'callback');
-      params.append('code', code);
-
       openscrobblerAPI
-        .post('/patreon.php', params)
-        .then((response) => {
-          if (response.data.status === 'ok') {
-            setStatus('success');
-            queryClient.invalidateQueries({
-              queryKey: ['user', 'settings'],
-            });
-          } else {
-            setStatus('error');
-            if (response.data.error) {
-              setError(response.data);
-            }
-          }
+        .post('/patreon/callback', { code }, { silenceAlerts: true })
+        .then(() => {
+          setStatus('success');
+          queryClient.invalidateQueries({
+            queryKey: ['user', 'settings'],
+          });
         })
-        .catch(({ response }) => {
-          setError(response.data);
+        .catch((error) => {
+          setError(error?.response?.data?.error);
           setStatus('error');
         });
     }
@@ -91,7 +80,7 @@ export function PatreonCallback() {
                 </h4>
                 <p className="mb-0">
                   <>
-                    <strong>Code</strong>: {errorData.error}
+                    <strong>Code</strong>: {errorData.code ?? errorData.statusCode}
                     <br />
                     <strong>Details</strong>: {errorData.message}
                   </>
