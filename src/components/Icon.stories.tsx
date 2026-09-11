@@ -1,5 +1,4 @@
 import { icons } from '../utils/icons';
-
 import Icon from './Icon';
 
 import type { Meta, StoryObj } from '@storybook/react-vite';

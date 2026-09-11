@@ -10,7 +10,7 @@ import ProviderItem from './ProviderItem';
 import { PROVIDER_DISCOGS, PROVIDER_LASTFM } from 'Constants';
 
 import type { IconProp } from '@fortawesome/fontawesome-svg-core';
-import type { Album, DiscogsAlbum, LastFmAlbum } from 'utils/types/album';
+import type { Album } from 'utils/types/album';
 
 import './AlbumBreadcrumb.css';
 
@@ -82,16 +82,17 @@ export default function AlbumBreadcrumb({
   }
 
   if (album && album.name) {
+    const { artist, name } = album;
     let targetPath;
 
     if (album.source === PROVIDER_LASTFM) {
-      targetPath = `/scrobble/album/view/mbid/${(album as LastFmAlbum).mbid}`;
+      targetPath = `/scrobble/album/view/mbid/${album.mbid}`;
     } else if (album.source === PROVIDER_DISCOGS) {
-      targetPath = `/scrobble/album/view/dsid/${(album as DiscogsAlbum).discogsId}`;
+      targetPath = `/scrobble/album/view/dsid/${album.discogsId}`;
     } else {
       targetPath =
-        `/scrobble/album/view/${encodeURIComponent(album.artist.replace('%', ''))}` +
-        `/${encodeURIComponent(album.name.replace('%', ''))}`;
+        `/scrobble/album/view/${encodeURIComponent(artist.replace('%', ''))}` +
+        `/${encodeURIComponent(name.replace('%', ''))}`;
     }
 
     itemList.push(generateBreadcrumbItem(targetPath, album.name, { query: albumQuery }, faCompactDisc));

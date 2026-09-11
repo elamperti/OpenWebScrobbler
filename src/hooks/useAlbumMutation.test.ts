@@ -10,6 +10,7 @@ describe('__updateAlbumWithTracks', () => {
       coverSizes: { sm: 100, lg: 200 },
       name: 'Lover',
       mbid: 'lover-mbid',
+      source: 'lastfm',
     },
     tracks: [
       { title: 'Lover', artist: 'Taylor Swift' },

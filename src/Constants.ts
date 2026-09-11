@@ -26,10 +26,10 @@ export const PERSISTENT_ALERT_DURATION = -1;
 // ToDo: improve this
 export type Provider = 'lastfm' | 'discogs' | 'spotify' | 'setlistfm';
 
-export const PROVIDER_LASTFM: Provider = 'lastfm';
-export const PROVIDER_DISCOGS: Provider = 'discogs';
-export const PROVIDER_SPOTIFY: Provider = 'spotify';
-export const PROVIDER_SETLISTFM: Provider = 'setlistfm';
+export const PROVIDER_LASTFM = 'lastfm' satisfies Provider;
+export const PROVIDER_DISCOGS = 'discogs' satisfies Provider;
+export const PROVIDER_SPOTIFY = 'spotify' satisfies Provider;
+export const PROVIDER_SETLISTFM = 'setlistfm' satisfies Provider;
 
 export const PROVIDER_NAME = Object.freeze({
   [PROVIDER_LASTFM]: 'Last.fm',
