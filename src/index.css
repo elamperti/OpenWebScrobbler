@@ -202,6 +202,16 @@
     backdrop-filter: blur(4px);
     background-color: rgba(0, 0, 0, 0.6);
   }
+
+  /* daisyUI's shimmer uses base-100, which is darker than the skeleton itself in this theme */
+  .skeleton {
+    background-image: linear-gradient(
+      105deg,
+      transparent 0% 40%,
+      color-mix(in oklab, var(--color-base-content) 8%, transparent) 50%,
+      transparent 60% 100%
+    );
+  }
 }
 
 hr {

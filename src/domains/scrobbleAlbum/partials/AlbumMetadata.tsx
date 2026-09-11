@@ -8,6 +8,7 @@ import { faRecordVinyl } from '@fortawesome/free-solid-svg-icons';
 
 import AlbumCard from 'components/AlbumCard';
 import EditableText from 'components/EditableText';
+import Skeleton from 'components/Skeleton';
 import { useAlbumMutation } from 'hooks/useAlbumMutation';
 import { formatDuration } from 'utils/datetime';
 
@@ -72,7 +73,7 @@ export function AlbumMetadata({
 
       <div className="w-1/4">
         {isLoading ? (
-          <div className="skeleton aspect-square w-full rounded-box" />
+          <Skeleton className="aspect-square w-full" />
         ) : (
           <AlbumCard background={albumInfo.cover} sizes={albumInfo.coverSizes} />
         )}
@@ -81,7 +82,7 @@ export function AlbumMetadata({
         <div className="flex-1">
           <h3 className="text-xl font-medium mb-0">
             {isLoading ? (
-              <span className="inline-block skeleton w-60">&nbsp;</span>
+              <Skeleton as="span" className="w-60" />
             ) : (
               <>
                 {/* <span className="text-base-content/60">No data available</span> */}
@@ -91,7 +92,7 @@ export function AlbumMetadata({
           </h3>
           <div className="mt-1 text-base-content/60">
             {isLoading ? (
-              <span className="inline-block skeleton w-40">&nbsp;</span>
+              <Skeleton as="span" className="w-40" />
             ) : (
               <EditableText value={albumInfo.artist} onEdit={editAlbumArtist} disabled={!hasTracks} />
             )}

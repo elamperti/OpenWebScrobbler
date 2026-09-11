@@ -30,3 +30,7 @@ export const NoImage: Story = {
 export const Artist: Story = {
   args: { isArtist: true },
 };
+
+export const BrokenImage: Story = {
+  args: { url: 'https://lastfm.freetls.fastly.net/i/u/174s/does-not-exist.jpg' },
+};

@@ -11,6 +11,7 @@ import { faInfoCircle, faQuestionCircle, faShoppingCart } from '@fortawesome/fre
 
 import { TurnstileWrapper } from 'components/Captcha';
 import { TrackList } from 'components/Scrobble/TrackList';
+import Skeleton from 'components/Skeleton';
 import Spinner from 'components/Spinner';
 import { useCaptcha } from 'hooks/useCaptcha';
 import { useScrobbleHistory } from 'hooks/useScrobbleHistory';
@@ -212,8 +213,8 @@ export default function Tracklist({
         <Suspense
           fallback={
             <div className="grid grid-cols-2 gap-4 mt-3 mb-4">
-              <div className="skeleton h-8"></div>
-              <div className="skeleton h-8"></div>
+              <Skeleton className="h-8" />
+              <Skeleton className="h-8" />
             </div>
           }
         >
