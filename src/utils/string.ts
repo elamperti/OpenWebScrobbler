@@ -25,7 +25,7 @@ export function splitArtistTitleFromText(text: string, reverse: boolean): SongMa
       result.reverse();
     }
 
-    return { artist: result[0], title: result[1] };
+    return { artist: result[0].trim(), title: result[1].trim() };
   }
 
   return null;
