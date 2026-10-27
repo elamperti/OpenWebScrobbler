@@ -5,7 +5,7 @@ import { Trans } from 'react-i18next';
 
 import { Dropdown } from 'react-daisyui';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faCog, faCrown, faExternalLinkAlt, faSignOutAlt } from '@fortawesome/free-solid-svg-icons';
+import { faCog, faExternalLinkAlt, faSignOutAlt } from '@fortawesome/free-solid-svg-icons';
 
 import Avatar from 'components/Avatar';
 import { SettingsModalContext } from 'domains/Settings/SettingsModalContext';
@@ -44,9 +44,12 @@ export default function UserDropdow() {
           button={false}
           className="btn btn-ghost bg-transparent! border-0! h-8.25 text-base-content/70 hover:text-base-content font-medium normal-case px-2 ows-dropdown-user"
         >
-          {/* ToDo: fix crown icon */}
-          {settings?.hasActiveSubscription && <FontAwesomeIcon icon={faCrown} className="ows-crown" size="xs" />}
-          <Avatar url={user.avatar?.md} alt={user.name} size="sm" />
+          <Avatar
+            url={user.avatar?.md}
+            alt={user.name}
+            size="sm"
+            className={settings?.hasActiveSubscription ? 'ows-subscriber' : ''}
+          />
           <span className="ows-username sentry-mask ms-1" data-cy="UserDropdown-username">
             {user.name}
           </span>
