@@ -4,7 +4,7 @@
 #               commit that was tested, so nothing untested can ship.
 #   production  publishing a GitHub release (not a pre-release), or running this workflow by hand from
 #               a tag. The tag must be `v` + the package.json version, and its commit must have passed
-#               Tests on main. Add required reviewers to the `production` environment for a manual gate.
+#               Tests on main.
 name: Deploy
 
 on:
@@ -12,7 +12,6 @@ on:
     workflows: [Tests]
     types: [completed]
     branches: [main]
-  # `released` fires on a full release and when a pre-release is promoted, never for pre-releases.
   release:
     types: [released]
   workflow_dispatch:
@@ -74,7 +73,6 @@ jobs:
     uses: ./.github/workflows/deploy-channel.yml
     with:
       environment: production
-      # Swap to https://openscrobbler.com together with the route in wrangler.jsonc when v2 is retired.
       url: https://next.openscrobbler.com
       ref: ${{ github.sha }}
     secrets: inherit

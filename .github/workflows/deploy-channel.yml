@@ -1,16 +1,3 @@
-# Builds and deploys one release channel of the frontend to Cloudflare (wrangler.jsonc).
-# Called by deploy.yml, which decides what goes where; not meant to be triggered on its own.
-#
-# Each channel needs its own build: REACT_APP_HOST is baked into the bundle and src/index.tsx
-# redirects any other host to it. Values come from the GitHub environment named by `environment`.
-#
-#   secrets  CLOUDFLARE_API_TOKEN   Workers Scripts: Edit (+ Workers Routes: Edit on the zone for the custom domain)
-#            CLOUDFLARE_ACCOUNT_ID
-#            SENTRY_AUTH_TOKEN      org:read, project:read, project:releases
-#            PRO_ICONS_READ_PAT     read:packages, for the @elamperti/pro-* icon packages
-#   vars     every REACT_APP_* listed in the build step, plus SENTRY_ORG and SENTRY_PROJECT.
-#            None of them are secret: they are baked into the public bundle.
-#            REACT_APP_SENTRY_ENVIRONMENT is optional and defaults to NODE_ENV (set it to `beta` in beta).
 name: Deploy channel
 
 on:
@@ -61,9 +48,6 @@ jobs:
           node-version-file: 'package.json'
           cache: yarn
 
-      # The pro icon packages live on GitHub Packages. Without this the install skips them and
-      # the build falls back to the free icons (src/utils/proIconsStub.ts). The `:-` default keeps
-      # later yarn commands, which run without the token, from failing on an unset variable.
       - name: Configure GitHub Packages
         run: |
           cat >> ~/.yarnrc.yml <<'EOF'
@@ -83,8 +67,6 @@ jobs:
         id: version
         run: echo "version=$(node -p "require('./package.json').version")" >> "$GITHUB_OUTPUT"
 
-      # The committed .env holds development values (REACT_APP_HOST=localhost:3000), and a
-      # missing variable here would silently fall back to them.
       - name: Check required build variables
         run: |
           for name in REACT_APP_HOST REACT_APP_API_URL REACT_APP_LASTFM_API_KEY; do
@@ -102,7 +84,7 @@ jobs:
           CHANNEL_URL: ${{ inputs.url }}
           REACT_APP_HOST: ${{ vars.REACT_APP_HOST }}
           REACT_APP_API_URL: ${{ vars.REACT_APP_API_URL }}
-          REACT_APP_LASTFM_API_KEY: ${{ vars.REACT_APP_LASTFM_API_KEY }}
+          REACT_APP_LASTFM_API_KEY: ${{ secrets.REACT_APP_LASTFM_API_KEY }}
 
       # NODE_ENV=production enables sentryVitePlugin, which uploads the source maps during the
       # build. SENTRY_RELEASE must match REACT_APP_VERSION, the release Sentry.init reports.
@@ -112,24 +94,23 @@ jobs:
           NODE_ENV: production
           REACT_APP_HOST: ${{ vars.REACT_APP_HOST }}
           REACT_APP_API_URL: ${{ vars.REACT_APP_API_URL }}
-          REACT_APP_LASTFM_API_KEY: ${{ vars.REACT_APP_LASTFM_API_KEY }}
+          REACT_APP_LASTFM_API_KEY: ${{ secrets.REACT_APP_LASTFM_API_KEY }}
           REACT_APP_ANALYTICS_MEASUREMENT_ID: ${{ vars.REACT_APP_ANALYTICS_MEASUREMENT_ID }}
           REACT_APP_GROWTHBOOK_API_KEY: ${{ vars.REACT_APP_GROWTHBOOK_API_KEY }}
           REACT_APP_SENTRY_DSN: ${{ vars.REACT_APP_SENTRY_DSN }}
           REACT_APP_SENTRY_ENVIRONMENT: ${{ vars.REACT_APP_SENTRY_ENVIRONMENT }}
           REACT_APP_PATREON_CLIENT_ID: ${{ vars.REACT_APP_PATREON_CLIENT_ID }}
           REACT_APP_CF_TURNSTILE_SITE_KEY: ${{ vars.REACT_APP_CF_TURNSTILE_SITE_KEY }}
+          REACT_APP_LINK_TO_TRANSLATIONS: ${{ vars.REACT_APP_LINK_TO_TRANSLATIONS }}
           SENTRY_AUTH_TOKEN: ${{ secrets.SENTRY_AUTH_TOKEN }}
-          SENTRY_ORG: ${{ vars.SENTRY_ORG }}
-          SENTRY_PROJECT: ${{ vars.SENTRY_PROJECT }}
+          SENTRY_ORG: ${{ secrets.SENTRY_ORG }}
+          SENTRY_PROJECT: ${{ secrets.SENTRY_PROJECT }}
           SENTRY_RELEASE: ${{ steps.version.outputs.version }}
 
-      # Maps are already in Sentry; whatever is left in ./build becomes public.
       - name: Remove source maps
         run: find build -name '*.map' -delete
 
-      # An empty --env targets the top level of wrangler.jsonc (production).
-      - name: Deploy to Cloudflare
+      - name: Deploy
         run: >-
           npx --yes wrangler@4.152.0 deploy --env "$WRANGLER_ENV" --tag "v${{ steps.version.outputs.version }}" --message "${{ inputs.environment }} ${{ inputs.ref }}"
 
