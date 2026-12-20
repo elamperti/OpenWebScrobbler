@@ -1,7 +1,17 @@
 import { expect, loginAs, mockApi, test } from '../support/test';
 
+// 1x1 transparent PNG
+const AVATAR_PNG = Buffer.from(
+  'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=',
+  'base64'
+);
+
 test.describe('Navigation (authenticated user)', () => {
   test.beforeEach(async ({ page }) => {
+    // External requests are aborted by default, which makes Avatar fall back to its icon
+    await page.route('https://lastfm.freetls.fastly.net/**', (route) =>
+      route.fulfill({ status: 200, contentType: 'image/png', body: AVATAR_PNG })
+    );
     await loginAs(page);
     await mockApi(page, 'user', 'api/v4/user/authenticated.json');
     await mockApi(page, 'settings', 'api/v4/settings/authenticated.json');
