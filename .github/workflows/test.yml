@@ -18,6 +18,8 @@ jobs:
 
       - name: Setup environment
         uses: ./.github/actions/setup
+        with:
+          pro-icons-token: ${{ secrets.PRO_ICONS_READ_PAT }}
 
       - name: Lint
         run: 'yarn lint --rule "react-compiler/react-compiler: off"'
@@ -38,6 +40,8 @@ jobs:
 
       - name: Setup environment
         uses: ./.github/actions/setup
+        with:
+          pro-icons-token: ${{ secrets.PRO_ICONS_READ_PAT }}
 
       - name: Unit tests
         run: yarn test:coverage
@@ -57,6 +61,8 @@ jobs:
 
       - name: Setup environment
         uses: ./.github/actions/setup
+        with:
+          pro-icons-token: ${{ secrets.PRO_ICONS_READ_PAT }}
 
       - name: Cache Playwright browsers
         uses: actions/cache@v4

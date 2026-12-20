@@ -1,6 +1,11 @@
 name: 'Setup Environment'
 description: 'Common setup steps for Node, Yarn, and dependency installation'
 
+inputs:
+  pro-icons-token:
+    description: 'Token with read:packages access to the @elamperti scope on GitHub Packages'
+    required: true
+
 runs:
   using: 'composite'
   steps:
@@ -14,8 +19,19 @@ runs:
         node-version-file: 'package.json'
         cache: yarn
 
+    - name: Configure GitHub Packages
+      shell: bash
+      run: |
+        cat >> ~/.yarnrc.yml <<'EOF'
+        npmScopes:
+          elamperti:
+            npmRegistryServer: 'https://npm.pkg.github.com'
+            npmAuthToken: '${PRO_ICONS_READ_PAT:-}'
+        EOF
+
     - name: Setup Yarn and install dependencies
       run: yarn install --immutable
       shell: bash
       env:
         CI: 1
+        PRO_ICONS_READ_PAT: ${{ inputs.pro-icons-token }}
