@@ -14,6 +14,7 @@ type i18nLanguage = {
 export const languageList: i18nLanguage[] = [
   { code: 'ast', name: 'Asturianu' }, // Asturian
   { code: 'ar', name: 'العربية', rtl: true }, // Arabic
+  { code: 'be', name: 'Беларуская' }, // Belarusian
   { code: 'bg', name: 'Български' }, // Bulgarian
   { code: 'ca', name: 'Català' }, // Catalan
   { code: 'zh', name: '中文（简体）' }, // Chinese (simplified)
@@ -46,6 +47,7 @@ export const languageList: i18nLanguage[] = [
 export const fallbackLng = {
   'ar-jo': ['ar'],
   'ast-ES': ['ast'],
+  'be-BY': ['be'],
   'bg-BG': ['bg'],
   'ca-ES': ['ca'],
   'ca-AD': ['ca'],
