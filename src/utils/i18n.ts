@@ -27,6 +27,7 @@ export const languageList: i18nLanguage[] = [
   { code: 'es', name: 'Español' }, // Spanish
   { code: 'fr', name: 'Français' }, // French
   { code: 'gl', name: 'Galego' }, // Galician
+  { code: 'he', name: 'עברית', rtl: true }, // Hebrew
   { code: 'hr', name: 'Hrvatski' }, // Croatian
   { code: 'hu', name: 'Magyar' }, // Hungarian
   { code: 'it', name: 'Italiano' },
@@ -58,6 +59,7 @@ export const fallbackLng = {
   'en-UK': ['en'],
   'es-AR': ['es'],
   'es-ES': ['es'],
+  'he-IL': ['he'],
   'hr-HR': ['hr'],
   'hu-HU': ['hu'],
   'it-CH': ['it'],
