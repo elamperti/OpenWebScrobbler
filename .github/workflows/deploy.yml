@@ -34,6 +34,7 @@ jobs:
       wrangler-env: beta
       url: https://beta.openscrobbler.com
       ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+      commit-in-release: true
     secrets: inherit
 
   verify-release:

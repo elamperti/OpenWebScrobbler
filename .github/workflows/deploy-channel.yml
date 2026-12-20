@@ -20,6 +20,11 @@ on:
         description: Commit to build
         required: true
         type: string
+      commit-in-release:
+        description: Append the short commit hash to the release (e.g. 3.0.0+abc1234), for channels that ship many builds per version
+        required: false
+        type: boolean
+        default: false
 
 jobs:
   deploy:
@@ -63,9 +68,19 @@ jobs:
           CI: 1
           PRO_ICONS_READ_PAT: ${{ secrets.PRO_ICONS_READ_PAT }}
 
+      # `version` comes from package.json; `release` is what Sentry and the app report
       - name: Read version
         id: version
-        run: echo "version=$(node -p "require('./package.json').version")" >> "$GITHUB_OUTPUT"
+        run: |
+          version=$(node -p "require('./package.json').version")
+          release="$version"
+          if [[ "$COMMIT_IN_RELEASE" == "true" ]]; then
+            release="$version+$(git rev-parse --short HEAD)"
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "release=$release" >> "$GITHUB_OUTPUT"
+        env:
+          COMMIT_IN_RELEASE: ${{ inputs.commit-in-release }}
 
       - name: Check required build variables
         run: |
@@ -105,7 +120,8 @@ jobs:
           SENTRY_AUTH_TOKEN: ${{ secrets.SENTRY_AUTH_TOKEN }}
           SENTRY_ORG: ${{ secrets.SENTRY_ORG }}
           SENTRY_PROJECT: ${{ secrets.SENTRY_PROJECT }}
-          SENTRY_RELEASE: ${{ steps.version.outputs.version }}
+          SENTRY_RELEASE: ${{ steps.version.outputs.release }}
+          REACT_APP_VERSION: ${{ steps.version.outputs.release }}
 
       - name: Remove source maps
         run: find build -name '*.map' -delete
@@ -113,6 +129,7 @@ jobs:
       - name: Deploy
         run: >-
           npx --yes wrangler@4.152.0 deploy --env "$WRANGLER_ENV" --tag "v${{ steps.version.outputs.version }}" --message "${{ inputs.environment }} ${{ inputs.ref }}"
+
 
         env:
           WRANGLER_ENV: ${{ inputs.wrangler-env }}

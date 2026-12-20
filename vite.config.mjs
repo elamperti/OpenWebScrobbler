@@ -99,7 +99,8 @@ const viteConfig = ({ mode }) =>
       ...defineReactAppEnv(mode),
       'process.env.NODE_ENV': JSON.stringify(process.env.NODE_ENV),
       'process.env.NO_DEVTOOLS': JSON.stringify(process.env.NO_DEVTOOLS || process.env.CI),
-      'process.env.REACT_APP_VERSION': JSON.stringify(process.env.npm_package_version),
+      // CI sets REACT_APP_VERSION when a channel's release differs from package.json (beta adds the commit)
+      'process.env.REACT_APP_VERSION': JSON.stringify(process.env.REACT_APP_VERSION || process.env.npm_package_version),
     },
     plugins: [
       showCurrentEnvPlugin(),
