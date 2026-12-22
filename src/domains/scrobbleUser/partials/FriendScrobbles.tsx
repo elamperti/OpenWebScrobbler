@@ -5,6 +5,7 @@ import { Checkbox } from 'react-daisyui';
 
 import { TurnstileWrapper } from 'components/Captcha';
 import { ScrobbleList } from 'components/Scrobble';
+import { useKeepOriginalTimestamp } from 'hooks/useKeepOriginalTimestamp';
 import { useSettings } from 'hooks/useSettings';
 import { userGetProfile } from 'utils/clients/lastfm/methods/userGetProfile';
 
@@ -22,7 +23,8 @@ export default function FriendScrobbles({
   scrobbles: Scrobble[];
   loading: boolean;
 }) {
-  const { settings, updateSettings } = useSettings();
+  const { settings } = useSettings();
+  const setKeepOriginalTimestamp = useKeepOriginalTimestamp();
   const lowercaseUsername = username.toLowerCase();
 
   // ToDo: move this query to UserCard
@@ -30,12 +32,6 @@ export default function FriendScrobbles({
     queryKey: ['profile', lowercaseUsername, 'info'],
     queryFn: () => userGetProfile(lowercaseUsername),
   });
-
-  const toggleOriginalTimestamp = () => {
-    updateSettings({
-      keepOriginalTimestamp: !settings?.keepOriginalTimestamp,
-    });
-  };
 
   if (friendProfileQuery.isLoading) return null;
 
@@ -58,7 +54,8 @@ export default function FriendScrobbles({
               <Checkbox
                 id="keepOriginalTimestamp"
                 checked={settings?.keepOriginalTimestamp}
-                onChange={toggleOriginalTimestamp}
+                disabled={!settings}
+                onChange={(event) => setKeepOriginalTimestamp(event.target.checked)}
               />
               <span className="label-text">
                 <Trans i18nKey="keepOriginalTimestamp" />
