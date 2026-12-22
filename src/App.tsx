@@ -17,6 +17,7 @@ import { CaptchaContext } from 'components/Captcha/CaptchaContext';
 import Footer from 'components/Footer';
 import Navigation from 'components/Navigation';
 import Spinner from 'components/Spinner';
+import SpotifyExpiryToast from 'components/SpotifyExpiryToast';
 import { ToastProvider, ToastViewport } from 'components/Toast';
 import UpdateToast from 'components/UpdateToast';
 import { SettingsModalContext } from 'domains/Settings/SettingsModalContext';
@@ -111,6 +112,7 @@ function App() {
                 </main>
               </div>
               <Footer />
+              <SpotifyExpiryToast />
               <ToastViewport />
             </ToastProvider>
           </ScrobbleHistoryProvider>

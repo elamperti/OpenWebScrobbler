@@ -11,7 +11,7 @@ import type { Alert } from 'components/AlertZone/types';
 import type { ToastInput } from './toastBridge';
 
 // An Alert plus the transient `leaving` flag that drives the fade-out animation.
-export type ManagedToast = Alert & { leaving: boolean };
+export type ManagedToast = Alert & Pick<ToastInput, 'onDismiss'> & { leaving: boolean };
 
 type ToastContextValue = {
   toasts: ManagedToast[];

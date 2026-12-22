@@ -11,6 +11,7 @@ import {
   faCheck,
   faChevronLeft,
   faCompactDisc,
+  faExternalLinkAlt,
   faGlobe,
   faHandHoldingHeart,
   faHeadphonesAlt,
@@ -28,6 +29,7 @@ export const icons = {
   album: proDuotone.faAlbumCollection ?? faCompactDisc,
   check: faCheck,
   chevronLeft: faChevronLeft,
+  externalLink: faExternalLinkAlt,
   globe: faGlobe,
   headphones: faHeadphonesAlt, // logo
   lightbulb: faLightbulb,

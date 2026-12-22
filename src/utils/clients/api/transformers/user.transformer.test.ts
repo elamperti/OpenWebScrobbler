@@ -12,6 +12,7 @@ describe('userTransformer', () => {
         registered: '2001-09-09T01:46:40.000Z',
         image: ['sm.jpg', 'md.jpg', 'lg.jpg', 'xl.jpg'],
         hasActiveSubscription: false,
+        spotifyExpiryEstimate: '2026-07-10T12:00:00.000Z',
       },
     };
 
@@ -21,6 +22,7 @@ describe('userTransformer', () => {
         name: 'Sufjan',
         avatar: { sm: 'sm.jpg', md: 'md.jpg', lg: 'lg.jpg' },
         url: 'https://example.com/sufjan',
+        spotifyExpiryEstimate: '2026-07-10T12:00:00.000Z',
       },
       isLoggedIn: true,
     });
@@ -33,7 +35,7 @@ describe('userTransformer', () => {
 
   it('returns an empty user when there is no response', () => {
     expect(userTransformer(null)).toEqual({
-      user: { id: null, name: '', avatar: null, url: null },
+      user: { id: null, name: '', avatar: null, url: null, spotifyExpiryEstimate: null },
       isLoggedIn: false,
     });
   });

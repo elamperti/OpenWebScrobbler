@@ -3,6 +3,7 @@ export const AUDIOSCROBBLER_API_URL = 'https://ws.audioscrobbler.com/2.0/';
 export const LASTFM_AUTH_URL =
   `https://www.last.fm/api/auth?api_key=${process.env.REACT_APP_LASTFM_API_KEY}` +
   `&cb=${window.location.protocol}//${window.location.host}/lastfm/callback/`;
+export const LASTFM_APPLICATIONS_URL = 'https://www.last.fm/settings/applications';
 export const PATREON_AUTH_URL = `https://www.patreon.com/oauth2/authorize?response_type=code&client_id=${process.env.REACT_APP_PATREON_CLIENT_ID}&redirect_uri=${window.location.protocol}//${process.env.REACT_APP_HOST}/patreon/callback`;
 // Same-origin `/api` in development and test, where Vite proxies it to the local API.
 export const OPENSCROBBLER_API_URL = process.env.REACT_APP_API_URL || '/api';
@@ -22,6 +23,9 @@ export const MAX_SIMULTANEOUS_ALERTS = 2;
 // (never auto-dismissed and kept across route changes).
 export const DEFAULT_ALERT_DURATION = 8;
 export const PERSISTENT_ALERT_DURATION = -1;
+// Warn about the Spotify connection on Last.fm when it expires within this many days
+export const LASTFM_EXPIRY_RECONNECT_DAYS = 10;
+export const LASTFM_EXPIRY_SNOOZE_PERIOD = 24 * 60 * 60 * 1000; // 24 hours
 
 // ToDo: improve this
 export type Provider = 'lastfm' | 'discogs' | 'spotify' | 'setlistfm';

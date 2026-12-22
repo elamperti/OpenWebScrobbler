@@ -11,6 +11,7 @@ export function userTransformer(raw: any) {
       name: username,
       avatar: avatarTransformer(raw?.user?.image),
       url: raw?.user?.url || null,
+      spotifyExpiryEstimate: raw?.user?.spotifyExpiryEstimate || null,
     } as User,
     isLoggedIn: !!username,
   };

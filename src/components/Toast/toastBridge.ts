@@ -1,7 +1,11 @@
 import type { Alert } from 'components/AlertZone/types';
 
 // Everything an Alert needs except the `id`, which the provider generates.
-export type ToastInput = Omit<Partial<Alert>, 'id'> & Pick<Alert, 'type'>;
+export type ToastInput = Omit<Partial<Alert>, 'id'> &
+  Pick<Alert, 'type'> & {
+    /** Called when the user closes the toast with its X button, not on timeouts or `dismissToast` calls. */
+    onDismiss?: () => void;
+  };
 
 type ToastHandler = (toast: ToastInput) => string;
 

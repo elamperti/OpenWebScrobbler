@@ -2,6 +2,8 @@ import { MAX_VISIBLE_TOASTS } from './constants';
 import Toast from './Toast';
 import { useToast } from './ToastContext';
 
+import type { ManagedToast } from './ToastContext';
+
 // Fixed bottom-right stack. Render once near the app root, inside a ToastProvider.
 export default function ToastViewport() {
   const { toasts, dismissToast } = useToast();
@@ -12,6 +14,12 @@ export default function ToastViewport() {
   const visible = toasts.slice(-MAX_VISIBLE_TOASTS);
   const hiddenCount = toasts.length - visible.length;
 
+  const closeToast = (toast: ManagedToast) => {
+    if (toast.leaving) return;
+    toast.onDismiss?.();
+    dismissToast(toast.id);
+  };
+
   /* z above DaisyUI's modal layer (z-index: 999) so toasts show over open modals */
   return (
     <div className="pointer-events-none fixed bottom-5 right-5 z-1100 flex flex-col items-end gap-2">
@@ -21,7 +29,7 @@ export default function ToastViewport() {
         </div>
       )}
       {visible.map((toast) => (
-        <Toast key={toast.id} alert={toast} isLeaving={toast.leaving} onDismiss={dismissToast} />
+        <Toast key={toast.id} alert={toast} isLeaving={toast.leaving} onDismiss={() => closeToast(toast)} />
       ))}
     </div>
   );

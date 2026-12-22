@@ -5,6 +5,7 @@ export type User = {
   name: string;
   avatar: Avatar;
   url?: string;
+  spotifyExpiryEstimate?: string | null; // ISO date; null without a Spotify connection on Last.fm
 };
 
 export type RecentUser = {

@@ -98,6 +98,13 @@
   "updates": {
     "newVersionAvailable": "There's a new version available! Please <1>reload the page</1>"
   },
+  "spotifyExpiry": {
+    "title": "Don't miss out!",
+    "message_zero": "Your Spotify connection with Last.fm expires today. Reconnect to keep your scrobbles in sync.",
+    "message_one": "Your Spotify connection with Last.fm expires in {{count}} day. Reconnect to keep your scrobbles in sync.",
+    "message_other": "Your Spotify connection with Last.fm expires in {{count}} days. Reconnect to keep your scrobbles in sync.",
+    "reconnect": "Reconnect"
+  },
   "errors": {
     "lastfmRejected": "Last.fm rejected this scrobble",
     "unexpectedResponse": "Unexpected response",
