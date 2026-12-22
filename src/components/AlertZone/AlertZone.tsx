@@ -20,7 +20,7 @@ export default function AlertZone() {
   if (alerts.length === 0) return null;
 
   return (
-    <div className="container">
+    <div className="container mx-auto px-4">
       <div className="AlertZone mt-3">
         {alerts.slice(0, MAX_SIMULTANEOUS_ALERTS).map((data) => (
           <AlertItem key={data.id} {...data} />
