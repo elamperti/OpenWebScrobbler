@@ -9,6 +9,7 @@ import * as proDuotone from '@elamperti/pro-duotone-svg-icons';
 import { faPlayCircle } from '@fortawesome/free-regular-svg-icons';
 import {
   faCheck,
+  faChevronDown,
   faChevronLeft,
   faCompactDisc,
   faExternalLinkAlt,
@@ -28,6 +29,7 @@ import type { IconProp } from '@fortawesome/fontawesome-svg-core';
 export const icons = {
   album: proDuotone.faAlbumCollection ?? faCompactDisc,
   check: faCheck,
+  chevronDown: faChevronDown,
   chevronLeft: faChevronLeft,
   externalLink: faExternalLinkAlt,
   globe: faGlobe,

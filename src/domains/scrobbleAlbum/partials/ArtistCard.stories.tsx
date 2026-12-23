@@ -22,20 +22,12 @@ const meta = {
   args: {
     artist: sampleArtist,
     artistId: 1,
-    className: '',
     onClick: fn(),
   },
   argTypes: {
     artist: { table: { disable: true } },
     onClick: { table: { disable: true } },
   },
-  decorators: [
-    (Story) => (
-      <div style={{ width: 280 }}>
-        <Story />
-      </div>
-    ),
-  ],
 } satisfies Meta<typeof ArtistCard>;
 
 export default meta;

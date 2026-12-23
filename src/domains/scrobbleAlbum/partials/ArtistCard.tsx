@@ -3,24 +3,27 @@ import Avatar from 'components/Avatar';
 import type { MouseEventHandler } from 'react';
 import type { Artist } from 'utils/types/artist';
 
-import './ArtistCard.css';
-
 const ArtistCard = ({
   artist,
   artistId,
-  className = '',
   onClick,
 }: {
   artist: Artist;
   artistId: number;
-  className: string;
   onClick: MouseEventHandler<HTMLAnchorElement>;
 }) => {
   return (
-    <div className={`artistCard ${className} py-2 pe-1 rounded`} data-cy="ArtistCard">
-      <a href={artist.url} className="ms-2 flex items-center" data-artist-id={artistId} onClick={onClick}>
-        <Avatar url={artist.avatar?.sm} size="md" alt={artist.name} isArtist />
-        <span className="artistCard-name ps-3">{artist.name}</span>
+    <div className="w-24 rounded-lg transition-colors hover:bg-white/10" data-cy="ArtistCard">
+      <a
+        href={artist.url}
+        className="flex flex-col items-center gap-2 p-2 text-center hover:no-underline"
+        title={artist.name}
+        data-artist-id={artistId}
+        draggable={false}
+        onClick={onClick}
+      >
+        <Avatar url={artist.avatar?.sm} size="md" alt="" isArtist />
+        <span className="line-clamp-2 min-h-8 w-full text-xs text-base-content wrap-break-word">{artist.name}</span>
       </a>
     </div>
   );

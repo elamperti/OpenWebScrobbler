@@ -11,15 +11,7 @@ import AlbumList from './AlbumList';
 
 import type { Album, DiscogsAlbum, LastFmAlbum } from 'utils/types/album';
 
-export default function AlbumResults({
-  useFullWidth,
-  query,
-  albums = [],
-}: {
-  useFullWidth: boolean;
-  query: string;
-  albums: Album[];
-}) {
+export default function AlbumResults({ query, albums = [] }: { query: string; albums: Album[] }) {
   const navigate = useNavigate();
 
   if (Array.isArray(albums)) {
@@ -69,7 +61,7 @@ export default function AlbumResults({
         }
       };
 
-      return <AlbumList albums={albums} className={useFullWidth ? '' : 'md:col-span-2'} onClick={navigateToAlbum} />;
+      return <AlbumList albums={albums} onClick={navigateToAlbum} />;
     }
   } else {
     return <Spinner />;

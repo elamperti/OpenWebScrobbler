@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
-import { Trans } from 'react-i18next';
 import { useLocation, useParams, useSearchParams } from 'react-router-dom';
 
 import { faCompactDisc } from '@fortawesome/free-solid-svg-icons';
@@ -11,9 +10,10 @@ import { albumSearch as DiscogsSearch } from 'utils/clients/discogs';
 import { albumSearch as LastFmSearch } from 'utils/clients/lastfm';
 import { sanitizeProvider } from 'utils/common';
 
+import { hasDominantArtist } from './hasDominantArtist';
 import AlbumBreadcrumb from './partials/AlbumBreadcrumb';
 import AlbumResults from './partials/AlbumResults';
-import ArtistResults from './partials/ArtistResults';
+import ArtistsAccordion from './partials/ArtistsAccordion';
 
 import { PROVIDER_DISCOGS } from 'Constants';
 
@@ -46,19 +46,21 @@ export function ScrobbleAlbumResults() {
     <>
       <TitleWithIcon icon={faCompactDisc} i18nKey="scrobbleAlbum" className="m-0 inline" />
       <AlbumBreadcrumb albumQuery={query} dataProvider={dataProvider} showProviderDropdown={true} />
-      <div className="grid grid-cols-1 md:grid-cols-12 gap-4 mb-4">
-        <div className="md:col-span-8">
-          {isFetching ? <Spinner /> : <AlbumResults albums={data} query={query} useFullWidth={false} />}
+      {isFetching ? (
+        <Spinner />
+      ) : (
+        <div className="flex flex-col gap-4 mb-4">
+          {query && (
+            <ArtistsAccordion
+              key={`${dataProvider}-${query}`}
+              query={query}
+              dataProvider={dataProvider}
+              initiallyExpanded={!hasDominantArtist(data)}
+            />
+          )}
+          <AlbumResults albums={data} query={query} />
         </div>
-        <div className="md:col-span-4">
-          <h3 className="mt-3 mb-0">
-            <Trans i18nKey="artist" count={3}>
-              Artist
-            </Trans>
-          </h3>
-          <ArtistResults query={query} dataProvider={dataProvider} />
-        </div>
-      </div>
+      )}
     </>
   );
 }

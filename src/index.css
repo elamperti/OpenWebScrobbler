@@ -197,6 +197,17 @@
   }
 }
 
+/* Fades the trailing edge of horizontal lists. Pair it with the same end padding
+   (pe-12) so the last item is fully visible once scrolled to the end. */
+@utility mask-fade-end {
+  --mask-fade-direction: to right;
+  mask-image: linear-gradient(var(--mask-fade-direction), black calc(100% - 3rem), transparent);
+
+  &:dir(rtl) {
+    --mask-fade-direction: to left;
+  }
+}
+
 @layer utilities {
   .modal-open {
     backdrop-filter: blur(4px);

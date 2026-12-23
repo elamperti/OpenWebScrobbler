@@ -3,11 +3,11 @@ import ReactGA from 'react-ga-neo';
 import { Trans } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 
-import Spinner from 'components/Spinner';
 import { searchArtists as DiscogsSearch } from 'utils/clients/discogs';
 import { searchArtists as LastFmSearch } from 'utils/clients/lastfm';
 
 import ArtistList from './ArtistList';
+import ArtistListSkeleton from './ArtistListSkeleton';
 
 import { PROVIDER_DISCOGS, PROVIDER_LASTFM } from 'Constants';
 
@@ -30,7 +30,7 @@ export default function ArtistResults({ query, dataProvider }: { query: string; 
   });
 
   if (isFetching) {
-    return <Spinner />;
+    return <ArtistListSkeleton />;
   }
 
   if (!Array.isArray(data) || data.length === 0) {

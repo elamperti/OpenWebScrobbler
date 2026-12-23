@@ -48,7 +48,7 @@ export default function Avatar({ alt = '', className = '', isArtist = false, siz
   return (
     <div className={`avatar ${className}`}>
       <div
-        className={`${tailwindSizes[size]} ${isArtist ? 'rounded' : 'mask mask-squircle'} relative bg-black/20 flex justify-center items-center`}
+        className={`${tailwindSizes[size]} ${isArtist ? 'rounded-full' : 'mask mask-squircle'} relative bg-black/20 flex justify-center items-center`}
       >
         {showImage ? (
           <>
@@ -60,7 +60,8 @@ export default function Avatar({ alt = '', className = '', isArtist = false, siz
               height={imgSize[size]}
               loading="lazy"
               decoding="async"
-              className={`transition-opacity ${status === 'loaded' ? 'opacity-100' : 'opacity-0'}`}
+              draggable={false}
+              className={`object-cover transition-opacity ${status === 'loaded' ? 'opacity-100' : 'opacity-0'}`}
               onLoad={() => setImageStatus({ url, status: 'loaded' })}
               onError={() => setImageStatus({ url, status: 'error' })}
             />

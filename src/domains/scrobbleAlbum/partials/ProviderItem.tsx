@@ -43,7 +43,7 @@ export default function ProviderItem({ dataProvider, readOnly }: ProviderDropdow
             </span>
             <FontAwesomeIcon icon={faCaretDown} className="ms-1 opacity-90" />
           </Dropdown.Toggle>
-          <Dropdown.Menu className="bg-base-200 z-1 w-30 p-2 shadow" data-cy="DataSourceDropdown-menu">
+          <Dropdown.Menu className="bg-base-200 z-20 w-30 p-2 shadow" data-cy="DataSourceDropdown-menu">
             {[PROVIDER_DISCOGS, PROVIDER_LASTFM].map((providerName) => (
               <Dropdown.Item
                 key={providerName}

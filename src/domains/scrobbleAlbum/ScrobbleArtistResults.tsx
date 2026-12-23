@@ -59,7 +59,7 @@ export function ScrobbleArtistResults() {
       <h3 className="h3 mt-3 mb-0">
         {state?.artist && <Trans i18nKey="topAlbumsBy" t={t} values={{ nameOfArtist: state.artist }} />}
       </h3>
-      {isFetching ? <Spinner /> : <AlbumResults albums={data} query={artistName} useFullWidth={true} />}
+      {isFetching ? <Spinner /> : <AlbumResults albums={data} query={artistName} />}
     </>
   );
 }

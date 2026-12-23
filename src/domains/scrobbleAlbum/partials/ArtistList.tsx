@@ -1,3 +1,5 @@
+import { useDragScroll } from 'hooks/useDragScroll';
+
 import ArtistCard from './ArtistCard';
 
 import type { MouseEventHandler } from 'react';
@@ -10,11 +12,19 @@ export default function ArtistList({
   artists: Artist[];
   onClick: MouseEventHandler<HTMLAnchorElement>;
 }) {
+  const dragScrollProps = useDragScroll<HTMLUListElement>();
+
   return (
-    <div className="flex flex-col gap-1" data-cy="ArtistList-container">
+    <ul
+      className="flex gap-1 overflow-x-auto pb-1 pe-12 mask-fade-end select-none [scrollbar-width:thin]"
+      data-cy="ArtistList-container"
+      {...dragScrollProps}
+    >
       {artists.slice(0, 20).map((artist, i) => (
-        <ArtistCard artist={artist} artistId={i} key={i} onClick={onClick} className="w-full" />
+        <li className="shrink-0" key={i}>
+          <ArtistCard artist={artist} artistId={i} onClick={onClick} />
+        </li>
       ))}
-    </div>
+    </ul>
   );
 }
