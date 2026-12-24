@@ -126,6 +126,12 @@ jobs:
       - name: Remove source maps
         run: find build -name '*.map' -delete
 
+      - name: Prepare auxiliary files
+        if: ${{ vars.ROBOTS_TXT != '' }}
+        run: printf '%s\n' "$ROBOTS_TXT" > build/robots.txt
+        env:
+          ROBOTS_TXT: ${{ vars.ROBOTS_TXT }}
+
       - name: Deploy
         run: >-
           npx --yes wrangler@4.152.0 deploy --env "$WRANGLER_ENV" --tag "v${{ steps.version.outputs.version }}" --message "${{ inputs.environment }} ${{ inputs.ref }}"

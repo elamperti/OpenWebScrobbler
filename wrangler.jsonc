@@ -10,9 +10,6 @@
   "workers_dev": false,
   "preview_urls": false,
 
-  // Production. Custom domains create their DNS record on the openscrobbler.com zone at first deploy.
-  // To be switched to "openscrobbler.com" when v2 is retired, together with the production `url` in
-  // .github/workflows/deploy.yml and REACT_APP_HOST in the `production` GitHub environment.
   "routes": [{ "pattern": "next.openscrobbler.com", "custom_domain": true }],
 
   "observability": {
@@ -20,7 +17,6 @@
   },
 
   "env": {
-    // Pre-release channel, deployed as its own Worker (ows-frontend-beta). Routes are not inherited.
     "beta": {
       "routes": [{ "pattern": "beta.openscrobbler.com", "custom_domain": true }],
     },
