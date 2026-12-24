@@ -12,7 +12,7 @@ import ReactGA from 'react-ga-neo';
 
 import ErrorPage from 'domains/error/ErrorPage';
 import history from 'utils/history';
-import { resolveSentryEnvironment } from 'utils/sentry';
+import { redactUrlTokens, resolveSentryEnvironment } from 'utils/sentry';
 
 import 'utils/i18n';
 
@@ -54,6 +54,7 @@ if (sentryEnabled) {
     environment: resolveSentryEnvironment(process.env.REACT_APP_SENTRY_ENVIRONMENT, process.env.NODE_ENV),
     // @ts-expect-error (sanitizeKeys is a valid property)
     sanitizeKeys: [/token/],
+    beforeSend: redactUrlTokens,
     ignoreErrors: ['ResizeObserver'],
     ignoreUrls: [
       // Avoid browser extensions reporting errors
@@ -64,6 +65,8 @@ if (sentryEnabled) {
       Sentry.browserTracingIntegration(),
       Sentry.replayIntegration({
         maskAllText: false,
+        // Replays record the callback URL, whose token may still be unused when a login fails
+        beforeErrorSampling: (event) => !event.tags?.loginFailure,
       }),
     ],
     replaysSessionSampleRate: isDevEnvironment || isTestEnvironment ? 0 : 0.02,

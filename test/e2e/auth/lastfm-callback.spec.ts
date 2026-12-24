@@ -153,6 +153,15 @@ test.describe('Authentication', () => {
       expect(new URL(page.url()).pathname).toContain('/lastfm/callback/');
     });
 
+    test('shows the error code if the login request gets no response', async ({ page }) => {
+      await page.route(openscrobblerApi('auth/login'), (route) => route.abort());
+
+      await page.goto(CALLBACK_URL);
+
+      await expect(page.getByTestId('Callback-issues-block')).toContainText('ERR_NETWORK');
+      await expect(page.getByTestId('Callback-try-again')).toBeAttached();
+    });
+
     test.skip('redirects to login page when try again button is clicked', async () => {
       // Skipped: the try again button redirects to last.fm, and since it's a
       // third party site we don't want to rely on it for testing.

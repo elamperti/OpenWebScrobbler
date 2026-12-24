@@ -1,3 +1,6 @@
+// The response held no error the API would send
+export const UNKNOWN_ERROR_CODE = -1;
+
 type CallbackTransformerResponse = {
   success: boolean;
   token: string | null;
@@ -17,7 +20,7 @@ export function callbackTransformer(raw: any) {
 
   if (!response.success) {
     response.error = {
-      code: raw?.error?.code ?? raw?.error?.statusCode ?? -1,
+      code: raw?.error?.code ?? raw?.error?.statusCode ?? UNKNOWN_ERROR_CODE,
       message: raw?.error?.message || 'Unknown error',
     };
   }
